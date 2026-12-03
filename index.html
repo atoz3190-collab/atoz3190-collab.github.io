@@ -181,6 +181,7 @@
   .thumb.icon.ogq.v{background:linear-gradient(145deg,rgba(169,123,255,.26),rgba(169,123,255,.05));color:#c3a6ff;border-color:rgba(195,166,255,.26)}
   .thumb.icon.tool{background:linear-gradient(145deg,rgba(255,209,102,.24),rgba(255,209,102,.05));color:#ffd166;border-color:rgba(255,209,102,.28)}
   .thumb.icon.toon{background:linear-gradient(145deg,rgba(91,140,255,.26),rgba(91,140,255,.05));color:#8fb0ff;border-color:rgba(143,176,255,.28)}
+  .thumb.icon.tarot{background:linear-gradient(145deg,rgba(245,196,81,.28),rgba(183,156,255,.08));color:#ffe6a8;border-color:rgba(245,196,81,.34)}
 
   .video{
     display:flex;align-items:center;gap:14px;margin-top:12px;padding:16px 18px;border-radius:var(--r-md);
@@ -402,6 +403,16 @@
 
       <div class="cards">
 
+        <a class="card reveal" href="tarot/">
+          <span class="thumb icon tarot" aria-hidden="true">🃏</span>
+          <div class="card-body">
+            <span class="tag new">NEW</span>
+            <h3 data-i18n="m7.title">오늘의 타로·운세</h3>
+            <p data-i18n="m7.desc">지은·나린·서아가 건네는 오늘의 카드 한 장. 뽑고 나서 바로 보는 오늘의 운세.</p>
+          </div>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+
         <a class="card reveal" href="https://www.youtube.com/@niacrewg1" target="_blank" rel="noopener">
           <span class="thumb icon yt" aria-hidden="true">▶</span>
           <div class="card-body">
@@ -484,6 +495,7 @@
       <p class="ai-note" data-i18n="foot.ai">이 페이지의 캐릭터 이미지와 스티커는 AI 기술을 활용해 제작되었습니다.</p>
     </div>
     <div class="foot-right">
+      <a class="foot-link" href="tarot/" data-i18n="foot.tarot">타로·운세</a>
       <a class="foot-link" href="portfolio/" data-i18n="foot.portfolio">포트폴리오</a>
       <p class="copy">© 2026 NIA CREW G1</p>
     </div>
@@ -519,7 +531,7 @@
       'store.cta': '스토어 열기',
       'more.eyebrow': 'More from NIA CREW',
       'more.h2': '더 만나보기',
-      'more.note': '영상, 웹툰·도감, 그리고 생활 계산기까지.',
+      'more.note': '영상, 웹툰·도감, 생활 계산기, 그리고 오늘의 타로까지.',
       'm1.title': '@niacrewg1 쇼츠',
       'm1.desc': '15초 무빙 스티커 영상. 소리 없이 봐도 캐릭터가 먼저 보입니다.',
       'm2.title': 'NIA CREW G1 · 웹툰',
@@ -532,6 +544,9 @@
       'm5.desc': '지은·서아·나린 프로필과 웹툰 EP.01–02를 한 페이지에서.',
       'm6.title': '생활·혜택 계산기',
       'm6.desc': '수익·환급·체크리스트를 브라우저에서 바로. 설치 없이 쓰는 웹 도구.',
+      'm7.title': '오늘의 타로·운세',
+      'm7.desc': '지은·나린·서아가 건네는 오늘의 카드 한 장. 뽑고 나서 바로 보는 오늘의 운세.',
+      'foot.tarot': '타로·운세',
       'foot.portfolio': '포트폴리오',
       'vid.title': 'NIA CREW G1 16:9 안내 영상',
       'vid.sub': '세 자매를 한 화면에 담은 소개 영상',
@@ -564,7 +579,7 @@
       'store.cta': 'Open store',
       'more.eyebrow': 'More from NIA CREW',
       'more.h2': 'More to explore',
-      'more.note': 'Shorts, the webtoon and character book, and everyday calculators.',
+      'more.note': "Shorts, the webtoon and character book, everyday calculators — and today's tarot.",
       'm1.title': '@niacrewg1 Shorts',
       'm1.desc': '15-second motion sticker clips — the characters read even on mute.',
       'm2.title': 'NIA CREW G1 · Webtoon',
@@ -577,6 +592,9 @@
       'm5.desc': 'Jieun, Seoa and Narin’s profiles plus webtoon EP.01–02 on one page.',
       'm6.title': 'Everyday calculators',
       'm6.desc': 'Income, refunds and checklists right in the browser — no install needed.',
+      'm7.title': "Today's tarot",
+      'm7.desc': 'One card from Jieun, Narin and Seoa — draw it and read your reading for today.',
+      'foot.tarot': 'Tarot',
       'foot.portfolio': 'Portfolio',
       'vid.title': 'NIA CREW G1 — 16:9 intro video',
       'vid.sub': 'All three sisters in one frame',
@@ -609,7 +627,7 @@
       'store.cta': 'ストアを開く',
       'more.eyebrow': 'More from NIA CREW',
       'more.h2': 'もっと見る',
-      'more.note': 'ショート動画、ウェブトゥーン・図鑑、生活計算ツールまで。',
+      'more.note': 'ショート動画、ウェブトゥーン・図鑑、生活計算ツール、そして今日のタロットまで。',
       'm1.title': '@niacrewg1 ショート',
       'm1.desc': '15秒のモーションスタンプ動画。無音でもキャラが伝わります。',
       'm2.title': 'NIA CREW G1 · ウェブトゥーン',
@@ -622,6 +640,9 @@
       'm5.desc': 'ジウン・ソア・ナリンのプロフィールとウェブトゥーンEP.01–02を1ページに。',
       'm6.title': '生活・特典計算ツール',
       'm6.desc': '収入・還付・チェックリストをブラウザで。インストール不要のWebツール。',
+      'm7.title': '今日のタロット',
+      'm7.desc': 'ジウン・ナリン・ソアが差し出す今日の一枚。引いたその場で読めるタロット占い。',
+      'foot.tarot': 'タロット',
       'foot.portfolio': 'ポートフォリオ',
       'vid.title': 'NIA CREW G1 16:9 紹介映像',
       'vid.sub': '三人をひとつの画面に収めた紹介映像',
@@ -654,7 +675,7 @@
       'store.cta': '開啟商店',
       'more.eyebrow': '更多 NIA CREW',
       'more.h2': '更多內容',
-      'more.note': '影片、網漫與角色圖鑑，還有生活計算工具。',
+      'more.note': '影片、網漫與角色圖鑑、生活計算工具，還有今日塔羅。',
       'm1.title': '@niacrewg1 短影音',
       'm1.desc': '15 秒動態貼圖影片，靜音觀看也能感受角色魅力。',
       'm2.title': 'NIA CREW G1 · 網漫',
@@ -667,6 +688,9 @@
       'm5.desc': '智恩、瑞亞、娜琳的檔案與網漫 EP.01–02，一次看完。',
       'm6.title': '生活・優惠計算工具',
       'm6.desc': '收入、退稅與檢查清單直接在瀏覽器計算，免安裝。',
+      'm7.title': '今日塔羅',
+      'm7.desc': '從智恩、娜琳、瑞亞手中抽一張牌，馬上看看今天的運勢。',
+      'foot.tarot': '塔羅占卜',
       'foot.portfolio': '作品集',
       'vid.title': 'NIA CREW G1 16:9 介紹影片',
       'vid.sub': '三姊妹同框的介紹影片',
@@ -699,7 +723,7 @@
       'store.cta': 'เปิดร้านค้า',
       'more.eyebrow': 'เพิ่มเติมจาก NIA CREW',
       'more.h2': 'สำรวจเพิ่มเติม',
-      'more.note': 'วิดีโอ เว็บตูน สมุดตัวละคร และเครื่องคำนวณชีวิตประจำวัน',
+      'more.note': 'วิดีโอ เว็บตูน สมุดตัวละคร เครื่องคำนวณชีวิตประจำวัน และไพ่ทาโรต์ประจำวัน',
       'm1.title': '@niacrewg1 Shorts',
       'm1.desc': 'คลิปสติกเกอร์เคลื่อนไหว 15 วินาที ดูแบบปิดเสียงก็เห็นคาแรกเตอร์',
       'm2.title': 'NIA CREW G1 · เว็บตูน',
@@ -712,6 +736,9 @@
       'm5.desc': 'โปรไฟล์จีอึน ซออา นาริน พร้อมเว็บตูน EP.01–02 ในหน้าเดียว',
       'm6.title': 'เครื่องคำนวณชีวิตประจำวัน',
       'm6.desc': 'คำนวณรายได้ ภาษีคืน และเช็กลิสต์ได้ในเบราว์เซอร์ ไม่ต้องติดตั้ง',
+      'm7.title': 'ไพ่ทาโรต์ประจำวัน',
+      'm7.desc': 'จั่วไพ่หนึ่งใบจากจีอึน นาริน และซออา แล้วอ่านคำทำนายของวันนี้ได้ทันที',
+      'foot.tarot': 'ไพ่ทาโรต์',
       'foot.portfolio': 'ผลงาน',
       'vid.title': 'วิดีโอแนะนำ NIA CREW G1 (16:9)',
       'vid.sub': 'วิดีโอแนะนำที่รวมสามพี่น้องไว้ในเฟรมเดียว',
