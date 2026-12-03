@@ -81,9 +81,11 @@
   .ch .shot{position:relative;background:#0b0c14}
   .ch .shot img{width:100%}
   .ch .shot::after{content:"";position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(180deg,transparent 55%,rgba(7,8,14,.85))}
-  .ch .shot .num{position:absolute;top:12px;left:14px;font-size:.66rem;font-weight:800;letter-spacing:.18em;
-    color:rgba(255,255,255,.65)}
+    background:linear-gradient(180deg,transparent 74%,rgba(7,8,14,.55))}
+  .ch .shot .num{position:absolute;top:12px;left:12px;font-size:.62rem;font-weight:800;letter-spacing:.16em;
+    color:#fff;background:rgba(7,8,14,.62);border:1px solid rgba(255,255,255,.22);
+    padding:3px 9px;border-radius:999px;backdrop-filter:blur(6px)}
+  .ch .shot a.zoom{display:block;cursor:zoom-in}
   .ch .body{padding:16px 18px 20px}
   .ch h3{margin:0;font-size:1.22rem;font-weight:900;letter-spacing:-.02em;display:flex;align-items:baseline;gap:8px;
     flex-wrap:wrap}
@@ -226,8 +228,10 @@
         <article class="ch">
           <div class="shot">
             <span class="num">01</span>
-            <img src="../img/toon/jieun.jpg" width="900" height="985" loading="lazy"
+            <a class="zoom" href="../img/toon/jieun.jpg" target="_blank" rel="noopener" aria-label="캐릭터 시트 이미지 크게 보기">
+              <img src="../img/toon/jieun.jpg" width="900" height="985" loading="lazy"
                  alt="지은 공식 캐릭터 시트 — 네이비 재킷과 파란 스크런치">
+            </a>
           </div>
           <div class="body">
             <h3>지은 <span>JIEUN</span></h3>
@@ -268,8 +272,10 @@
         <article class="ch">
           <div class="shot">
             <span class="num">02</span>
-            <img src="../img/toon/seoa.jpg" width="900" height="985" loading="lazy"
+            <a class="zoom" href="../img/toon/seoa.jpg" target="_blank" rel="noopener" aria-label="캐릭터 시트 이미지 크게 보기">
+              <img src="../img/toon/seoa.jpg" width="900" height="985" loading="lazy"
                  alt="서아 공식 캐릭터 시트 — 라벤더 카디건과 플라워 목걸이">
+            </a>
           </div>
           <div class="body">
             <h3>서아 <span>SEOA</span></h3>
@@ -309,8 +315,10 @@
         <article class="ch">
           <div class="shot">
             <span class="num">03</span>
-            <img src="../img/toon/narin.jpg" width="900" height="985" loading="lazy"
+            <a class="zoom" href="../img/toon/narin.jpg" target="_blank" rel="noopener" aria-label="캐릭터 시트 이미지 크게 보기">
+              <img src="../img/toon/narin.jpg" width="900" height="985" loading="lazy"
                  alt="나린 공식 캐릭터 시트 — 핑크 리본 트윈테일">
+            </a>
           </div>
           <div class="body">
             <h3>나린 <span>NARIN</span></h3>
