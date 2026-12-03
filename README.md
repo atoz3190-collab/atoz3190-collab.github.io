@@ -1,6 +1,6 @@
 # NIA CREW G1★ — Official Hub
 
-> **"한 가지에 국한되지 않는다." / "Never bound to just one thing." / 「ひとつに縛られない。」**
+> **"한 가지에 국한되지 않는다." / "Never bound to just one thing." / 「ひとつに縛られない。」 / 「不受限於單一事物。」 / 「ไม่จำกัดอยู่เพียงสิ่งเดียว」**
 
 The official link hub for **NIA CREW G1** — three sisters: **Jieun · Seoa · Narin**.
 
@@ -35,8 +35,13 @@ No framework, no build, no external requests.
 
 ## Languages
 
-Korean · English · Japanese, switched in the top-right toggle.
-The choice is remembered in the browser; first visit follows the browser language.
+Korean · English · Japanese · Traditional Chinese (zh-Hant) · Thai — switched in the top-right toggle.
+The choice is remembered in the browser; first visit follows `navigator.language`
+(`ko`→KO, `ja`→JA, `th`→TH, `zh-TW/HK/Hant`→繁中, everything else→EN).
+
+LINE Store links follow the chosen language: every product and the author page open in that
+locale (`/ko`, `/en`, `/ja`, `/zh-Hant`, `/th`). Sticker titles and descriptions follow the
+localized titles registered on LINE STORE for each language.
 
 ## Notes
 
