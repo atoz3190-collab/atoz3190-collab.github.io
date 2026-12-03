@@ -24,14 +24,26 @@ Live site: **https://atoz3190-collab.github.io/**
 ## Structure
 
 ```
-index.html          # the hub page (single file, no build step)
-img/hero.jpg        # hero artwork
-img/og.jpg          # social preview (1200×630)
-img/cover-*.png     # LINE Store cover art per series
+index.html            # the hub page (single file, no build step)
+tools/index.html      # 생활·혜택·단속알리미 (계산기·체크리스트, 단일 파일)
+toon/index.html       # 캐릭터 도감 + 웹툰 뷰어 (EP.01 · EP.02)
+portfolio/index.html  # 1-page creative portfolio (print friendly)
+img/hero.jpg          # hero artwork
+img/og.jpg            # social preview (1200×630)
+img/cover-*.png       # LINE Store cover art per series
+img/toon/*.jpg        # web-optimized character sheets & webtoon cuts (max 900px)
 ```
 
 The page is a single static `index.html` with inline CSS and JavaScript.
 No framework, no build, no external requests.
+
+### Sub-pages
+
+| Path | What |
+| --- | --- |
+| `/tools/` | 라이더 순수익·K-패스·연말정산·후면 단속카메라 조회 + 미니게임. 순수 HTML/CSS/JS, 상태는 localStorage. |
+| `/toon/` | 캐릭터 도감(프로필·시그니처 컬러·세계관/비하인드 슬롯)과 웹툰 EP.01 《회식 투표의 함정》, EP.02 《겨울밤의 붕어빵 작전!》 탭 뷰어 |
+| `/portfolio/` | 구직 제출용 1페이지 포트폴리오. 인쇄·PDF 저장용 `@media print` 포함 |
 
 ## Languages
 

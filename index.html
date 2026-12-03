@@ -179,6 +179,8 @@
   .thumb.icon.blog{background:linear-gradient(145deg,rgba(3,199,90,.22),rgba(3,199,90,.05));color:#4ee08f;border-color:rgba(78,224,143,.26)}
   .thumb.icon.ogq{background:linear-gradient(145deg,rgba(255,111,174,.24),rgba(255,111,174,.05));color:#ff9ac6;border-color:rgba(255,154,198,.26)}
   .thumb.icon.ogq.v{background:linear-gradient(145deg,rgba(169,123,255,.26),rgba(169,123,255,.05));color:#c3a6ff;border-color:rgba(195,166,255,.26)}
+  .thumb.icon.tool{background:linear-gradient(145deg,rgba(255,209,102,.24),rgba(255,209,102,.05));color:#ffd166;border-color:rgba(255,209,102,.28)}
+  .thumb.icon.toon{background:linear-gradient(145deg,rgba(91,140,255,.26),rgba(91,140,255,.05));color:#8fb0ff;border-color:rgba(143,176,255,.28)}
 
   .video{
     display:flex;align-items:center;gap:14px;margin-top:12px;padding:16px 18px;border-radius:var(--r-md);
@@ -230,6 +232,11 @@
   .foot-brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
   .ai-note{margin:4px 0 0;color:#8b90a6;font-size:.72rem;line-height:1.6;max-width:32rem}
   .copy{margin:0;color:#6f7488;font-size:.72rem}
+  .foot-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .foot-link{font-size:.72rem;font-weight:700;color:#8b90a6;border-bottom:1px solid rgba(139,144,166,.4);
+    padding-bottom:1px;transition:color .2s,border-color .2s}
+  .foot-link:hover{color:var(--text);border-bottom-color:var(--line-2)}
+  @media (max-width:520px){ .foot-right{align-items:flex-start} }
 
   .reveal{opacity:0;transform:translateY(14px)}
   .reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.22,.9,.3,1)}
@@ -390,7 +397,7 @@
       <div class="sec-head reveal">
         <p class="eyebrow" data-i18n="more.eyebrow">More from NIA CREW</p>
         <h2 data-i18n="more.h2">더 만나보기</h2>
-        <p class="note" data-i18n="more.note">영상, 웹툰, 그리고 네이버 OGQ 마켓까지.</p>
+        <p class="note" data-i18n="more.note">영상, 웹툰·도감, 그리고 생활 계산기까지.</p>
       </div>
 
       <div class="cards">
@@ -435,6 +442,26 @@
           <span class="go" aria-hidden="true">↗</span>
         </a>
 
+        <a class="card reveal" href="toon/">
+          <span class="thumb icon toon" aria-hidden="true">▦</span>
+          <div class="card-body">
+            <span class="tag new">NEW</span>
+            <h3 data-i18n="m5.title">캐릭터 도감 · 웹툰</h3>
+            <p data-i18n="m5.desc">지은·서아·나린 프로필과 웹툰 EP.01–02를 한 페이지에서.</p>
+          </div>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+
+        <a class="card reveal" href="tools/">
+          <span class="thumb icon tool" aria-hidden="true">₩</span>
+          <div class="card-body">
+            <span class="tag new">NEW</span>
+            <h3 data-i18n="m6.title">생활·혜택 계산기</h3>
+            <p data-i18n="m6.desc">수익·환급·체크리스트를 브라우저에서 바로. 설치 없이 쓰는 웹 도구.</p>
+          </div>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+
       </div>
 
       <a class="video reveal" href="https://youtu.be/AH_vfP31Luw" target="_blank" rel="noopener">
@@ -456,10 +483,12 @@
       <p class="foot-brand">NIA CREW G1<span>★</span></p>
       <p class="ai-note" data-i18n="foot.ai">이 페이지의 캐릭터 이미지와 스티커는 AI 기술을 활용해 제작되었습니다.</p>
     </div>
-    <p class="copy">© 2026 NIA CREW G1</p>
+    <div class="foot-right">
+      <a class="foot-link" href="portfolio/" data-i18n="foot.portfolio">포트폴리오</a>
+      <p class="copy">© 2026 NIA CREW G1</p>
+    </div>
   </div>
 </footer>
-
 <script>
 (function () {
   var I18N = {
@@ -490,7 +519,7 @@
       'store.cta': '스토어 열기',
       'more.eyebrow': 'More from NIA CREW',
       'more.h2': '더 만나보기',
-      'more.note': '영상, 웹툰, 그리고 네이버 OGQ 마켓까지.',
+      'more.note': '영상, 웹툰·도감, 그리고 생활 계산기까지.',
       'm1.title': '@niacrewg1 쇼츠',
       'm1.desc': '15초 무빙 스티커 영상. 소리 없이 봐도 캐릭터가 먼저 보입니다.',
       'm2.title': 'NIA CREW G1 · 웹툰',
@@ -499,6 +528,11 @@
       'm3.desc': '핑크빛 사고뭉치 나린 — 네이버 OGQ 마켓에서.',
       'm4.title': '네이버 OGQ · 서아',
       'm4.desc': '시크한 서아의 반전 일상 — 네이버 OGQ 마켓에서.',
+      'm5.title': '캐릭터 도감 · 웹툰',
+      'm5.desc': '지은·서아·나린 프로필과 웹툰 EP.01–02를 한 페이지에서.',
+      'm6.title': '생활·혜택 계산기',
+      'm6.desc': '수익·환급·체크리스트를 브라우저에서 바로. 설치 없이 쓰는 웹 도구.',
+      'foot.portfolio': '포트폴리오',
       'vid.title': 'NIA CREW G1 16:9 안내 영상',
       'vid.sub': '세 자매를 한 화면에 담은 소개 영상',
       'foot.ai': '이 페이지의 캐릭터 이미지와 스티커는 AI 기술을 활용해 제작되었습니다.'
@@ -530,7 +564,7 @@
       'store.cta': 'Open store',
       'more.eyebrow': 'More from NIA CREW',
       'more.h2': 'More to explore',
-      'more.note': 'Shorts, the webtoon, and the Naver OGQ market.',
+      'more.note': 'Shorts, the webtoon and character book, and everyday calculators.',
       'm1.title': '@niacrewg1 Shorts',
       'm1.desc': '15-second motion sticker clips — the characters read even on mute.',
       'm2.title': 'NIA CREW G1 · Webtoon',
@@ -539,6 +573,11 @@
       'm3.desc': 'Narin, the pink-haired troublemaker — on Naver OGQ.',
       'm4.title': 'Naver OGQ · Seoa',
       'm4.desc': 'Seoa’s cool but secretly soft daily life — on Naver OGQ.',
+      'm5.title': 'Character book & webtoon',
+      'm5.desc': 'Jieun, Seoa and Narin’s profiles plus webtoon EP.01–02 on one page.',
+      'm6.title': 'Everyday calculators',
+      'm6.desc': 'Income, refunds and checklists right in the browser — no install needed.',
+      'foot.portfolio': 'Portfolio',
       'vid.title': 'NIA CREW G1 — 16:9 intro video',
       'vid.sub': 'All three sisters in one frame',
       'foot.ai': 'Character images and stickers on this page were created with AI assistance.'
@@ -570,7 +609,7 @@
       'store.cta': 'ストアを開く',
       'more.eyebrow': 'More from NIA CREW',
       'more.h2': 'もっと見る',
-      'more.note': 'ショート動画、ウェブトゥーン、Naver OGQマーケットまで。',
+      'more.note': 'ショート動画、ウェブトゥーン・図鑑、生活計算ツールまで。',
       'm1.title': '@niacrewg1 ショート',
       'm1.desc': '15秒のモーションスタンプ動画。無音でもキャラが伝わります。',
       'm2.title': 'NIA CREW G1 · ウェブトゥーン',
@@ -579,6 +618,11 @@
       'm3.desc': 'ピンクのいたずらっ子ナリン — Naver OGQにて。',
       'm4.title': 'Naver OGQ · ソア',
       'm4.desc': 'クールなソアの意外な日常 — Naver OGQにて。',
+      'm5.title': 'キャラクター図鑑・ウェブトゥーン',
+      'm5.desc': 'ジウン・ソア・ナリンのプロフィールとウェブトゥーンEP.01–02を1ページに。',
+      'm6.title': '生活・特典計算ツール',
+      'm6.desc': '収入・還付・チェックリストをブラウザで。インストール不要のWebツール。',
+      'foot.portfolio': 'ポートフォリオ',
       'vid.title': 'NIA CREW G1 16:9 紹介映像',
       'vid.sub': '三人をひとつの画面に収めた紹介映像',
       'foot.ai': 'このページのキャラクター画像とスタンプはAI技術を活用して制作されています。'
@@ -610,7 +654,7 @@
       'store.cta': '開啟商店',
       'more.eyebrow': '更多 NIA CREW',
       'more.h2': '更多內容',
-      'more.note': '影片、網漫，還有 Naver OGQ 商店。',
+      'more.note': '影片、網漫與角色圖鑑，還有生活計算工具。',
       'm1.title': '@niacrewg1 短影音',
       'm1.desc': '15 秒動態貼圖影片，靜音觀看也能感受角色魅力。',
       'm2.title': 'NIA CREW G1 · 網漫',
@@ -619,6 +663,11 @@
       'm3.desc': '粉紅色的搗蛋鬼娜琳 — 在 Naver OGQ。',
       'm4.title': 'Naver OGQ · 瑞亞',
       'm4.desc': '高冷瑞亞的意外日常 — 在 Naver OGQ。',
+      'm5.title': '角色圖鑑・網漫',
+      'm5.desc': '智恩、瑞亞、娜琳的檔案與網漫 EP.01–02，一次看完。',
+      'm6.title': '生活・優惠計算工具',
+      'm6.desc': '收入、退稅與檢查清單直接在瀏覽器計算，免安裝。',
+      'foot.portfolio': '作品集',
       'vid.title': 'NIA CREW G1 16:9 介紹影片',
       'vid.sub': '三姊妹同框的介紹影片',
       'foot.ai': '本頁角色圖像與貼圖皆使用 AI 技術製作。'
@@ -650,7 +699,7 @@
       'store.cta': 'เปิดร้านค้า',
       'more.eyebrow': 'เพิ่มเติมจาก NIA CREW',
       'more.h2': 'สำรวจเพิ่มเติม',
-      'more.note': 'วิดีโอ เว็บตูน และตลาด Naver OGQ',
+      'more.note': 'วิดีโอ เว็บตูน สมุดตัวละคร และเครื่องคำนวณชีวิตประจำวัน',
       'm1.title': '@niacrewg1 Shorts',
       'm1.desc': 'คลิปสติกเกอร์เคลื่อนไหว 15 วินาที ดูแบบปิดเสียงก็เห็นคาแรกเตอร์',
       'm2.title': 'NIA CREW G1 · เว็บตูน',
@@ -659,6 +708,11 @@
       'm3.desc': 'นาริน ตัวป่วนผมชมพู — พบได้บน Naver OGQ',
       'm4.title': 'Naver OGQ · ซออา',
       'm4.desc': 'ชีวิตประจำวันสุดชิคที่มีด้านน่ารักของซออา — บน Naver OGQ',
+      'm5.title': 'สมุดตัวละคร & เว็บตูน',
+      'm5.desc': 'โปรไฟล์จีอึน ซออา นาริน พร้อมเว็บตูน EP.01–02 ในหน้าเดียว',
+      'm6.title': 'เครื่องคำนวณชีวิตประจำวัน',
+      'm6.desc': 'คำนวณรายได้ ภาษีคืน และเช็กลิสต์ได้ในเบราว์เซอร์ ไม่ต้องติดตั้ง',
+      'foot.portfolio': 'ผลงาน',
       'vid.title': 'วิดีโอแนะนำ NIA CREW G1 (16:9)',
       'vid.sub': 'วิดีโอแนะนำที่รวมสามพี่น้องไว้ในเฟรมเดียว',
       'foot.ai': 'ภาพตัวละครและสติกเกอร์ในหน้านี้สร้างขึ้นโดยใช้เทคโนโลยี AI'

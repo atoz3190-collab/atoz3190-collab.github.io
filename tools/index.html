@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f9d8f">
+<title>생활·혜택 계산기 · 돈·혜택·단속알리미 — NIA CREW G1</title>
+<meta name="description" content="배달·라이더 순수익 계산, K-패스 환급, 연말정산·12월 혜택 체크, 3.3% 원천징수 점검, 전국 후면 단속카메라 조회까지 한 페이지에서. 설치 없이 바로 쓰는 생활 계산기.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NIA CREW G1">
+<meta property="og:title" content="돈·혜택·단속알리미 — NIA CREW 생활 계산기">
+<meta property="og:description" content="라이더 순수익·K-패스·연말정산·후면 단속카메라를 한 페이지에서. 설치 없이 쓰는 생활 계산기.">
+<meta property="og:image" content="https://atoz3190-collab.github.io/img/og.jpg">
+<link rel="canonical" href="https://atoz3190-collab.github.io/tools/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b12'/%3E%3Cpath d='M18 46V18l28 28V18' fill='none' stroke='%23ff6fae' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f7f4ee; --card:#ffffff; --card2:#fbf9f5; --ink:#1c1c22; --muted:#6d6a72;
+  --line:#e7e0d5; --accent:#0f9d8f; --accent-soft:#e3f5f2; --accent2:#ff7a59;
+  --gold:#e8a900; --danger:#d94848; --shadow:0 8px 24px rgba(24,22,30,.07);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#12141a; --card:#1b1e26; --card2:#20242e; --ink:#eef0f5; --muted:#9aa0ad;
+    --line:#2c313d; --accent:#37d0bf; --accent-soft:#16332f; --accent2:#ff8f70;
+    --gold:#f6c453; --danger:#ff7d7d; --shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink); -webkit-text-size-adjust:100%;
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  font-size:15px; line-height:1.55; word-break:keep-all;
+}
+h1,h2,h3,.jua{font-family:Jua,Pretendard,-apple-system,system-ui,sans-serif; font-weight:400; letter-spacing:-.2px}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-variant-numeric:tabular-nums}
+.app{max-width:1120px;margin:0 auto;padding:0 14px calc(96px + env(safe-area-inset-bottom))}
+
+/* header */
+.top{padding:22px 4px 14px}
+.brand{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:700;letter-spacing:.09em;
+  color:var(--accent);text-transform:uppercase}
+.brand i{width:7px;height:7px;border-radius:50%;background:var(--accent2);display:inline-block}
+.top h1{margin:6px 0 4px;font-size:27px;line-height:1.25}
+.top .sub{margin:0;color:var(--muted);font-size:13px}
+
+/* cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+.card > h2{margin:0 0 2px;font-size:18px;display:flex;align-items:center;gap:8px}
+.card > h2 .em{font-size:19px}
+.card .hint{margin:0 0 12px;color:var(--muted);font-size:12.5px}
+.grid{display:grid;gap:14px}
+@media (min-width:780px){ .grid.two{grid-template-columns:1fr 1fr; align-items:start} }
+
+/* form */
+.field{margin-bottom:10px}
+.field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:5px;font-weight:600}
+.row{display:flex;gap:8px}
+.row > *{flex:1;min-width:0}
+input[type=number],input[type=search],input[type=text],select{
+  width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);
+  color:var(--ink);font-size:15px;font-family:inherit;appearance:none;-webkit-appearance:none}
+input[type=search]{-webkit-appearance:none}
+select{background-image:none}
+input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.unit{position:relative}
+.unit input{padding-right:38px}
+.unit span{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--muted)}
+.toggles{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px}
+.tg{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid var(--line);
+  border-radius:999px;background:var(--card2);font-size:12.5px;cursor:pointer;user-select:none}
+.tg input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+.tg.on{border-color:var(--accent);background:var(--accent-soft)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:4px}
+.stat{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.stat .k{font-size:11.5px;color:var(--muted);font-weight:600;display:block;margin-bottom:2px}
+.stat .v{font-size:18px;font-weight:700;letter-spacing:-.3px}
+.stat.big{grid-column:1 / -1;background:linear-gradient(135deg,var(--accent-soft),transparent);
+  border-color:var(--accent)}
+.stat.big .v{font-size:24px;color:var(--accent)}
+.stat.warn .v{color:var(--danger)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;min-height:44px;
+  border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--ink);
+  font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.soft{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:34px;padding:6px 11px;font-size:12.5px;border-radius:10px}
+.btn.block{width:100%}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+/* list */
+.items{display:grid;gap:8px;margin-top:10px}
+@media (min-width:780px){ .items.two{grid-template-columns:1fr 1fr} }
+.item{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+.item .meta{display:flex;align-items:center;gap:6px;margin-bottom:3px;flex-wrap:wrap}
+.badge{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;background:var(--accent-soft);
+  color:var(--accent);border:1px solid var(--accent)}
+.badge.gray{background:transparent;color:var(--muted);border-color:var(--line)}
+.badge.type{background:transparent;color:var(--accent2);border-color:var(--accent2)}
+.item .n{font-size:14px;font-weight:700;letter-spacing:-.2px}
+.item .d{font-size:12px;color:var(--muted);margin-top:2px}
+.item .d b{color:var(--accent2);font-weight:700}
+.empty{padding:18px 4px;color:var(--muted);font-size:13px;text-align:center}
+.note{font-size:11.5px;color:var(--muted);margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+
+/* checklist */
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--line);
+  border-radius:13px;background:var(--card2);margin-bottom:8px;cursor:pointer}
+.check input{width:19px;height:19px;margin:1px 0 0;accent-color:var(--accent);flex:none}
+.check .t{font-size:13.5px;font-weight:700}
+.check .s{font-size:11.5px;color:var(--muted);margin-top:2px}
+.check.done{border-color:var(--accent);background:var(--accent-soft)}
+.check.done .t{text-decoration:line-through;opacity:.75}
+.progress{display:flex;align-items:center;gap:10px;margin:4px 0 12px}
+.bar{flex:1;height:9px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));
+  border-radius:999px;transition:width .25s ease}
+.progress b{font-size:13px;min-width:42px;text-align:right}
+
+/* tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom));
+  background:color-mix(in srgb, var(--card) 88%, transparent);
+  border-top:1px solid var(--line);backdrop-filter:blur(12px)}
+@supports not (background: color-mix(in srgb, red 50%, blue)){ .tabs{background:var(--card)} }
+.tabs-in{display:flex;gap:6px;max-width:560px;margin:0 auto}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border:0;
+  border-radius:13px;background:transparent;color:var(--muted);font-family:inherit;font-size:10.5px;
+  font-weight:700;cursor:pointer;line-height:1.2}
+.tab .i{font-size:19px;line-height:1.1}
+.tab[aria-selected=true]{background:var(--accent-soft);color:var(--accent)}
+.panel{display:none}
+.panel.active{display:block}
+
+/* game */
+.gamewrap{position:relative;border-radius:16px;overflow:hidden;background:#101826;border:1px solid var(--line)}
+canvas{display:block;width:100%;height:auto;touch-action:none}
+.gamehud{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;
+  background:rgba(255,255,255,.07);color:#fff;font-size:12.5px}
+.gamehud .sc{font-family:"JetBrains Mono",monospace;font-weight:700;font-size:15px}
+.gamehud .lives{letter-spacing:2px}
+.gameover{position:absolute;inset:0;display:none;place-items:center;background:rgba(8,12,20,.78);
+  color:#fff;text-align:center;padding:20px}
+.gameover.show{display:grid}
+.gameover h3{font-size:22px;margin:0 0 6px}
+.gameover p{margin:0 0 12px;font-size:13px;opacity:.85}
+.padrow{display:flex;gap:10px;margin-top:10px}
+.padrow .btn{flex:1;min-height:52px;font-size:20px}
+.pixel{font-family:"Press Start 2P",monospace;font-size:10px}
+
+/* fortune */
+.fortune{border-radius:16px;padding:16px;background:linear-gradient(135deg,var(--accent-soft),var(--card2));
+  border:1px solid var(--line);text-align:center;min-height:104px;display:grid;place-content:center;gap:6px}
+.fortune .ft{font-family:Jua,sans-serif;font-size:17px;line-height:1.4}
+.fortune .fs{font-size:12px;color:var(--muted)}
+.fortune .fm{font-size:13px}
+
+/* 허브 연결 바 */
+.hubb{position:sticky;top:0;z-index:60;background:var(--bg);
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hubb-in{max-width:1120px;margin:0 auto;padding:9px 14px;display:flex;align-items:center;
+  justify-content:space-between;gap:10px}
+.hubb-back{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;
+  color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:7px 13px;text-decoration:none;white-space:nowrap;transition:border-color .2s,color .2s}
+.hubb-back:hover{border-color:var(--accent);color:var(--accent)}
+.hubb-back .a{font-size:13px;line-height:1;color:var(--accent)}
+.hubb-mark{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</head>
+<body>
+
+<nav class="hubb" aria-label="NIA CREW G1 허브 연결">
+  <div class="hubb-in">
+    <a class="hubb-back" href="../"><span class="a" aria-hidden="true">←</span>NIA CREW G1 허브로 돌아가기</a>
+    <span class="hubb-mark">Tools · 돈·혜택·단속알리미</span>
+  </div>
+</nav>
+
+<div class="app">
+  <header class="top">
+    <div class="brand"><i></i>NIA CREW 생활 계산기</div>
+    <h1>돈·혜택·단속알리미</h1>
+    <p class="sub">라이더 순수익 · K-패스 · 연말정산 · 후면 단속카메라 · 킬링타임</p>
+  </header>
+
+  <main id="main">
+    <!-- ================= 배달·라이더 ================= -->
+    <section class="panel active" id="panel-delivery" data-tab="delivery" aria-labelledby="tab-delivery">
+      <div class="grid two">
+        <div class="card">
+          <h2><span class="em">🛵</span>건당 순수익·시급 계산기</h2>
+          <p class="hint">기름값·원천징수까지 빼고 실제로 손에 남는 돈을 계산합니다.</p>
+
+          <div class="row">
+            <div class="field">
+              <label for="dCount">하루 배달 건수</label>
+              <div class="unit"><input id="dCount" type="number" inputmode="numeric" min="0" step="1" value="25" data-p="d.count"><span>건</span></div>
+            </div>
+            <div class="field">
+              <label for="dPrice">평균 배달 단가</label>
+              <div class="unit"><input id="dPrice" type="number" inputmode="numeric" min="0" step="100" value="4500" data-p="d.price"><span>원</span></div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="dKm">하루 주행거리</label>
+              <div class="unit"><input id="dKm" type="number" inputmode="decimal" min="0" step="1" value="90" data-p="d.km"><span>km</span></div>
+            </div>
+            <div class="field">
+              <label for="dFuel">연료</label>
+              <select id="dFuel" data-p="d.fuel">
+                <option value="gas">휘발유</option>
+                <option value="ev">전기</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="dEff" id="dEffLabel">연비</label>
+              <div class="unit"><input id="dEff" type="number" inputmode="decimal" min="0" step="0.1" value="35" data-p="d.eff"><span id="dEffUnit">km/L</span></div>
+            </div>
+            <div class="field">
+              <label for="dUnit" id="dUnitLabel">휘발유가</label>
+              <div class="unit"><input id="dUnit" type="number" inputmode="numeric" min="0" step="10" value="1650" data-p="d.unit"><span id="dUnitUnit">원/L</span></div>
+            </div>
+          </div>
+
+          <div class="toggles">
+            <label class="tg on" id="tgTax"><input type="checkbox" id="dTax" checked data-p="d.tax">3.3% 원천징수</label>
+            <label class="tg" id="tgIns"><input type="checkbox" id="dIns" data-p="d.ins">고용·산재보험 약 1.8%</label>
+          </div>
+
+          <div class="stats">
+            <div class="stat big"><span class="k">하루 순수익</span><span class="v mono" id="dNet">0 원</span></div>
+            <div class="stat"><span class="k">월(25일) 예상</span><span class="v mono" id="dMonth">0 원</span></div>
+            <div class="stat"><span class="k">km당 순수익</span><span class="v mono" id="dPerKm">0 원</span></div>
+            <div class="stat"><span class="k">건당 순수익</span><span class="v mono" id="dPerOrder">0 원</span></div>
+            <div class="stat"><span class="k">일 매출</span><span class="v mono" id="dGross">0 원</span></div>
+            <div class="stat"><span class="k">연료비·공제</span><span class="v mono" id="dCost">0 원</span></div>
+          </div>
+
+          <div class="btnrow">
+            <button class="btn primary" id="dSave" type="button">오늘 기록 저장</button>
+            <button class="btn ghost" id="dReset" type="button">입력 초기화</button>
+          </div>
+          <p class="hint" id="dSaveMsg" style="margin:8px 0 0"></p>
+
+          <h2 style="font-size:15px;margin:16px 0 0"><span class="em">📒</span>누적 기록</h2>
+          <div class="items" id="dHistory"></div>
+        </div>
+
+        <div class="card">
+          <h2><span class="em">📷</span>전국 후면 단속카메라 조회</h2>
+          <p class="hint">이륜차 뒷번호판을 찍는 후면·양방향 무인단속 지점입니다. 지점을 미리 알고 피하거나, 지나간 뒤에도 잠깐 속도를 유지하세요.</p>
+
+          <div class="row">
+            <div class="field">
+              <label for="camRegion">시·도</label>
+              <select id="camRegion" data-p="cam.region">
+                <option value="전체">전체</option>
+                <option value="부산">부산</option>
+                <option value="서울">서울</option>
+                <option value="경기">경기</option>
+                <option value="인천">인천</option>
+                <option value="대구">대구</option>
+                <option value="대전">대전</option>
+                <option value="광주">광주</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="camQuery">도로명·동네 검색</label>
+            <input id="camQuery" type="search" placeholder="예: 부전, 중앙대로, 금곡, 해운대" data-p="cam.q">
+          </div>
+          <div class="btnrow" style="margin-top:0">
+            <button class="btn sm" type="button" data-quick="부산">부산만</button>
+            <button class="btn sm" type="button" data-quick="사하">사하구</button>
+            <button class="btn sm" type="button" data-quick="부산진">부산진구</button>
+            <button class="btn sm" type="button" data-quick="해운대">해운대</button>
+            <button class="btn sm" type="button" data-quick="">전체 보기</button>
+          </div>
+
+          <p class="hint" id="camCount" style="margin:12px 0 0"></p>
+          <div class="items two" id="camList"></div>
+          <p class="note">공공데이터포털 표준데이터 기반 주요 후면 단속 고시 지점 수록·지속 업데이트. 부산은 2025~2026년 120대 추가 설치가 진행 중이며, 실제 운영 여부·제한속도는 경찰청·지자체 고시를 확인하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 직장인 ================= -->
+    <section class="panel" id="panel-worker" data-tab="worker" aria-labelledby="tab-worker">
+      <div class="grid two">
+        <div class="card">
+          <h2><span class="em">🎫</span>K-패스 환급 계산기</h2>
+          <p class="hint">월 15회 이상 대중교통 이용 시 환급. 월 60회까지 적립됩니다.</p>
+
+          <div class="row">
+            <div class="field">
+              <label for="kCost">월 대중교통비</label>
+              <div class="unit"><input id="kCost" type="number" inputmode="numeric" min="0" step="1000" value="60000" data-p="k.cost"><span>원</span></div>
+            </div>
+            <div class="field">
+              <label for="kCount">월 이용 횟수</label>
+              <div class="unit"><input id="kCount" type="number" inputmode="numeric" min="0" step="1" value="40" data-p="k.count"><span>회</span></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="kType">환급 유형</label>
+            <select id="kType" data-p="k.type">
+              <option value="20">일반 (20%)</option>
+              <option value="30">청년 만19~34세 (30%)</option>
+              <option value="53">저소득층 (53%)</option>
+            </select>
+          </div>
+
+          <div class="stats">
+            <div class="stat big"><span class="k">월 예상 환급액</span><span class="v mono" id="kRefund">0 원</span></div>
+            <div class="stat"><span class="k">연간 절약액</span><span class="v mono" id="kYear">0 원</span></div>
+            <div class="stat"><span class="k">실질 교통비</span><span class="v mono" id="kReal">0 원</span></div>
+          </div>
+          <p class="hint" id="kNote" style="margin-top:10px"></p>
+        </div>
+
+        <div class="card">
+          <h2><span class="em">🧾</span>연말정산·12월 혜택 체크리스트</h2>
+          <p class="hint">12월 31일 전에 처리해야 하는 항목만 모았습니다.</p>
+          <div class="progress"><div class="bar"><i id="wBar"></i></div><b id="wPct" class="mono">0%</b></div>
+          <div id="wChecks"></div>
+          <p class="note">공제 한도·요건은 소득·가구 상황에 따라 달라집니다. 국세청 홈택스 연말정산 미리보기로 최종 확인하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 프리랜서 ================= -->
+    <section class="panel" id="panel-freelancer" data-tab="freelancer" aria-labelledby="tab-freelancer">
+      <div class="grid two">
+        <div class="card">
+          <h2><span class="em">💻</span>3.3% 원천징수·종소세 점검기</h2>
+          <p class="hint">연간 수입으로 기납부 세액과 예상 환급·추납을 가늠해 봅니다. 참고용 추정치입니다.</p>
+
+          <div class="field">
+            <label for="fIncome">연간 총수입 (세전)</label>
+            <div class="unit"><input id="fIncome" type="number" inputmode="numeric" min="0" step="100000" value="24000000" data-p="f.income"><span>원</span></div>
+          </div>
+          <div class="field">
+            <label for="fRate">단순경비율 <span style="color:var(--accent)" id="fRateVal" class="mono">70%</span></label>
+            <input id="fRate" type="range" min="40" max="90" step="1" value="70" data-p="f.rate" style="width:100%;accent-color:var(--accent)">
+            <div class="btnrow" style="margin-top:6px">
+              <button class="btn sm" type="button" data-rate="60">60%</button>
+              <button class="btn sm" type="button" data-rate="70">70%</button>
+              <button class="btn sm" type="button" data-rate="80">80%</button>
+              <button class="btn sm" type="button" data-rate="85">85%</button>
+            </div>
+          </div>
+
+          <div class="stats">
+            <div class="stat big"><span class="k" id="fVerdictK">예상</span><span class="v mono" id="fDiff">0 원</span></div>
+            <div class="stat"><span class="k">3.3% 기납부 세액</span><span class="v mono" id="fPrepaid">0 원</span></div>
+            <div class="stat"><span class="k">추정 경비</span><span class="v mono" id="fExpense">0 원</span></div>
+            <div class="stat"><span class="k">과세표준</span><span class="v mono" id="fBase">0 원</span></div>
+            <div class="stat"><span class="k">추정 산출세액</span><span class="v mono" id="fTax">0 원</span></div>
+          </div>
+          <p class="note">참고용 추정치이며 실제 신고는 홈택스 기준입니다. 단순경비율은 업종·수입 규모별로 국세청 고시가 다르고, 인적공제·노란우산·연금저축 등 공제 항목에 따라 결과가 크게 달라집니다.</p>
+        </div>
+
+        <div class="card">
+          <h2><span class="em">🛡️</span>건보료·절세·합법 부업 체크리스트</h2>
+          <p class="hint">프리랜서가 놓치기 쉬운 돈·보험·신고 항목입니다.</p>
+          <div class="progress"><div class="bar"><i id="fBar"></i></div><b id="fPct" class="mono">0%</b></div>
+          <div id="fChecks"></div>
+          <p class="note">유상운송보험(이륜차)은 2026년 12월 3일 시행 기준으로 확인이 필요합니다. 배달 중 사고는 일반 자동차보험으로 보상되지 않을 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 킬링타임 ================= -->
+    <section class="panel" id="panel-game" data-tab="game" aria-labelledby="tab-game">
+      <div class="grid two">
+        <div class="card">
+          <h2><span class="em">🎮</span>나린이 별·코인 받기</h2>
+          <p class="hint">좌우로 움직여 별·코인을 받고 폭탄은 피하세요. 드래그·버튼·키보드 모두 됩니다.</p>
+          <div class="gamewrap" id="gw">
+            <div class="gamehud">
+              <span>점수 <span class="sc" id="gScore">0</span></span>
+              <span>콤보 <span class="sc" id="gCombo">x1</span></span>
+              <span class="lives" id="gLives">❤❤❤</span>
+              <span>최고 <span class="sc" id="gBest">0</span></span>
+            </div>
+            <canvas id="gCanvas" width="640" height="420"></canvas>
+            <div class="gameover" id="gOver">
+              <div>
+                <h3>게임 끝!</h3>
+                <p id="gOverMsg">점수 0 · 최고 0</p>
+                <button class="btn primary" id="gAgain" type="button">다시 시작</button>
+              </div>
+            </div>
+          </div>
+          <div class="padrow">
+            <button class="btn" id="gLeft" type="button" aria-label="왼쪽">◀</button>
+            <button class="btn primary" id="gStart" type="button">시작</button>
+            <button class="btn" id="gRight" type="button" aria-label="오른쪽">▶</button>
+          </div>
+          <p class="hint" style="margin-top:8px">키보드 ← → 또는 A / D 로도 조작할 수 있어요. 폭탄에 맞으면 하트가 하나 줄어듭니다.</p>
+        </div>
+
+        <div class="card">
+          <h2><span class="em">🍀</span>오늘의 한 줄 운세</h2>
+          <p class="hint">탭 한 번으로 오늘의 기운을 뽑아보세요.</p>
+          <div class="fortune" id="fortuneBox">
+            <div class="ft">버튼을 눌러 오늘의 운세를 뽑아보세요</div>
+            <div class="fs">라이더·직딩·프리랜서 모드로 골라 뽑을 수 있어요</div>
+          </div>
+          <div class="btnrow">
+            <button class="btn primary" id="fortuneBtn" type="button">오늘의 운세 뽑기</button>
+            <button class="btn soft" id="menuBtn" type="button">럭키 메뉴 뽑기</button>
+          </div>
+          <p class="note" id="fortuneFoot">재미로 보는 결과입니다. 광고·도박·투자 권유가 아닙니다.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs" role="tablist" aria-label="메뉴">
+    <div class="tabs-in">
+      <button class="tab" id="tab-delivery" data-goto="delivery" role="tab" aria-selected="true" aria-controls="panel-delivery">
+        <span class="i">🛵</span><span>배달·라이더</span>
+      </button>
+      <button class="tab" id="tab-worker" data-goto="worker" role="tab" aria-selected="false" aria-controls="panel-worker">
+        <span class="i">💼</span><span>직장인</span>
+      </button>
+      <button class="tab" id="tab-freelancer" data-goto="freelancer" role="tab" aria-selected="false" aria-controls="panel-freelancer">
+        <span class="i">💻</span><span>프리랜서</span>
+      </button>
+      <button class="tab" id="tab-game" data-goto="game" role="tab" aria-selected="false" aria-controls="panel-game">
+        <span class="i">🎮</span><span>킬링타임</span>
+      </button>
+    </div>
+  </nav>
+</div>
+
+<script>
+var CAMERAS = [{"r":"부산","d":"동래구","n":"명륜로 70 동래경찰서 앞","a":"","dir":"과정교차로→동래교차로","t":"과속·신호·안전모"},{"r":"부산","d":"동래구","n":"충렬대로 129 리브동물병원 앞","a":"","dir":"내성R→미남R","t":"과속·신호·안전모"},{"r":"부산","d":"동래구","n":"온천동 1358 미남교차로","a":"","dir":"만덕터널→내성R","t":"과속·신호·안전모"},{"r":"부산","d":"해운대구","n":"좌동로 38 탑마트 해운대점 앞","a":"","dir":"중동역 교차로→해운대문화회관 교차로","t":"과속·신호·안전모"},{"r":"부산","d":"금정구","n":"수림로 25 부곡쌍용@ 101동 앞","a":"","dir":"장전교→윤산터널","t":"과속·신호·안전모"},{"r":"부산","d":"연제구","n":"거제동 메르디앙@ 101동 앞","a":"","dir":"교대역→과정교차로","t":"과속·신호·안전모"},{"r":"부산","d":"강서구","n":"명지국제로8로 251 부산은행 앞 R","a":"","dir":"동진지하차도→꿈자람유치원","t":"과속·신호·안전모"},{"r":"부산","d":"남구","n":"수영로 304 경성대 일원","a":"","dir":"대연동→수영로타리","t":"과속·신호·안전모"},{"r":"부산","d":"남구","n":"수영로 313 경성대 일원","a":"","dir":"수영로타리→대연동","t":"과속·신호·안전모"},{"r":"부산","d":"부산진구","n":"중앙대로 777 부전역 2번출구 앞(부전사거리)","a":"","dir":"서면역→삼전R","t":"과속·신호·안전모"},{"r":"부산","d":"북구","n":"금곡대로 252 부산제일교회 맞은편","a":"","dir":"화명역→수정역","t":"과속·신호·안전모"},{"r":"부산","d":"기장군","n":"기장대로 692 기장경찰서 앞","a":"","dir":"교리R→일광","t":"과속·신호·안전모"},{"r":"서울","d":"영등포구","n":"디지털로70길 7 살래시오청소년센터 앞(신대림초, 대림동)","a":"","dir":"대림중학교→디지털로","t":"과속·신호·안전모"},{"r":"서울","d":"영등포구","n":"여의동로 48 윤중중학교 건너편(여의도동)","a":"","dir":"윤중초교앞 교차로→여의교 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"영등포구","n":"당산로42길 16 당산2동 은솔어린이집 건너편(스쿨존)","a":"","dir":"당서초교→한영유치원","t":"과속·신호·안전모"},{"r":"서울","d":"영등포구","n":"양평로22길 18 당산초교 앞(스쿨존)","a":"","dir":"선유도역→노들로","t":"과속·신호·안전모"},{"r":"서울","d":"영등포구","n":"도림천로 367 대림역교차로(대림동)","a":"","dir":"구로1교교차로→거리공원오거리","t":"과속·신호·안전모"},{"r":"서울","d":"영등포구","n":"올림픽대로 여의교 앞 1·2·3·4차로 종점(신길동)","a":"","dir":"가양대교→여의교","t":"과속·신호·안전모"},{"r":"서울","d":"영등포구","n":"영등포로 33 청은유치원 건너편(스쿨존)","a":"","dir":"양남사거리→오목교역 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"영등포구","n":"영신로 200 경남아너스빌아파트 앞","a":"","dir":"영등포 청과시장→영등포경찰서 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"영등포구","n":"여의나루로2길 14 윤증초교 앞(스쿨존)","a":"","dir":"광장아파트→윤증중학교","t":"과속·신호·안전모"},{"r":"서울","d":"영등포구","n":"도림로 332 도림사거리(도림동)","a":"","dir":"성락주유소앞 교차로→문래동 사거리","t":"과속·신호·안전모"},{"r":"서울","d":"영등포구","n":"신길로 165 하나푸르니 신길어린이집 건너편(스쿨존)","a":"","dir":"우신초교→사러가시장 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"영등포구","n":"가마산로 496 사러가시장 앞 교차로(신길동)","a":"","dir":"성락주유소앞 교차로→해군회관앞 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"영등포구","n":"선유로 130 영은유치원 건너편(스쿨존)","a":"","dir":"양남사거리→당중초교","t":"과속·신호·안전모"},{"r":"서울","d":"영등포구","n":"영신로 237 한영유치원 건너편(스쿨존)","a":"","dir":"양평로→영등포경찰서 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"영등포구","n":"신길로 184 신길4동 주민센터 앞(스쿨존)","a":"","dir":"사러가시장앞 교차로→우신초교앞 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"영등포구","n":"시흥대로173길 14 영림초교 앞(스쿨존)","a":"","dir":"시흥대로→BYC","t":"과속·신호·안전모"},{"r":"서울","d":"서초구","n":"서래로 14 프랑스학교 앞(반포동, 스쿨존)","a":"","dir":"방배중학교→사평대로","t":"과속·신호·안전모"},{"r":"서울","d":"서초구","n":"서운로 서초그랑자이아파트 앞(서초동)","a":"","dir":"서이초교 교차로→무지개아파트 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"서초구","n":"방재천로4길 23 이수초교 앞(방배동, 스쿨존)","a":"","dir":"청두곶길→사당역","t":"과속·신호·안전모"},{"r":"서울","d":"서초구","n":"사평대로 343 KCC빌딩 건너편(반포동)","a":"","dir":"교보타워사거리→반포IC","t":"과속·신호·안전모"},{"r":"서울","d":"서초구","n":"서초대로 396 진흥아파트 교차로(서초동)","a":"","dir":"교대역→강남역사거리","t":"과속·신호·안전모"},{"r":"서울","d":"서초구","n":"서초중앙로 220 반포래미안아이파크 앞","a":"","dir":"교대역→삼호가든 사거리","t":"과속·신호·안전모"},{"r":"서울","d":"서초구","n":"효령로 225 서울고교 앞(서초동)","a":"","dir":"서초3동 사거리→서울고교 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"서초구","n":"올림픽대로 한남대교 분기점(잠원동)","a":"","dir":"반포대교→동호대교","t":"과속·신호·안전모"},{"r":"서울","d":"서초구","n":"반포대로 222 서울성모병원 교차로(반포동)","a":"","dir":"서초역 사거리→반포대교","t":"과속·신호·안전모"},{"r":"서울","d":"서초구","n":"남부순환로 2271 경남아파트앞 교차로(방배동)","a":"","dir":"예술의전당 교차로→사당역사거리","t":"과속·신호·안전모"},{"r":"서울","d":"중랑구","n":"사가정로 장안교사거리(면목동)","a":"","dir":"사가정역 교차로→장안동삼거리","t":"과속·신호·안전모"},{"r":"서울","d":"중랑구","n":"망우로 상봉지하차도 삼거리(상봉동)","a":"","dir":"코스트코→상봉역삼거리","t":"과속·신호·안전모"},{"r":"서울","d":"강동구","n":"풍성로 251 한산초교 앞(둔촌동, 스쿨존)","a":"","dir":"신성아파트 교차로→둔촌동역 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"강동구","n":"구천면로 502 한양아파트 앞(명일동, 스쿨존)","a":"","dir":"한영중학교→명일여자고교","t":"과속·신호·안전모"},{"r":"서울","d":"강동구","n":"고덕로79길 고덕초교 앞(고덕동, 스쿨존)","a":"","dir":"상일동역사거리→아리수로","t":"과속·신호·안전모"},{"r":"서울","d":"강동구","n":"아리수로 340 동명근린공원(고덕동, 스쿨존)","a":"","dir":"샘터근린공원→강일동역 입구 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"강동구","n":"고덕로 강일역 앞(강일동, 스쿨존)","a":"","dir":"고덕천교차로→강일9·10단지","t":"과속·신호·안전모"},{"r":"서울","d":"강동구","n":"풍성로 105 부흥교회 앞(성내동)","a":"","dir":"성내삼성아파트→영파여중고앞 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"강동구","n":"천중로 64 금강유치원 앞(천호동)","a":"","dir":"천호동공원사거리→천일고교","t":"과속·신호·안전모"},{"r":"서울","d":"강동구","n":"천중로 161 천동초교 건너편(천호동)","a":"","dir":"천동초교입구 교차로→동신중학교","t":"과속·신호·안전모"},{"r":"서울","d":"강동구","n":"동남로82길 94-54 강덕초교 앞(고덕동, 스쿨존)","a":"","dir":"고덕중학교→한국구화학교","t":"과속·신호·안전모"},{"r":"서울","d":"중구","n":"창경궁로 46 을지로4가 교차로","a":"","dir":"청계4가 교차로→중구청 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"중구","n":"다산로 128 약수역사거리(신당동)","a":"","dir":"버티고개역→청구역사거리","t":"과속·신호·안전모"},{"r":"서울","d":"은평구","n":"응암로 201 응암오거리(응암동)","a":"","dir":"응암시장 교차로→북가좌사거리","t":"과속·신호·안전모"},{"r":"서울","d":"은평구","n":"통일로 736 불광역 교차로(불광동)","a":"","dir":"서울혁신파크 교차로→동명여고 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"노원구","n":"한글비석로 566 동일초교 앞(상계동, 스쿨존)","a":"","dir":"마들역 교차로→동부간선도로","t":"과속·신호·안전모"},{"r":"서울","d":"노원구","n":"동일로216길 66 상수초교 앞(상계동, 스쿨존)","a":"","dir":"상계2·6단지 교차로→상계중학교","t":"과속·신호·안전모"},{"r":"서울","d":"노원구","n":"공릉로 304 연촌조교 앞(하계동, 스쿨존)","a":"","dir":"한천중학교→노원자동차검사소 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"노원구","n":"공릉로 430 청계초교 건너편(중계동, 스쿨존)","a":"","dir":"용동초교 교차로→대진여고 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"노원구","n":"노원로18길 41 서울동천학교 건너편(하계동)","a":"","dir":"노원경찰서→서라벌고교","t":"과속·신호·안전모"},{"r":"서울","d":"노원구","n":"중계로 143 수암초교앞 교차로(중계동, 스쿨존)","a":"","dir":"불암초교→노원우체국","t":"과속·신호·안전모"},{"r":"서울","d":"노원구","n":"월계로55길 48 연지초교 건너편(월계동, 스쿨존)","a":"","dir":"월계역입구 교차로→녹천중학교","t":"과속·신호·안전모"},{"r":"서울","d":"노원구","n":"동일로198길 24 아이누리어린이집앞(공릉동)","a":"","dir":"서울과기대입구 교차로→동산고교","t":"과속·신호·안전모"},{"r":"서울","d":"노원구","n":"동일로 중계역 교차로(중계동)","a":"","dir":"상계백병원 교차로→중계근린공원 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"용산구","n":"백범로 338 용산구보건소 건너편(원효로2가)","a":"","dir":"효창공원앞역→삼각지역","t":"과속·신호·안전모"},{"r":"서울","d":"강남구","n":"남부순환로 2803 매봉터널교차로(도곡동)","a":"","dir":"도곡역 교차로→매봉역 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"강남구","n":"강남대로 616 신사역 교차로(신사동)","a":"","dir":"논현역 교차로→한남대교","t":"과속·신호·안전모"},{"r":"서울","d":"양천구","n":"신정로 300 신정현대5차 아파트 앞(신정동)","a":"","dir":"서부트럭터미널→신트리공원앞 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"송파구","n":"송파대로 260 가락시장역 교차로(가락동)","a":"","dir":"문정역 교차로→송파역","t":"과속·신호·안전모"},{"r":"서울","d":"성북구","n":"안암로 고대앞사거리(안암동5가)","a":"","dir":"안암오거리→고대앞삼거리","t":"과속·신호·안전모"},{"r":"서울","d":"성북구","n":"정릉로 394 돈암1동 주민센터 앞(돈암동)","a":"","dir":"길음교 교차로→종암사거리","t":"과속·신호·안전모"},{"r":"서울","d":"서대문구","n":"통일로 독립문 교차로(현저동)","a":"","dir":"무악재역→독립문역 사거리","t":"과속·신호·안전모"},{"r":"서울","d":"마포구","n":"양화로 133 홍대입구역사거리(서교동)","a":"","dir":"동교동삼거리→서교동사거리","t":"과속·신호·안전모"},{"r":"서울","d":"금천구","n":"디지털로 121 디지털3단지 교차로(가산동)","a":"","dir":"수출의다리→철산대교 사거리","t":"과속·신호·안전모"},{"r":"서울","d":"구로구","n":"경인로 173 오류동삼거리(오류동)","a":"","dir":"오류IC→동부제강입구 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"관악구","n":"남부순환로 1742 봉천역 1번출구(봉천동)","a":"","dir":"신림역 교차로→서울대입구역 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"관악구","n":"남부순환로 1471 난곡사거리(신림동)","a":"","dir":"신림역 교차로→구로전화국 교차로","t":"과속·신호·안전모"},{"r":"서울","d":"강북구","n":"솔샘로 253 삼양동사거리(미아동)","a":"","dir":"삼양입구사거리→솔샘역","t":"과속·신호·안전모"},{"r":"경기","d":"성남시 중원구","n":"중앙동사거리","a":"","dir":"","t":"과속·신호·안전모"},{"r":"경기","d":"성남시 중원구","n":"섬마을입구사거리","a":"","dir":"","t":"과속·신호·안전모"},{"r":"경기","d":"수원시 장안구","n":"연무동 평생학습관 사거리","a":"","dir":"","t":"과속·신호·안전모"},{"r":"경기","d":"수원시","n":"경수대로 영화초교사거리","a":"","dir":"","t":"과속·신호·안전모"},{"r":"경기","d":"용인시 수지구","n":"LG5차삼거리","a":"","dir":"","t":"과속·신호·안전모"},{"r":"경기","d":"용인시 처인구","n":"역북동 용인소방서 입구 삼거리","a":"","dir":"명지교차로→명지대입구사거리","t":"과속·신호·안전모"},{"r":"경기","d":"용인시 기흥구","n":"마북동 마북삼거리","a":"","dir":"보정역→구성사거리","t":"과속·신호·안전모"},{"r":"경기","d":"안산시","n":"문화예술의전당 앞","a":"","dir":"","t":"과속·신호·안전모"},{"r":"경기","d":"부천시","n":"신흥로 전화국사거리","a":"","dir":"","t":"과속·신호·안전모"},{"r":"경기","d":"화성시","n":"남양읍 시청후문","a":"","dir":"","t":"과속·신호·안전모"},{"r":"경기","d":"화성시","n":"향남읍 상신리 상신성결교회 앞 사거리","a":"","dir":"","t":"과속·신호·안전모"},{"r":"경기","d":"하남시","n":"신장초교 사거리","a":"","dir":"","t":"과속·신호·안전모"},{"r":"경기","d":"하남시","n":"미사남측상가 앞","a":"","dir":"","t":"과속·신호·안전모"},{"r":"경기","d":"하남시","n":"e편한세상 미사오피스텔 앞","a":"","dir":"","t":"과속·신호·안전모"},{"r":"경기","d":"하남시","n":"미사역 효성해링턴타워 오피스텔 앞","a":"","dir":"","t":"과속·신호·안전모"},{"r":"경기","d":"하남시","n":"하남시청 맞은편","a":"","dir":"","t":"과속·신호·안전모"},{"r":"경기","d":"하남시","n":"위례 스타필드시티 삼거리","a":"","dir":"","t":"과속·신호·안전모"},{"r":"경기","d":"과천시","n":"소방서삼거리","a":"","dir":"","t":"과속·신호·안전모"},{"r":"경기","d":"과천시","n":"남태령지하차도","a":"","dir":"","t":"과속·신호·안전모"},{"r":"경기","d":"양주시","n":"광적면 덕도리 768-6 이곡초교 보호구역","a":"","dir":"","t":"양방향(전·후면)"},{"r":"경기","d":"의정부시","n":"신곡동 605-11 청룡초교 보호구역","a":"","dir":"","t":"양방향(전·후면)"},{"r":"경기","d":"구리시","n":"인창동 663 동구초교 보호구역","a":"","dir":"","t":"양방향(전·후면)"},{"r":"경기","d":"고양시 덕양구","n":"덕은동 520-294 덕은한강초교 보호구역","a":"","dir":"","t":"양방향(전·후면)"},{"r":"경기","d":"의정부시","n":"금오동 일대(경기북부청 후면 25대)","a":"","dir":"","t":"과속·신호·안전모"},{"r":"경기","d":"포천시","n":"수입교차로 일대(47번 국도)","a":"","dir":"","t":"과속·신호·안전모"},{"r":"인천","d":"부평구","n":"백마장입구~부평시장역 구간","a":"","dir":"이륜차 적발 1위 구간","t":"구간 과속·안전모"},{"r":"인천","d":"부평구","n":"부흥중학교~부흥초등학교 구간","a":"","dir":"","t":"구간 과속·안전모"},{"r":"인천","d":"미추홀구","n":"제일시장 앞","a":"","dir":"제한속도 30km/h","t":"과속·신호"},{"r":"인천","d":"미추홀구","n":"옛 시민회관~석바위 구간","a":"","dir":"","t":"구간 과속·안전모"},{"r":"인천","d":"중구","n":"만석부두~인천역 구간","a":"","dir":"","t":"구간 과속·안전모"},{"r":"인천","d":"영종구","n":"중산동 1994~1992 구간","a":"","dir":"설치 추진(행정예고)","t":"구간 후면 과속"},{"r":"인천","d":"영종구","n":"중산동 1992~1999 구간","a":"","dir":"설치 추진(행정예고)","t":"구간 후면 과속"},{"r":"인천","d":"영종구","n":"운서동 3157-1","a":"","dir":"설치 추진(행정예고)","t":"신호·과속"},{"r":"인천","d":"영종구","n":"남북동 503-8","a":"","dir":"설치 추진(행정예고)","t":"신호·과속"},{"r":"인천","d":"영종구","n":"덕교동 51-8","a":"","dir":"설치 추진(행정예고)","t":"신호·과속"},{"r":"대전","d":"서구","n":"둔산동 공작네거리","a":"","dir":"문정4→공작4","t":"과속·신호·안전모"},{"r":"대전","d":"서구","n":"관저동 느리울네거리","a":"","dir":"건양대병원4→가수원4","t":"과속·신호·안전모"},{"r":"광주","d":"광산구","n":"장신로 국민은행 사거리(수완지구)","a":"","dir":"수완지구대→롯데아울렛","t":"과속·신호·안전모"},{"r":"광주","d":"서구","n":"상무대로 881 일원","a":"","dir":"","t":"과속·신호·안전모"},{"r":"광주","d":"동구","n":"학동교회 앞 일방통행로","a":"","dir":"","t":"과속·신호·안전모"},{"r":"광주","d":"동구","n":"금남로5가 교차로","a":"","dir":"","t":"과속·신호·안전모"},{"r":"대구","d":"동구","n":"동부로 159-1 동대구역네거리(신천동 328-1)","a":"","dir":"경북수협네거리→신천네거리","t":"과속·신호"},{"r":"대구","d":"서구","n":"와룡로 464 이현검사소 동측네거리","a":"","dir":"서대구공단네거리→서대구역네거리","t":"과속·신호"},{"r":"대구","d":"수성구","n":"들안로 274 수성시장네거리","a":"","dir":"궁전삼거리→동성학교네거리","t":"과속·신호"},{"r":"대구","d":"수성구","n":"달구벌대로 2301 대구은행네거리(수성동4가 1085-50)","a":"","dir":"수성네거리→수성교","t":"과속·신호"},{"r":"대구","d":"달서구","n":"상화로 272 한국토지주택공사건너(상인동 1332-396)","a":"","dir":"월곡네거리→상화네거리","t":"과속·신호"},{"r":"대구","d":"달서구","n":"이곡공원로54 대구지방조달청건너(이곡동 1301-1)(이곡생수공원→국민연금네거리","a":"","dir":"","t":"과속·신호"},{"r":"대구","d":"달성군","n":"논공읍 논공로 511 평화이엔지앞","a":"","dir":"델파이삼거리→동아제약네거리","t":"과속·신호"},{"r":"대구","d":"서구","n":"서대구로 29길 37 서대구역화성파크드림723동건너","a":"","dir":"중리초교 보호구역, 후기성도교회→이현지역아동센터","t":"과속"},{"r":"대구","d":"서구","n":"당산로 376 후기성도교회앞","a":"","dir":"중리초교 보호구역, 중리네거리→대구서구문화회관","t":"과속·신호"},{"r":"대구","d":"수성구","n":"동대구로 300 (범어동) 범어롯데캐슬 횡단보도1","a":"","dir":"수성구민운동장역→범어네거리","t":"과속·신호"},{"r":"대구","d":"수성구","n":"동대구로 300 (범어동) 범어롯데캐슬 횡단보도2","a":"","dir":"수성구민운동장역→범어네거리","t":"과속·신호"},{"r":"대구","d":"수성구","n":"달구벌대로 2450 (범어동) 수성구청 앞1","a":"","dir":"범어네거리→만촌네거리","t":"과속·신호"},{"r":"대구","d":"수성구","n":"달구벌대로 2450 (범어동) 수성구청 앞2","a":"","dir":"범어네거리→만촌네거리","t":"과속·신호"},{"r":"대구","d":"달서구","n":"장기로(성당동467-2) 대구대표도시숲남서측횡단보도","a":"","dir":"두리봉네거리→동해유치원","t":"과속"},{"r":"대구","d":"달서구","n":"월배로 48 진천역AK그랑폴리스2차@건너","a":"","dir":"유천네거리→진천네거리","t":"과속·신호"},{"r":"대구","d":"달서구","n":"상화로 93 대곡청구제너스@건너","a":"","dir":"진천남네거리→유천네거리","t":"과속·신호"},{"r":"대구","d":"달서구","n":"한실로 36-1 진천남네거리","a":"","dir":"노전초교→진천네거리","t":"과속·신호"},{"r":"대구","d":"서구","n":"문화로230 평리초등학교 서측","a":"","dir":"대평리시장→서구청","t":"과속"},{"r":"대구","d":"수성구","n":"지범로 59 동아스포츠센터 앞","a":"","dir":"두산오거리→지산역","t":"과속·신호"},{"r":"대구","d":"수성구","n":"파동로42 수성해모로하이엔@ 건너","a":"","dir":"가창교→수성못오거리","t":"과속·신호"},{"r":"대구","d":"남구","n":"대명로(대명동 3076) 대명역센트럴엘리프@ 건너","a":"","dir":"앞산빨래터→대명역교차로","t":"과속"},{"r":"대구","d":"수성구","n":"국채보상로 938(범어동) 동대구가스충전소 남동측횡단보도","a":"","dir":"벤처밸리네거리→동원초교","t":"과속"},{"r":"대구","d":"달서구","n":"진천로16길 91(진천동) 진천월성위너파크@ 앞","a":"","dir":"월배초교보호구역, 월배역더샵@→라온센텀@","t":"과속"},{"r":"대구","d":"달서구","n":"조암남로32길 55(유천동) 용천초교 앞","a":"","dir":"용천초교보호구역, 용천초교→월배쌍용예가@","t":"과속"},{"r":"대구","d":"달서구","n":"월성로 74-1(월성동) 학산초교 건너","a":"","dir":"학산초교보호구역, 학산초교교차로→학산중학교","t":"과속"},{"r":"대구","d":"달서구","n":"와룡로31길 22(감삼동) 힐스테이트죽전역더퍼스트@ 앞","a":"","dir":"장보고식자재마트→화성파크드림@","t":"과속"},{"r":"대구","d":"달서구","n":"장기로(성당동 461-5) 대구대표도시숲 남서측횡단보도 건너","a":"","dir":"동해유치원→두리봉네거리","t":"과속"},{"r":"대구","d":"달성군","n":"화원읍 화암로 111(명곡리) 화남초교 건너","a":"","dir":"화남초교보호구역, 화원119안전센터→명천교","t":"과속"},{"r":"대구","d":"중구","n":"태평로 53 대구역경남센트로팰리스APT","a":"","dir":"태평네거리→달성네거리","t":"과속·신호"},{"r":"대구","d":"동구","n":"동호로 40 동호초교 건너","a":"","dir":"동호초교보호구역,동호동근린공원→강동중학교","t":"과속·신호"},{"r":"대구","d":"동구","n":"안심로 411 이마트반야월점 200m전","a":"","dir":"안심역→각산역","t":"과속·신호"},{"r":"대구","d":"동구","n":"이노밸리로 255 새론중학교","a":"","dir":"한국부동산원→각산비나리공원","t":"과속·신호"},{"r":"대구","d":"동구","n":"경안로(각산동1060) 새론공원 서측","a":"","dir":"각산비나리공원→대구일과학고","t":"과속·신호"},{"r":"대구","d":"동구","n":"신암북로 38-2 동부초교건너","a":"","dir":"동부초교보호구역,기상대기념공원→신암공원","t":"과속·신호"},{"r":"대구","d":"서구","n":"국채보상로 288-2 서대구전화국교차로(비산)","a":"","dir":"평리초교보호구역,신평리네거리→비산네거리","t":"과속·신호"},{"r":"대구","d":"서구","n":"달서로 131-1 서부시장 건너","a":"","dir":"북비산네거리→비산네거리","t":"과속·신호"},{"r":"대구","d":"서구","n":"고성로 124-1 달성초교 건너","a":"","dir":"달성초교보호구역,원대네거리→달성초등네거리","t":"과속·신호"},{"r":"대구","d":"남구","n":"대덕로 161 봉덕2차화성파크드림","a":"","dir":"중동교남단교차로→캠프워커","t":"과속·신호"},{"r":"대구","d":"수성구","n":"희망로 203 황금초등학교교차로(희망로네거리)","a":"","dir":"어린이세상삼거리→희망로네거리","t":"과속·신호"},{"r":"대구","d":"수성구","n":"희망로 198 황금초등학교교차로(어린이세상)","a":"","dir":"희망로네거리→어린이세상삼거리","t":"과속·신호"},{"r":"대구","d":"수성구","n":"명덕로 (범어동 805-394) 제2범어교교차로","a":"","dir":"수성시장네거리→동대구로","t":"과속·신호"},{"r":"대구","d":"달서구","n":"새방로 62 대구세명학교","a":"","dir":"세명학교보호구역,성곡중학교→새방지하차도","t":"과속·신호"},{"r":"대구","d":"달성군","n":"국가산단대로70길(창리 1504)구지중북서측","a":"","dir":"세현유치원보호구역, 서한이다음→산전남편교차로","t":"과속·신호"},{"r":"대구","d":"달성군","n":"유가읍 현풍로 245 테크노3초교 앞","a":"","dir":"테크노3초교보호구역,쌍계오거리→쌍계삼거리","t":"과속·신호"},{"r":"대구","d":"달성군","n":"유가읍 현풍로 245 테크노3초교 건너","a":"","dir":"테크노3초교보호구역,쌍계삼거리→쌍계오거리","t":"과속·신호"},{"r":"대구","d":"달성군","n":"논공읍 금강로(금포리 2470-12) 금포초교 앞","a":"","dir":"금포초교보호구역,달성군청→금포1교","t":"과속·신호"},{"r":"대구","d":"달성군","n":"화원읍 명곡로(명곡리 146) 명곡초교 건너","a":"","dir":"명곡초교보호구역,명곡초교→명곡우체국","t":"과속·신호"},{"r":"대구","d":"북구","n":"내곡로 73 삼영초교","a":"","dir":"삼영초교보호구역,브라운스톤강북아파트→E편한세상대구금호아파트","t":"과속·신호"},{"r":"대구","d":"북구","n":"동천로 33 함지초교 북동측삼거리","a":"","dir":"함지초교보호구역,동천공원네거리→동평초등네거리","t":"과속·신호"},{"r":"대구","d":"군위군","n":"우보면 동부로 이화교 북편","a":"","dir":"영천→의성 방면","t":"과속"},{"r":"대구","d":"군위군","n":"우보면 동부로 이화교 북편","a":"","dir":"의성→영천 방면","t":"과속"}];
+</script>
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+  function num(v, d) {
+    var n = parseFloat(String(v === null || v === undefined ? '' : v).replace(/[^0-9.\-]/g, ''));
+    return isFinite(n) ? n : d;
+  }
+  function won(n) {
+    if (!isFinite(n)) { n = 0; }
+    var r = Math.round(n);
+    return (r < 0 ? '-' : '') + Math.abs(r).toLocaleString('ko-KR');
+  }
+  function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
+
+  /* ---------- storage ---------- */
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, String(v)); return true; } catch (e) { return false; } }
+  function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  function lsKeys() {
+    var out = [];
+    try {
+      for (var i = 0; i < window.localStorage.length; i++) {
+        var k = window.localStorage.key(i);
+        if (k) { out.push(k); }
+      }
+    } catch (e) {}
+    return out;
+  }
+  function ssGet(k) { try { return window.sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { window.sessionStorage.setItem(k, String(v)); } catch (e) {} }
+
+  /* ---------- persist inputs (only on user input) ---------- */
+  function bindPersist() {
+    $$('[data-p]').forEach(function (el) {
+      var key = 'nia.' + el.getAttribute('data-p');
+      var saved = lsGet(key);
+      if (saved !== null) {
+        if (el.type === 'checkbox') {
+          el.checked = saved === '1';
+        } else {
+          el.value = saved;
+        }
+      }
+      var handler = function () {
+        if (el.type === 'checkbox') {
+          lsSet(key, el.checked ? '1' : '0');
+        } else {
+          lsSet(key, el.value);
+        }
+      };
+      el.addEventListener('input', handler);
+      el.addEventListener('change', handler);
+    });
+    $$('.tg').forEach(function (tg) {
+      var cb = tg.querySelector('input');
+      var sync = function () { tg.classList.toggle('on', !!cb.checked); };
+      sync();
+      cb.addEventListener('change', sync);
+    });
+  }
+
+  /* ---------- tabs ---------- */
+  var TABS = ['delivery', 'worker', 'freelancer', 'game'];
+  function showTab(name) {
+    if (TABS.indexOf(name) < 0) { name = 'delivery'; }
+    TABS.forEach(function (t) {
+      var panel = $('#panel-' + t);
+      var btn = $('#tab-' + t);
+      var on = t === name;
+      if (panel) { panel.classList.toggle('active', on); }
+      if (btn) { btn.setAttribute('aria-selected', on ? 'true' : 'false'); }
+    });
+    ssSet('nia.tab', name);
+    if (name === 'game' && window.__niaGame) { window.__niaGame.refreshSize(); }
+    var panel = $('#panel-' + name);
+    if (panel) { window.scrollTo(0, 0); }
+  }
+  $$('[data-goto]').forEach(function (b) {
+    b.addEventListener('click', function () { showTab(b.getAttribute('data-goto')); });
+  });
+
+  /* ================= 배달 계산기 ================= */
+  var dEls = {
+    count: $('#dCount'), price: $('#dPrice'), km: $('#dKm'), fuel: $('#dFuel'),
+    eff: $('#dEff'), unit: $('#dUnit'), tax: $('#dTax'), ins: $('#dIns'),
+    net: $('#dNet'), month: $('#dMonth'), perKm: $('#dPerKm'), perOrder: $('#dPerOrder'),
+    gross: $('#dGross'), cost: $('#dCost')
+  };
+  var FUEL_PRESET = {
+    gas: { eff: '35', unit: '1650', effLabel: '연비', effUnit: 'km/L', unitLabel: '휘발유가', unitUnit: '원/L' },
+    ev: { eff: '5', unit: '350', effLabel: '연비', effUnit: 'km/kWh', unitLabel: '전기요금', unitUnit: '원/kWh' }
+  };
+  function applyFuelMode() {
+    var p = FUEL_PRESET[dEls.fuel.value] || FUEL_PRESET.gas;
+    $('#dEffLabel').textContent = p.effLabel;
+    $('#dEffUnit').textContent = p.effUnit;
+    $('#dUnitLabel').textContent = p.unitLabel;
+    $('#dUnitUnit').textContent = p.unitUnit;
+  }
+  function calcDelivery() {
+    var count = Math.max(0, num(dEls.count.value, 0));
+    var price = Math.max(0, num(dEls.price.value, 0));
+    var km = Math.max(0, num(dEls.km.value, 0));
+    var eff = Math.max(0.01, num(dEls.eff.value, 1));
+    var unitPrice = Math.max(0, num(dEls.unit.value, 0));
+    var gross = count * price;
+    var fuelCost = km > 0 ? (km / eff) * unitPrice : 0;
+    var rate = 0;
+    if (dEls.tax.checked) { rate += 0.033; }
+    if (dEls.ins.checked) { rate += 0.018; }
+    var deduct = gross * rate;
+    var net = gross - fuelCost - deduct;
+    dEls.gross.textContent = won(gross) + ' 원';
+    dEls.cost.textContent = won(fuelCost + deduct) + ' 원';
+    dEls.net.textContent = won(net) + ' 원';
+    dEls.month.textContent = won(net * 25) + ' 원';
+    dEls.perKm.textContent = km > 0 ? won(net / km) + ' 원' : '-';
+    dEls.perOrder.textContent = count > 0 ? won(net / count) + ' 원' : '-';
+    dEls.net.parentNode.classList.toggle('warn', net < 0);
+    return { net: net, gross: gross, cost: fuelCost + deduct };
+  }
+  ['dCount', 'dPrice', 'dKm', 'dEff', 'dUnit'].forEach(function (id) {
+    var el = $('#' + id);
+    if (el) { el.addEventListener('input', calcDelivery); }
+  });
+  [dEls.tax, dEls.ins].forEach(function (el) { el.addEventListener('change', calcDelivery); });
+  dEls.fuel.addEventListener('change', function () {
+    var p = FUEL_PRESET[dEls.fuel.value] || FUEL_PRESET.gas;
+    dEls.eff.value = p.eff;
+    dEls.unit.value = p.unit;
+    lsSet('nia.d.eff', p.eff);
+    lsSet('nia.d.unit', p.unit);
+    applyFuelMode();
+    calcDelivery();
+  });
+
+  /* 기록 저장 */
+  function todayKey() {
+    var d = new Date();
+    var m = String(d.getMonth() + 1); if (m.length < 2) { m = '0' + m; }
+    var dd = String(d.getDate()); if (dd.length < 2) { dd = '0' + dd; }
+    return d.getFullYear() + '-' + m + '-' + dd;
+  }
+  var REC_PREFIX = 'nia.dly.rec.';
+  function renderHistory() {
+    var box = $('#dHistory');
+    if (!box) { return; }
+    var recs = [];
+    lsKeys().forEach(function (k) {
+      if (k.indexOf(REC_PREFIX) !== 0) { return; }
+      var raw = lsGet(k);
+      if (!raw) { return; }
+      var o = null;
+      try { o = JSON.parse(raw); } catch (e) { o = null; }
+      if (!o) { return; }
+      recs.push({ key: k, date: k.slice(REC_PREFIX.length), o: o });
+    });
+    recs.sort(function (a, b) { return a.date < b.date ? 1 : -1; });
+    recs = recs.slice(0, 10);
+    box.textContent = '';
+    if (!recs.length) {
+      var p = document.createElement('div');
+      p.className = 'empty';
+      p.textContent = '아직 저장한 기록이 없습니다. 오늘 계산하고 저장해 보세요.';
+      box.appendChild(p);
+      return;
+    }
+    recs.forEach(function (r) {
+      var item = document.createElement('div');
+      item.className = 'item';
+      var meta = document.createElement('div');
+      meta.className = 'meta';
+      var d = document.createElement('span');
+      d.className = 'badge gray mono';
+      d.textContent = r.date;
+      meta.appendChild(d);
+      var n = document.createElement('div');
+      n.className = 'n mono';
+      n.textContent = won(r.o.net) + ' 원';
+      item.appendChild(meta);
+      item.appendChild(n);
+      var sub = document.createElement('div');
+      sub.className = 'd';
+      sub.textContent = (r.o.count || 0) + '건 · 단가 ' + won(r.o.price || 0) + '원 · ' + (r.o.km || 0) + 'km';
+      item.appendChild(sub);
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'btn sm ghost';
+      del.textContent = '삭제';
+      del.style.marginTop = '6px';
+      del.addEventListener('click', function () {
+        lsDel(r.key);
+        renderHistory();
+      });
+      item.appendChild(del);
+      box.appendChild(item);
+    });
+  }
+  var saveBtn = $('#dSave');
+  if (saveBtn) {
+    saveBtn.addEventListener('click', function () {
+      var res = calcDelivery();
+      var payload = {
+        net: Math.round(res.net),
+        gross: Math.round(res.gross),
+        cost: Math.round(res.cost),
+        count: Math.round(num(dEls.count.value, 0)),
+        price: Math.round(num(dEls.price.value, 0)),
+        km: Math.round(num(dEls.km.value, 0)),
+        ts: Date.now()
+      };
+      var ok = lsSet(REC_PREFIX + todayKey(), JSON.stringify(payload));
+      var msg = $('#dSaveMsg');
+      msg.textContent = ok
+        ? '저장 완료 · ' + todayKey() + ' 순수익 ' + won(payload.net) + '원 (기록은 이 기기에 남습니다)'
+        : '이 브라우저에서는 저장이 막혀 있어요. 보기 전용 링크에서는 저장되지 않습니다.';
+      renderHistory();
+    });
+  }
+  var resetBtn = $('#dReset');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', function () {
+      var defs = { dCount: 25, dPrice: 4500, dKm: 90, dEff: 35, dUnit: 1650 };
+      Object.keys(defs).forEach(function (id) {
+        var el = $('#' + id);
+        el.value = defs[id];
+        lsSet('nia.' + el.getAttribute('data-p'), defs[id]);
+      });
+      dEls.tax.checked = true; dEls.ins.checked = false;
+      lsSet('nia.d.tax', '1'); lsSet('nia.d.ins', '0');
+      $$('.tg').forEach(function (tg) {
+        var cb = tg.querySelector('input');
+        tg.classList.toggle('on', !!cb.checked);
+      });
+      calcDelivery();
+    });
+  }
+
+  /* ================= 단속카메라 ================= */
+  var camRegion = $('#camRegion');
+  var camQuery = $('#camQuery');
+  var camList = $('#camList');
+  var camCount = $('#camCount');
+
+  function normalize(s) { return String(s || '').toLowerCase().replace(/\s+/g, ''); }
+
+  function renderCameras() {
+    if (!camList) { return; }
+    var region = camRegion.value;
+    var q = normalize(camQuery.value);
+    var hits = CAMERAS.filter(function (c) {
+      if (region !== '전체' && c.r !== region) { return false; }
+      if (!q) { return true; }
+      var hay = normalize(c.r + c.d + c.n + c.a + c.dir + c.t);
+      return hay.indexOf(q) >= 0;
+    });
+    camCount.textContent = hits.length
+      ? hits.length + '곳을 찾았습니다' + (hits.length > 60 ? ' (상위 60곳 표시)' : '')
+      : '일치하는 지점이 없습니다';
+    camList.textContent = '';
+    if (!hits.length) {
+      var e = document.createElement('div');
+      e.className = 'empty';
+      if (q.indexOf('사하') >= 0 || q.indexOf('하단') >= 0 || q.indexOf('감천') >= 0 || q.indexOf('장림') >= 0 || q.indexOf('다대') >= 0) {
+        e.textContent = '사하구는 2025년 12월 사하경찰서가 후면 단속장비 12개소 추가 설치를 고시했습니다. 지점 목록은 사하경찰서 공고 첨부파일(행정예고)로 확인할 수 있어요.';
+      } else {
+        e.textContent = '예: 부전, 금곡, 중앙대로, 해운대';
+      }
+      camList.appendChild(e);
+      return;
+    }
+    hits.slice(0, 60).forEach(function (c) {
+      var item = document.createElement('div');
+      item.className = 'item';
+      var meta = document.createElement('div');
+      meta.className = 'meta';
+      var b1 = document.createElement('span');
+      b1.className = 'badge';
+      b1.textContent = c.r + ' ' + c.d;
+      meta.appendChild(b1);
+      var b2 = document.createElement('span');
+      b2.className = 'badge type';
+      b2.textContent = c.t;
+      meta.appendChild(b2);
+      item.appendChild(meta);
+      var n = document.createElement('div');
+      n.className = 'n';
+      n.textContent = c.n;
+      item.appendChild(n);
+      if (c.dir) {
+        var d = document.createElement('div');
+        d.className = 'd';
+        d.appendChild(document.createTextNode('단속 방향 '));
+        var b = document.createElement('b');
+        b.textContent = c.dir;
+        d.appendChild(b);
+        item.appendChild(d);
+      }
+      camList.appendChild(item);
+    });
+  }
+  if (camRegion) {
+    camRegion.addEventListener('change', renderCameras);
+    camQuery.addEventListener('input', renderCameras);
+    $$('[data-quick]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var v = btn.getAttribute('data-quick');
+        if (v === '부산') { camRegion.value = '부산'; camQuery.value = ''; }
+        else if (v === '') { camRegion.value = '전체'; camQuery.value = ''; }
+        else { camRegion.value = '부산'; camQuery.value = v; }
+        lsSet('nia.cam.region', camRegion.value);
+        lsSet('nia.cam.q', camQuery.value);
+        renderCameras();
+      });
+    });
+  }
+
+  /* ================= K-패스 ================= */
+  var kEls = { cost: $('#kCost'), count: $('#kCount'), type: $('#kType'),
+    refund: $('#kRefund'), year: $('#kYear'), real: $('#kReal'), note: $('#kNote') };
+  function calcKpass() {
+    var cost = Math.max(0, num(kEls.cost.value, 0));
+    var count = Math.max(0, num(kEls.count.value, 0));
+    var rate = num(kEls.type.value, 20) / 100;
+    var note = '';
+    var eligible = cost;
+    if (count < 15) {
+      eligible = 0;
+      note = '월 15회 이상 이용해야 환급 대상입니다. (현재 ' + Math.round(count) + '회)';
+    } else if (count > 60) {
+      eligible = cost * (60 / count);
+      note = '월 60회까지만 적립됩니다. 초과분은 환급 대상에서 제외했습니다.';
+    } else {
+      note = '월 15회 이상 조건을 충족했습니다.';
+    }
+    var refund = eligible * rate;
+    kEls.refund.textContent = won(refund) + ' 원';
+    kEls.year.textContent = won(refund * 12) + ' 원';
+    kEls.real.textContent = won(Math.max(0, cost - refund)) + ' 원';
+    kEls.note.textContent = note;
+  }
+  ['kCost', 'kCount'].forEach(function (id) {
+    var el = $('#' + id);
+    if (el) { el.addEventListener('input', calcKpass); }
+  });
+  if (kEls.type) { kEls.type.addEventListener('change', calcKpass); }
+
+  /* ================= 체크리스트 ================= */
+  var WORKER_CHECKS = [
+    { id: 'rent', t: '월세 세액공제 서류 챙기기', s: '총급여 8천만원 이하 무주택 세대주 · 12월분 지급 후 계약서·이체내역 제출' },
+    { id: 'pension', t: '연금저축·IRP 납입 마무리', s: '연 900만원(IRP 포함)까지 세액공제 · 12월 31일 이전 입금' },
+    { id: 'transit', t: '대중교통·전통시장 사용액 확인', s: '총급여 7천만원 이하 · 각각 연 80만원 한도' },
+    { id: 'scaling', t: '건강보험 스케일링 연 1회', s: '12월 31일까지 · 1년에 한 번만 적용됩니다' },
+    { id: 'tel', t: '12월 통신사·카드 연말 혜택 확인', s: '통신비 할인·포인트 소멸·케이뱅크 등 이벤트 정리' },
+    { id: 'preview', t: '홈택스 연말정산 미리보기 돌려보기', s: '환급·추납 예상액을 미리 확인하면 12월 지출을 조정할 수 있어요' },
+    { id: 'medical', t: '의료비·교육비 영수증 모으기', s: '카드·현금영수증 미리 합산해 두면 회사 제출이 빠릅니다' },
+    { id: 'giving', t: '기부금·문화비 지출 정리', s: '연말 기부·공연·도서 구입분 소득공제 반영' }
+  ];
+  var FREE_CHECKS = [
+    { id: 'nhis', t: '지역건보료 소득조정 전 전년도 소득과 비교', s: '소득이 줄었는데 보험료가 올랐다면 건보공단에 소득 조정 신청을 검토' },
+    { id: 'rider', t: '이륜차 유상운송보험 가입 확인', s: '2026년 12월 3일 시행 · 배달 중 사고는 일반 자동차보험으로 보상되지 않습니다' },
+    { id: 'wht', t: '3.3% 원천징수 정산자료 모으기', s: '플랫폼·거래처 정산내역을 월별로 저장해 두면 5월 신고가 쉬워집니다' },
+    { id: 'taxcal', t: '5월 종합소득세 신고 일정 잡기', s: '홈택스 모의계산으로 미리 환급·추납 규모 확인' },
+    { id: 'deduct', t: '노란우산공제·연금저축 소득공제 검토', s: '사업소득이 있으면 연말정산 대신 종합소득세에서 공제' },
+    { id: 'invoice', t: '사업용 카드·계좌 분리', s: '경비 증빙을 한 계좌로 모으면 단순경비율보다 유리할 수 있어요' },
+    { id: 'routine', t: '합법 부업 루틴 1개 정하기', s: '블로그 1편·지식iN 1건처럼 매일 반복 가능한 것부터' },
+    { id: 'receipt', t: '부가세·원천세 신고 대상 여부 확인', s: '일반과세자·인적용역 제공자는 신고 주기가 다릅니다' }
+  ];
+
+  function buildChecks(list, mountId, barId, pctId) {
+    var mount = $('#' + mountId);
+    if (!mount) { return function () {}; }
+    var bar = $('#' + barId);
+    var pctEl = $('#' + pctId);
+    var boxes = [];
+
+    function update() {
+      var done = 0;
+      boxes.forEach(function (b) { if (b.input.checked) { done++; } });
+      var pct = boxes.length ? Math.round((done / boxes.length) * 100) : 0;
+      if (bar) { bar.style.width = pct + '%'; }
+      if (pctEl) { pctEl.textContent = pct + '%'; }
+    }
+
+    list.forEach(function (it) {
+      var key = 'nia.chk.' + it.id;
+      var label = document.createElement('label');
+      label.className = 'check';
+      var input = document.createElement('input');
+      input.type = 'checkbox';
+      var saved = lsGet(key);
+      if (saved !== null) { input.checked = saved === '1'; }
+      if (input.checked) { label.classList.add('done'); }
+      input.addEventListener('change', function () {
+        lsSet(key, input.checked ? '1' : '0');
+        label.classList.toggle('done', input.checked);
+        update();
+      });
+      var box = document.createElement('div');
+      var t = document.createElement('div');
+      t.className = 't';
+      t.textContent = it.t;
+      var s = document.createElement('div');
+      s.className = 's';
+      s.textContent = it.s;
+      box.appendChild(t);
+      box.appendChild(s);
+      label.appendChild(input);
+      label.appendChild(box);
+      mount.appendChild(label);
+      boxes.push({ input: input, label: label });
+    });
+    update();
+    return update;
+  }
+
+  /* ================= 3.3% / 종소세 ================= */
+  var fIncome = $('#fIncome');
+  var fRate = $('#fRate');
+  var fRateVal = $('#fRateVal');
+  var BRACKETS = [
+    { cap: 14000000, rate: 0.06, sub: 0 },
+    { cap: 50000000, rate: 0.15, sub: 1260000 },
+    { cap: 88000000, rate: 0.24, sub: 5760000 },
+    { cap: 150000000, rate: 0.35, sub: 15440000 },
+    { cap: 300000000, rate: 0.38, sub: 19940000 },
+    { cap: 500000000, rate: 0.40, sub: 25940000 },
+    { cap: 1000000000, rate: 0.42, sub: 35940000 },
+    { cap: Infinity, rate: 0.45, sub: 65940000 }
+  ];
+  function incomeTax(base) {
+    if (base <= 0) { return 0; }
+    for (var i = 0; i < BRACKETS.length; i++) {
+      var b = BRACKETS[i];
+      if (base <= b.cap) { return base * b.rate - b.sub; }
+    }
+    return 0;
+  }
+  function calcFreelance() {
+    var income = Math.max(0, num(fIncome.value, 0));
+    var rate = num(fRate.value, 70) / 100;
+    fRateVal.textContent = Math.round(rate * 100) + '%';
+    var prepaid = income * 0.033;
+    var expense = income * rate;
+    var base = Math.max(0, income - expense - 1500000);
+    var tax = incomeTax(base) * 1.1;
+    var diff = prepaid - tax;
+    $('#fPrepaid').textContent = won(prepaid) + ' 원';
+    $('#fExpense').textContent = won(expense) + ' 원';
+    $('#fBase').textContent = won(base) + ' 원';
+    $('#fTax').textContent = won(tax) + ' 원';
+    var k = $('#fVerdictK');
+    var v = $('#fDiff');
+    if (income <= 0) {
+      k.textContent = '수입을 입력하세요';
+      v.textContent = '-';
+    } else if (diff >= 0) {
+      k.textContent = '예상 환급(참고)';
+      v.textContent = won(diff) + ' 원';
+    } else {
+      k.textContent = '예상 추가납부(참고)';
+      v.textContent = won(-diff) + ' 원';
+    }
+  }
+  if (fIncome) {
+    fIncome.addEventListener('input', calcFreelance);
+    fRate.addEventListener('input', calcFreelance);
+    $$('[data-rate]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var v = b.getAttribute('data-rate');
+        fRate.value = v;
+        lsSet('nia.f.rate', v);
+        calcFreelance();
+      });
+    });
+  }
+
+  /* ================= 게임 ================= */
+  function initGame() {
+    var cv = $('#gCanvas');
+    var wrap = $('#gw');
+    if (!cv || !wrap) { return null; }
+    var ctx = cv.getContext('2d');
+    var W = 640, H = 420;
+    var running = false, over = false;
+    var player = { x: W / 2, w: 84, h: 18, speed: 520 };
+    var keys = { left: false, right: false };
+    var items = [];
+    var score = 0, combo = 1, lives = 3, spawned = 0, lastT = 0, rafId = 0;
+    var best = num(lsGet('nia.game.best'), 0);
+    var dropTimer = 0;
+
+    var elScore = $('#gScore'), elCombo = $('#gCombo'), elLives = $('#gLives'), elBest = $('#gBest');
+    var elOver = $('#gOver'), elOverMsg = $('#gOverMsg');
+    elBest.textContent = best;
+
+    function resize() {
+      var cw = wrap.clientWidth || 640;
+      var ch = Math.round(clamp(cw * 0.656, 260, 460));
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      cv.style.height = ch + 'px';
+      cv.width = Math.round(cw * dpr);
+      cv.height = Math.round(ch * dpr);
+      ctx.setTransform(dpr * (cw / W), 0, 0, dpr * (ch / H), 0, 0);
+      W = 640; H = 420;
+      if (!running) { draw(); }
+    }
+
+    function reset() {
+      items = [];
+      score = 0; combo = 1; lives = 3; spawned = 0; dropTimer = 0;
+      over = false;
+      player.x = 320;
+      elScore.textContent = '0';
+      elCombo.textContent = 'x1';
+      elLives.textContent = '❤❤❤';
+      elOver.classList.remove('show');
+    }
+
+    function start() {
+      reset();
+      running = true;
+      lastT = 0;
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(loop);
+      $('#gStart').textContent = '다시 시작';
+    }
+
+    function gameOver() {
+      running = false;
+      over = true;
+      cancelAnimationFrame(rafId);
+      if (score > best) {
+        best = score;
+        lsSet('nia.game.best', String(best));
+        elBest.textContent = best;
+      }
+      elOverMsg.textContent = '점수 ' + score + ' · 최고 ' + best;
+      elOver.classList.add('show');
+    }
+
+    function spawn() {
+      spawned++;
+      var kind = Math.random();
+      var t = 'coin';
+      if (kind > 0.86) { t = 'bomb'; } else if (kind > 0.62) { t = 'star'; }
+      items.push({
+        x: 36 + Math.random() * (W - 72),
+        y: -24,
+        r: t === 'bomb' ? 17 : 15,
+        vy: 120 + Math.random() * 60 + Math.min(160, score * 0.7),
+        t: t,
+        spin: Math.random() * 6
+      });
+    }
+
+    function drawStar(cx, cy, rr, color) {
+      ctx.beginPath();
+      for (var i = 0; i < 10; i++) {
+        var ang = -Math.PI / 2 + (Math.PI / 5) * i;
+        var rad = i % 2 === 0 ? rr : rr * 0.46;
+        var x = cx + Math.cos(ang) * rad;
+        var y = cy + Math.sin(ang) * rad;
+        if (i === 0) { ctx.moveTo(x, y); } else { ctx.lineTo(x, y); }
+      }
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+
+    function draw() {
+      var g = ctx.createLinearGradient(0, 0, 0, H);
+      g.addColorStop(0, '#111c2e');
+      g.addColorStop(1, '#1c2b44');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.globalAlpha = 0.5;
+      for (var i = 0; i < 26; i++) {
+        var sx = (i * 97) % W;
+        var sy = (i * 53 + (spawned * 0.6)) % H;
+        ctx.fillStyle = i % 3 === 0 ? '#7fe3d4' : '#9fb6d6';
+        ctx.fillRect(sx, sy, 2, 2);
+      }
+      ctx.globalAlpha = 1;
+
+      items.forEach(function (it) {
+        if (it.t === 'bomb') {
+          ctx.beginPath();
+          ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
+          ctx.fillStyle = '#1b1b22';
+          ctx.fill();
+          ctx.strokeStyle = '#ff7a59';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = '#ff7a59';
+          ctx.font = 'bold 14px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('✹', it.x, it.y + 1);
+        } else if (it.t === 'star') {
+          drawStar(it.x, it.y, it.r, '#ffd75e');
+        } else {
+          ctx.beginPath();
+          ctx.arc(it.x, it.y, it.r, 0, Math.PI * 2);
+          ctx.fillStyle = '#f6c453';
+          ctx.fill();
+          ctx.strokeStyle = '#c98f00';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.fillStyle = '#8a6100';
+          ctx.font = 'bold 13px sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('₩', it.x, it.y + 1);
+        }
+      });
+
+      // player basket
+      var px = player.x;
+      var py = H - 46;
+      ctx.fillStyle = '#37d0bf';
+      ctx.beginPath();
+      if (ctx.roundRect) {
+        ctx.roundRect(px - player.w / 2, py, player.w, player.h, 9);
+      } else {
+        ctx.rect(px - player.w / 2, py, player.w, player.h);
+      }
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,.85)';
+      ctx.fillRect(px - player.w / 2 + 10, py + 5, player.w - 20, 4);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '17px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('🛵', px, py - 8);
+    }
+
+    function loop(t) {
+      if (!running) { return; }
+      if (!lastT) { lastT = t; }
+      var dt = Math.min(0.05, (t - lastT) / 1000);
+      lastT = t;
+
+      if (keys.left) { player.x -= player.speed * dt; }
+      if (keys.right) { player.x += player.speed * dt; }
+      player.x = clamp(player.x, player.w / 2 + 4, W - player.w / 2 - 4);
+
+      dropTimer += dt;
+      var interval = Math.max(0.28, 0.72 - score * 0.0012);
+      if (dropTimer > interval) {
+        dropTimer = 0;
+        spawn();
+      }
+
+      var py = H - 46;
+      items.forEach(function (it) {
+        it.y += it.vy * dt;
+      });
+      items = items.filter(function (it) {
+        var hit = it.y + it.r > py && it.y - it.r < py + player.h &&
+          Math.abs(it.x - player.x) < player.w / 2 + it.r - 4;
+        if (hit) {
+          if (it.t === 'bomb') {
+            lives--;
+            combo = 1;
+            elLives.textContent = new Array(Math.max(0, lives) + 1).join('❤') || '💔';
+            if (lives <= 0) { gameOver(); }
+          } else {
+            var add = it.t === 'star' ? 30 : 10;
+            score += add * combo;
+            if (score > 0 && score % 100 < add * combo) { combo = Math.min(9, combo + 1); }
+            elScore.textContent = score;
+            elCombo.textContent = 'x' + combo;
+            beep(it.t === 'star' ? 880 : 620);
+          }
+          return false;
+        }
+        if (it.y - it.r > H + 20) {
+          if (it.t !== 'bomb') { combo = 1; elCombo.textContent = 'x1'; }
+          return false;
+        }
+        return true;
+      });
+
+      draw();
+      rafId = requestAnimationFrame(loop);
+    }
+
+    var actx = null;
+    function beep(freq) {
+      try {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) { return; }
+        if (!actx) { actx = new AC(); }
+        if (actx.state === 'suspended' && actx.resume) { actx.resume(); }
+        var o = actx.createOscillator();
+        var g = actx.createGain();
+        o.type = 'triangle';
+        o.frequency.value = freq;
+        g.gain.value = 0.045;
+        o.connect(g);
+        g.connect(actx.destination);
+        o.start();
+        o.stop(actx.currentTime + 0.07);
+      } catch (e) {}
+    }
+
+    // controls
+    function pointerMove(clientX) {
+      var rect = cv.getBoundingClientRect();
+      var rel = (clientX - rect.left) / rect.width;
+      player.x = clamp(rel * W, player.w / 2 + 4, W - player.w / 2 - 4);
+    }
+    cv.addEventListener('pointerdown', function (e) {
+      if (cv.setPointerCapture) { try { cv.setPointerCapture(e.pointerId); } catch (err) {} }
+      pointerMove(e.clientX);
+      if (!running && !over) { start(); }
+    });
+    cv.addEventListener('pointermove', function (e) {
+      if (e.buttons || e.pointerType === 'touch') { pointerMove(e.clientX); }
+    });
+
+    var holdLeft = null, holdRight = null;
+    function bindHold(el, dir) {
+      if (!el) { return; }
+      var on = function (e) { e.preventDefault(); keys[dir] = true; };
+      var off = function () { keys[dir] = false; };
+      el.addEventListener('pointerdown', on);
+      el.addEventListener('pointerup', off);
+      el.addEventListener('pointerleave', off);
+      el.addEventListener('pointercancel', off);
+    }
+    bindHold($('#gLeft'), 'left');
+    bindHold($('#gRight'), 'right');
+
+    document.addEventListener('keydown', function (e) {
+      var panel = $('#panel-game');
+      if (!panel || !panel.classList.contains('active')) { return; }
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { keys.left = true; }
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { keys.right = true; }
+    });
+    document.addEventListener('keyup', function (e) {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') { keys.left = false; }
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') { keys.right = false; }
+    });
+
+    $('#gStart').addEventListener('click', start);
+    $('#gAgain').addEventListener('click', start);
+
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) {
+        running = false;
+        cancelAnimationFrame(rafId);
+      }
+    });
+
+    window.addEventListener('resize', resize);
+    resize();
+    draw();
+
+    return { refreshSize: resize, start: start };
+  }
+
+  /* ================= 운세 ================= */
+  var FORTUNES = [
+    { t: '오늘은 짧은 거리에서 큰 팁이 터진다', s: '무리한 장거리보다 동네 콜을 잡으세요.' },
+    { t: '점심 직전 한 건이 하루를 바꾼다', s: '11시 30분 전후로 앱을 한 번 더 확인해 보세요.' },
+    { t: '기름값보다 중요한 건 속도보다 리듬', s: '신호 대기에서 숨 한 번 크게 쉬어가세요.' },
+    { t: '오늘 만난 단골이 다음 주 매출이 된다', s: '문 앞에 인사 한마디, 그게 리뷰가 됩니다.' },
+    { t: '뒷번호판을 조심해야 하는 날', s: '단속 구간은 미리 확인하고 지나가세요.' },
+    { t: '한 번 쉬어가면 두 번 덜 지친다', s: '2시간마다 5분, 허리와 손목을 풀어주세요.' },
+    { t: '작은 지출 하나를 줄이면 저녁이 남는다', s: '커피 대신 물 한 병, 오늘은 그걸로 충분해요.' },
+    { t: '예상 밖의 콜이 효자 노릇을 한다', s: '낯선 동네 콜도 한 번은 받아보세요.' }
+  ];
+  var WORK_FORTUNES = [
+    { t: '오늘은 서류 하나가 돈이 된다', s: '미뤄둔 신청·정산을 꺼내보기 좋은 날입니다.' },
+    { t: '윗사람보다 내 기록이 먼저다', s: '한 일을 오늘 안에 적어두면 연말에 빛을 발합니다.' },
+    { t: '작은 회식 자리가 정보를 준다', s: '한 마디만 더 들어보면 다음 달이 편해집니다.' },
+    { t: '지출 정리하면 보이는 게 있다', s: '이번 주 카드 내역을 한 번만 훑어보세요.' },
+    { t: '오늘의 한 줄이 내일의 지원서가 된다', s: '자소서 한 문단만 미리 써두세요.' },
+    { t: '쉬는 시간에 본 공고가 기회다', s: '점심시간 10분, 채용 알림을 확인해 보세요.' }
+  ];
+  var MENUS = [
+    '돼지국밥', '밀면', '김치찌개', '짜장면 + 탕수육 소', '삼겹살', '닭갈비', '칼국수',
+    '냉면', '김밥 + 라면', '돈까스', '우동', '부대찌개', '쌈밥', '제육볶음', '회 한 접시'
+  ];
+
+  function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+  var fortuneBtn = $('#fortuneBtn');
+  if (fortuneBtn) {
+    var box = $('#fortuneBox');
+    fortuneBtn.addEventListener('click', function () {
+      var f = pick(FORTUNES);
+      box.textContent = '';
+      var t = document.createElement('div');
+      t.className = 'ft';
+      t.textContent = f.t;
+      var s = document.createElement('div');
+      s.className = 'fs';
+      s.textContent = f.s;
+      box.appendChild(t);
+      box.appendChild(s);
+      var extra = pick(WORK_FORTUNES);
+      var m = document.createElement('div');
+      m.className = 'fm';
+      m.textContent = '직장인 모드: ' + extra.t;
+      box.appendChild(m);
+    });
+    $('#menuBtn').addEventListener('click', function () {
+      box.textContent = '';
+      var t = document.createElement('div');
+      t.className = 'ft';
+      t.textContent = '오늘의 럭키 메뉴는 ' + pick(MENUS) + '!';
+      var s = document.createElement('div');
+      s.className = 'fs';
+      s.textContent = '메뉴 고민 3초 컷. 맛있게 드세요.';
+      box.appendChild(t);
+      box.appendChild(s);
+    });
+  }
+
+  /* ---------- boot ---------- */
+  bindPersist();
+  applyFuelMode();
+  calcDelivery();
+  renderHistory();
+  renderCameras();
+  calcKpass();
+  buildChecks(WORKER_CHECKS, 'wChecks', 'wBar', 'wPct');
+  buildChecks(FREE_CHECKS, 'fChecks', 'fBar', 'fPct');
+  calcFreelance();
+  window.__niaGame = initGame();
+
+  var savedTab = ssGet('nia.tab');
+  if (savedTab) { showTab(savedTab); }
+})();
+</script>
+</body>
+</html>
