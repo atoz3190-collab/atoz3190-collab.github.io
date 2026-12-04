@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>NIA CREW 짤·포스터 스튜디오</title>
+<meta name="description" content="지은·나린·서아 정품 캐릭터로 짤과 포스터를 만드는 스튜디오. 표정·포즈 고르고 배경·말풍선·문구를 넣으면 1080×1080 / 1080×1350 PNG로 바로 저장됩니다. 설치 없이, 사진은 기기 밖으로 나가지 않습니다.">
+<meta name="theme-color" content="#0b0c14">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NIA CREW G1">
+<meta property="og:title" content="NIA CREW 짤·포스터 스튜디오 — 1080px 바로 저장">
+<meta property="og:description" content="지은·나린·서아 정품 캐릭터 + 부산 야경 네온·겨울 눈송이·만화 집중선·파스텔 팝 배경 + 내 문구. 1080×1080 / 1080×1350 PNG로 즉시 저장.">
+<meta property="og:image" content="https://atoz3190-collab.github.io/studio/og-studio.jpg">
+<meta property="og:url" content="https://atoz3190-collab.github.io/studio/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="th_TH">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NIA CREW 짤·포스터 스튜디오">
+<meta name="twitter:description" content="정품 캐릭터로 짤·포스터 제작 → 1080px PNG 즉시 저장. 설치 없이 브라우저에서.">
+<meta name="twitter:image" content="https://atoz3190-collab.github.io/studio/og-studio.jpg">
+<link rel="canonical" href="https://atoz3190-collab.github.io/studio/">
+<link rel="alternate" hreflang="ko" href="https://atoz3190-collab.github.io/studio/">
+<link rel="alternate" hreflang="x-default" href="https://atoz3190-collab.github.io/studio/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c14'/%3E%3Cpath d='M18 46V18l28 28V18' fill='none' stroke='%23ff6fae' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Black+Han+Sans&family=Nanum+Pen+Script&display=swap">
+<style>
+  :root{
+    --bg:#0b0c14; --bg2:#11131f; --panel:rgba(255,255,255,.05); --panel2:rgba(255,255,255,.085);
+    --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.20);
+    --text:#f3f4f9; --muted:#a3a9c0;
+    --pink:#ff6fae; --violet:#a97bff; --blue:#5b8cff; --mint:#3ddbc0; --gold:#ffc65c;
+    --grad:linear-gradient(100deg,var(--pink),var(--violet) 60%,var(--blue));
+    --r:18px;
+    --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans","Yu Gothic","Malgun Gothic","Segoe UI",Roboto,"Noto Sans Thai",sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.55;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;letter-spacing:-.01em;
+    background-image:
+      radial-gradient(48rem 30rem at 8% -10%, rgba(169,123,255,.20), transparent 62%),
+      radial-gradient(42rem 28rem at 96% 2%, rgba(255,111,174,.16), transparent 64%);
+    background-repeat:no-repeat;
+  }
+  button{font-family:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 14px}
+
+  /* ---------- bar ---------- */
+  .bar{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    background:linear-gradient(180deg,rgba(11,12,20,.92),rgba(11,12,20,.62));border-bottom:1px solid var(--line)}
+  .bar-in{display:flex;align-items:center;gap:10px;min-height:56px;padding-block:8px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.95rem;letter-spacing:-.02em}
+  .brand .mk{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--grad);
+    font-size:15px;box-shadow:0 8px 20px -10px var(--pink)}
+  .brand small{display:block;font-size:.62rem;font-weight:600;color:var(--muted);letter-spacing:.12em}
+  .lang{margin-left:auto;display:flex;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .lang button{padding:5px 9px;border-radius:999px;font-size:.72rem;font-weight:700;color:var(--muted)}
+  .lang button[aria-pressed="true"]{color:#11101a;background:#fff}
+
+  /* ---------- layout ---------- */
+  main{padding:14px 0 calc(34px + env(safe-area-inset-bottom))}
+  .grid{display:flex;flex-direction:column;gap:14px}
+  @media (min-width:900px){
+    .grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:22px;align-items:start}
+    .stage-col{position:sticky;top:74px}
+  }
+
+  /* ---------- stage ---------- */
+  .stage{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));
+    border:1px solid var(--line);border-radius:24px;padding:12px}
+  .cvwrap{position:relative;border-radius:16px;overflow:hidden;background:#05060b;box-shadow:0 22px 60px -30px #000}
+  canvas{display:block;width:100%;height:auto}
+  .cvwrap .spin{position:absolute;inset:0;display:grid;place-items:center;font-size:.8rem;color:var(--muted);
+    background:rgba(5,6,11,.72);transition:opacity .25s}
+  .cvwrap .spin.off{opacity:0;pointer-events:none}
+  .acts{display:flex;gap:8px;margin-top:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 14px;border-radius:14px;
+    border:1px solid var(--line2);background:var(--panel);font-size:.86rem;font-weight:700;flex:1;transition:.16s}
+  .btn:active{transform:scale(.98)}
+  .btn.primary{background:var(--grad);border-color:transparent;color:#0e0a16;box-shadow:0 12px 26px -14px var(--pink)}
+  .btn.primary[disabled]{opacity:.6}
+  .seg{display:flex;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--panel)}
+  .seg button{padding:0 12px;font-size:.8rem;font-weight:700;color:var(--muted)}
+  .seg button[aria-pressed="true"]{background:rgba(255,255,255,.14);color:#fff}
+
+  /* ---------- panel ---------- */
+  .panel{display:flex;flex-direction:column;gap:13px}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px 12px 13px}
+  .box h3{margin:0 0 9px;font-size:.74rem;font-weight:800;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+  .chips{display:flex;gap:7px;flex-wrap:wrap}
+  .chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);
+    background:rgba(255,255,255,.03);font-size:.82rem;font-weight:700;color:#dfe2ee;transition:.15s}
+  .chip[aria-pressed="true"]{border-color:transparent;background:#fff;color:#11101a}
+  .chip .dot{width:8px;height:8px;border-radius:50%}
+  .dot.b{background:var(--blue)} .dot.p{background:var(--pink)} .dot.v{background:var(--violet)} .dot.g{background:var(--mint)}
+  .poses{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+  .poses button{position:relative;aspect-ratio:1/1;border-radius:12px;border:1px solid var(--line);overflow:hidden;
+    background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.14),rgba(255,255,255,.03))}
+  .poses button[aria-pressed="true"]{border-color:var(--pink);box-shadow:0 0 0 2px rgba(255,111,174,.35) inset}
+  .poses img{width:100%;height:100%;object-fit:contain;display:block}
+  .bgs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+  .bgs button{position:relative;border-radius:13px;border:1px solid var(--line);aspect-ratio:3/4;overflow:hidden;padding:0}
+  .bgs button[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+  .bgs .sw{position:absolute;inset:0}
+  .bgs .nm{position:absolute;left:0;right:0;bottom:0;padding:14px 4px 5px;font-size:.6rem;font-weight:800;line-height:1.2;
+    color:#fff;text-align:center;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent)}
+  .row{display:flex;gap:7px;flex-wrap:wrap}
+  textarea{width:100%;min-height:64px;resize:vertical;border-radius:12px;border:1px solid var(--line2);
+    background:rgba(0,0,0,.28);color:var(--text);padding:10px 12px;font:inherit;font-size:.92rem;line-height:1.45}
+  textarea:focus{outline:2px solid rgba(255,111,174,.5);outline-offset:1px}
+  .count{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted);margin-top:5px}
+  .sugs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+  .sugs::-webkit-scrollbar{display:none}
+  .sugs button{flex:none;padding:6px 10px;border-radius:999px;border:1px dashed var(--line2);font-size:.74rem;color:#cfd3e4}
+  .note{font-size:.7rem;color:var(--muted);line-height:1.5;margin:9px 0 0}
+  .note b{color:#dfe2ee;font-weight:700}
+
+  /* ---------- store ---------- */
+  .store{margin-top:16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px}
+  .store h2{margin:0 0 3px;font-size:1rem;font-weight:800}
+  .store p{margin:0 0 11px;font-size:.76rem;color:var(--muted)}
+  .store ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  @media (min-width:640px){.store ul{grid-template-columns:repeat(3,1fr)}}
+  .store li a{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;
+    background:rgba(255,255,255,.04);border:1px solid var(--line);font-size:.78rem;font-weight:600}
+  .store li a .who{font-size:.62rem;font-weight:800;padding:2px 6px;border-radius:6px;color:#11101a}
+  .who.b{background:var(--blue)} .who.p{background:var(--pink)} .who.v{background:var(--violet)}
+  .store li a span.t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .store li a .go{color:var(--muted);font-size:.8rem}
+
+  footer{margin:18px 0 6px;font-size:.68rem;color:var(--muted);line-height:1.6;text-align:center}
+  footer a{color:#cfd3e4;text-decoration:underline;text-underline-offset:2px}
+  .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,20px);
+    background:#fff;color:#11101a;font-size:.84rem;font-weight:800;padding:11px 18px;border-radius:999px;
+    box-shadow:0 18px 40px -16px #000;opacity:0;pointer-events:none;transition:.22s;z-index:60}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="brand" href="https://atoz3190-collab.github.io/" id="homelink">
+      <span class="mk" aria-hidden="true">🎨</span>
+      <span>NIA CREW STUDIO<small data-i18n="brand.sub">짤 · 포스터 메이커</small></span>
+    </a>
+    <div class="lang" id="lang" role="group" aria-label="Language">
+      <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="ja" aria-pressed="false">JA</button>
+      <button type="button" data-lang="zh-Hant" aria-pressed="false">繁中</button>
+      <button type="button" data-lang="th" aria-pressed="false">ไทย</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <div class="grid">
+
+    <!-- ============ stage ============ -->
+    <div class="stage-col">
+      <section class="stage" aria-label="미리보기">
+        <div class="cvwrap">
+          <canvas id="cv" width="1080" height="1080" aria-label="짤 미리보기"></canvas>
+          <div class="spin off" id="spin" data-i18n="stage.loading">불러오는 중…</div>
+        </div>
+        <div class="acts">
+          <button class="btn" id="shuffle" type="button">🎲 <span data-i18n="btn.random">랜덤</span></button>
+          <div class="seg" id="ratio" role="group" aria-label="Ratio">
+            <button type="button" data-r="1" aria-pressed="true">1:1</button>
+            <button type="button" data-r="45" aria-pressed="false">4:5</button>
+          </div>
+          <button class="btn primary" id="save" type="button">⬇ <span data-i18n="btn.save">PNG 저장</span></button>
+        </div>
+        <p class="note" data-i18n="stage.note">1080×1080(1:1) / 1080×1350(4:5) 고화질 PNG. 사진은 이 기기 안에서만 만들어집니다.</p>
+      </section>
+    </div>
+
+    <!-- ============ panel ============ -->
+    <div class="panel">
+
+      <div class="box">
+        <h3><span data-i18n="lbl.char">캐릭터</span></h3>
+        <div class="chips" id="charRow">
+          <button class="chip" type="button" data-char="jieun" aria-pressed="false"><span class="dot b"></span>지은</button>
+          <button class="chip" type="button" data-char="narin" aria-pressed="true"><span class="dot p"></span>나린</button>
+          <button class="chip" type="button" data-char="seoa" aria-pressed="false"><span class="dot v"></span>서아</button>
+          <button class="chip" type="button" data-char="trio" aria-pressed="false"><span class="dot g"></span><span data-i18n="char.trio">3인 단체</span></button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3><span data-i18n="lbl.pose">포즈 · 표정</span></h3>
+        <div class="poses" id="poseRow"></div>
+      </div>
+
+      <div class="box">
+        <h3><span data-i18n="lbl.bg">배경</span></h3>
+        <div class="bgs" id="bgRow">
+          <button type="button" data-bg="neon" aria-pressed="true">
+            <span class="sw" style="background:linear-gradient(170deg,#0a1030,#241247 55%,#3a1040 78%,#0b1026)"></span>
+            <span class="nm" data-i18n="bg.neon">부산 야경 네온</span></button>
+          <button type="button" data-bg="snow" aria-pressed="false">
+            <span class="sw" style="background:linear-gradient(170deg,#0e1a36,#243a6b 62%,#cfdfff)"></span>
+            <span class="nm" data-i18n="bg.snow">겨울 눈송이</span></button>
+          <button type="button" data-bg="focus" aria-pressed="false">
+            <span class="sw" style="background:radial-gradient(circle at 50% 62%,#fff6ef 0 42%,#ffe0e8 60%,#f7c6d8)"></span>
+            <span class="nm" data-i18n="bg.focus">만화 집중선</span></button>
+          <button type="button" data-bg="pastel" aria-pressed="false">
+            <span class="sw" style="background:linear-gradient(150deg,#ffd9ec,#e6e0ff 48%,#cdf3ea 76%,#fff3c4)"></span>
+            <span class="nm" data-i18n="bg.pastel">파스텔 팝</span></button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3><span data-i18n="lbl.bubble">말풍선 · 자막</span></h3>
+        <div class="chips" id="bubbleRow">
+          <button class="chip" type="button" data-bubble="bubble" aria-pressed="true" data-i18n="bubble.bubble">말풍선</button>
+          <button class="chip" type="button" data-bubble="caption" aria-pressed="false" data-i18n="bubble.caption">하단 자막</button>
+          <button class="chip" type="button" data-bubble="pop" aria-pressed="false" data-i18n="bubble.pop">팝 아웃라인</button>
+          <button class="chip" type="button" data-bubble="none" aria-pressed="false" data-i18n="bubble.none">문구 없이</button>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3><span data-i18n="lbl.text">문구</span></h3>
+        <textarea id="txt" maxlength="90" rows="2" placeholder="오늘도 화이팅!"></textarea>
+        <div class="count"><span data-i18n="text.hint">최대 90자 · 줄바꿈 가능</span><span id="cnt">0</span></div>
+        <div class="sugs" id="sugs"></div>
+      </div>
+
+      <div class="box">
+        <h3><span data-i18n="lbl.font">글꼴 · 데코</span></h3>
+        <div class="chips" id="fontRow">
+          <button class="chip" type="button" data-font="jua" aria-pressed="true">주아</button>
+          <button class="chip" type="button" data-font="black" aria-pressed="false">검은고딕</button>
+          <button class="chip" type="button" data-font="pen" aria-pressed="false">나눔펜</button>
+          <button class="chip" type="button" data-font="pre" aria-pressed="false">프리텐다드</button>
+        </div>
+        <div class="chips" id="stampRow" style="margin-top:8px">
+          <button class="chip" type="button" data-stamp="none" aria-pressed="true" data-i18n="stamp.none">데코 없음</button>
+          <button class="chip" type="button" data-stamp="heart" aria-pressed="false">💗</button>
+          <button class="chip" type="button" data-stamp="star" aria-pressed="false">✨</button>
+          <button class="chip" type="button" data-stamp="snow" aria-pressed="false">❄️</button>
+          <button class="chip" type="button" data-stamp="sparkle" aria-pressed="false">🌟</button>
+        </div>
+      </div>
+
+      <p class="note" data-i18n="foot.privacy"><b>개인정보 0건</b> · 입력한 문구와 사진은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다. 캐릭터·스티커는 AI 보조로 제작한 NIA CREW G1 정품 자산입니다.</p>
+    </div>
+  </div>
+
+  <!-- ============ store ============ -->
+  <section class="store">
+    <h2 data-i18n="store.h2">LINE 스티커 9종 바로가기</h2>
+    <p data-i18n="store.sub">마음에 드는 짤을 만들었다면, 움직이는 원본 스티커도 LINE에서 만나보세요.</p>
+    <ul>
+      <li><a href="https://store.line.me/stickershop/product/38438836/ko" target="_blank" rel="noopener"><span class="who p">나린</span><span class="t">코믹 무빙 24종</span><span class="go">↗</span></a></li>
+      <li><a href="https://store.line.me/stickershop/product/38343331/ko" target="_blank" rel="noopener"><span class="who b">지은</span><span class="t">아케이드 액션 24종</span><span class="go">↗</span></a></li>
+      <li><a href="https://store.line.me/stickershop/product/38296637/ko" target="_blank" rel="noopener"><span class="who v">서아</span><span class="t">한복 무빙 24종</span><span class="go">↗</span></a></li>
+      <li><a href="https://store.line.me/stickershop/product/38186329/ko" target="_blank" rel="noopener"><span class="who v">서아</span><span class="t">시크 버터플라이</span><span class="go">↗</span></a></li>
+      <li><a href="https://store.line.me/stickershop/product/38186342/ko" target="_blank" rel="noopener"><span class="who b">지은</span><span class="t">배달 라이더 라이프</span><span class="go">↗</span></a></li>
+      <li><a href="https://store.line.me/stickershop/product/38186350/ko" target="_blank" rel="noopener"><span class="who p">나린</span><span class="t">핑크 카오스</span><span class="go">↗</span></a></li>
+      <li><a href="https://store.line.me/stickershop/product/38281720/ko" target="_blank" rel="noopener"><span class="who p">나린</span><span class="t">애니메이티드 코믹 16</span><span class="go">↗</span></a></li>
+      <li><a href="https://store.line.me/stickershop/product/38215629/ko" target="_blank" rel="noopener"><span class="who p">나린</span><span class="t">한복 에디션</span><span class="go">↗</span></a></li>
+      <li><a href="https://store.line.me/stickershop/product/38245504/ko" target="_blank" rel="noopener"><span class="who b">지은</span><span class="t">한복 SD 에디션</span><span class="go">↗</span></a></li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>© 2026 NIA CREW G1 · <a href="https://atoz3190-collab.github.io/">허브</a> · <a href="https://atoz3190-collab.github.io/toon/">캐릭터 도감</a> · <a href="https://atoz3190-collab.github.io/tarot/">타로</a> · <a href="https://atoz3190-collab.github.io/tools/">생활 계산기</a></p>
+    <p data-i18n="foot.ai">캐릭터 이미지는 AI 보조로 제작되었습니다.</p>
+  </footer>
+</div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"SoftwareApplication","name":"NIA CREW 짤·포스터 스튜디오",
+  "url":"https://atoz3190-collab.github.io/studio/","applicationCategory":"DesignApplication",
+  "operatingSystem":"Any (web browser)","inLanguage":["ko","en","ja","zh-Hant","th"],
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},
+  "description":"지은·나린·서아 정품 캐릭터로 1080×1080·1080×1350 짤과 포스터를 만드는 무료 웹 스튜디오. 설치 없이 브라우저에서 만들고 PNG로 바로 저장합니다.",
+  "featureList":["캐릭터·포즈 24종 선택","배경 4종(부산 야경 네온·겨울 눈송이·만화 집중선·파스텔 팝)","말풍선·자막 4종","5개 언어 UI","1080px PNG 즉시 저장"],
+  "author":{"@type":"Person","name":"NIA CREW G1","url":"https://atoz3190-collab.github.io/portfolio/"},
+  "image":"https://atoz3190-collab.github.io/studio/og-studio.jpg"},
+ {"@type":"FAQPage","mainEntity":[
+  {"@type":"Question","name":"짤 스튜디오는 무료인가요?","acceptedAnswer":{"@type":"Answer","text":"무료입니다. 설치나 회원가입 없이 브라우저에서 바로 만들고 1080×1080 또는 1080×1350 PNG로 저장할 수 있습니다."}},
+  {"@type":"Question","name":"만든 이미지는 어디에 저장되나요?","acceptedAnswer":{"@type":"Answer","text":"이미지는 기기 안에서 만들어져 기기 갤러리나 다운로드 폴더에 저장됩니다. 입력한 문구가 서버로 전송되지 않습니다."}},
+  {"@type":"Question","name":"상업적으로 써도 되나요?","acceptedAnswer":{"@type":"Answer","text":"캐릭터·스티커 저작권은 NIA CREW G1에 있습니다. 개인 SNS 공유는 자유롭게 하실 수 있고, 상업적 사용이나 재배포는 별도 문의가 필요합니다."}},
+  {"@type":"Question","name":"어떤 캐릭터를 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"지은·나린·서아 세 자매의 정품 컷 18종과 3인 단체 컷을 쓸 수 있습니다. 각 캐릭터의 LINE 스티커 세트에서 가져온 표정과 포즈입니다."}}
+ ]}
+]}
+</script>
+
+<script>
+(function () {
+  'use strict';
+
+  var BASE = 'https://atoz3190-collab.github.io/';
+  var cv = document.getElementById('cv');
+  var ctx = cv.getContext('2d');
+  var spin = document.getElementById('spin');
+  var toastEl = document.getElementById('toast');
+
+  /* ---------------- i18n ---------------- */
+  var I18N = {
+    ko: {
+      'brand.sub': '짤 · 포스터 메이커',
+      'stage.loading': '불러오는 중…',
+      'stage.note': '1080×1080(1:1) / 1080×1350(4:5) 고화질 PNG. 사진은 이 기기 안에서만 만들어집니다.',
+      'btn.random': '랜덤', 'btn.save': 'PNG 저장', 'btn.saving': '만드는 중…',
+      'lbl.char': '캐릭터', 'char.trio': '3인 단체', 'lbl.pose': '포즈 · 표정', 'lbl.bg': '배경',
+      'bg.neon': '부산 야경 네온', 'bg.snow': '겨울 눈송이', 'bg.focus': '만화 집중선', 'bg.pastel': '파스텔 팝',
+      'lbl.bubble': '말풍선 · 자막', 'bubble.bubble': '말풍선', 'bubble.caption': '하단 자막', 'bubble.pop': '팝 아웃라인', 'bubble.none': '문구 없이',
+      'lbl.text': '문구', 'text.hint': '최대 90자 · 줄바꿈 가능',
+      'lbl.font': '글꼴 · 데코', 'stamp.none': '데코 없음',
+      'foot.privacy': '개인정보 0건 · 입력한 문구는 서버로 전송되지 않고 브라우저 안에서만 처리됩니다. 캐릭터·스티커는 AI 보조로 제작한 NIA CREW G1 정품 자산입니다.',
+      'foot.ai': '캐릭터 이미지는 AI 보조로 제작되었습니다.',
+      'store.h2': 'LINE 스티커 9종 바로가기', 'store.sub': '마음에 드는 짤을 만들었다면, 움직이는 원본 스티커도 LINE에서 만나보세요.',
+      'toast.saved': 'PNG 저장 완료 — 갤러리를 확인해 주세요.',
+      'toast.fail': '저장에 실패했어요. 화면을 길게 눌러 이미지를 저장해 주세요.',
+      'ph': '오늘도 화이팅!',
+      sugs: ['오늘도 화이팅!', '고마워요 ♥', '배달 완료!', '주말엔 푹 쉬자', '합격 기원!', '생일 축하해']
+    },
+    en: {
+      'brand.sub': 'Meme · Poster Maker',
+      'stage.loading': 'Loading…',
+      'stage.note': 'High-res PNG, 1080×1080 (1:1) or 1080×1350 (4:5). Everything is rendered on this device.',
+      'btn.random': 'Shuffle', 'btn.save': 'Save PNG', 'btn.saving': 'Rendering…',
+      'lbl.char': 'Character', 'char.trio': 'All three', 'lbl.pose': 'Pose · Face', 'lbl.bg': 'Background',
+      'bg.neon': 'Busan neon night', 'bg.snow': 'Winter snow', 'bg.focus': 'Manga focus', 'bg.pastel': 'Pastel pop',
+      'lbl.bubble': 'Speech · Caption', 'bubble.bubble': 'Speech bubble', 'bubble.caption': 'Bottom caption', 'bubble.pop': 'Pop outline', 'bubble.none': 'No text',
+      'lbl.text': 'Text', 'text.hint': 'Up to 90 characters · line breaks OK',
+      'lbl.font': 'Font · Deco', 'stamp.none': 'No deco',
+      'foot.privacy': 'Zero personal data · Your text never leaves the browser. Characters and stickers are official NIA CREW G1 assets made with AI assistance.',
+      'foot.ai': 'Character images were created with AI assistance.',
+      'store.h2': 'All 9 LINE sticker sets', 'store.sub': 'Liked your meme? The animated originals are on LINE.',
+      'toast.saved': 'PNG saved — check your gallery.',
+      'toast.fail': 'Could not save. Long-press the image and save it.',
+      'ph': 'You got this!',
+      sugs: ['You got this!', 'Thank you ♥', 'Delivered!', 'Rest this weekend', 'Good luck!', 'Happy birthday']
+    },
+    ja: {
+      'brand.sub': 'ミーム・ポスター制作',
+      'stage.loading': '読み込み中…',
+      'stage.note': '1080×1080(1:1) / 1080×1350(4:5) 高画質PNG。画像はこの端末内だけで作られます。',
+      'btn.random': 'ランダム', 'btn.save': 'PNG保存', 'btn.saving': '作成中…',
+      'lbl.char': 'キャラクター', 'char.trio': '3人集合', 'lbl.pose': 'ポーズ・表情', 'lbl.bg': '背景',
+      'bg.neon': '釜山の夜景ネオン', 'bg.snow': '冬の雪', 'bg.focus': 'マンガ集中線', 'bg.pastel': 'パステルポップ',
+      'lbl.bubble': '吹き出し・字幕', 'bubble.bubble': '吹き出し', 'bubble.caption': '下部字幕', 'bubble.pop': 'ポップ縁取り', 'bubble.none': '文字なし',
+      'lbl.text': 'セリフ', 'text.hint': '90文字まで・改行OK',
+      'lbl.font': 'フォント・デコ', 'stamp.none': 'デコなし',
+      'foot.privacy': '個人情報ゼロ · 入力した文字はサーバーに送られず、ブラウザ内だけで処理されます。キャラクターはAI補助で制作したNIA CREW G1の公式素材です。',
+      'foot.ai': 'キャラクター画像はAI補助で制作されています。',
+      'store.h2': 'LINEスタンプ9種', 'store.sub': '気に入ったミームができたら、動くオリジナルもLINEでどうぞ。',
+      'toast.saved': 'PNGを保存しました — ギャラリーをご確認ください。',
+      'toast.fail': '保存できませんでした。画像を長押しして保存してください。',
+      'ph': '今日もがんばろう！',
+      sugs: ['今日もがんばろう！', 'ありがとう♥', '配達完了！', '週末はゆっくり休もう', '合格祈願！', 'お誕生日おめでとう']
+    },
+    'zh-Hant': {
+      'brand.sub': '貼圖・海報製作',
+      'stage.loading': '載入中…',
+      'stage.note': '1080×1080(1:1)／1080×1350(4:5) 高畫質 PNG。全部在這台裝置內完成。',
+      'btn.random': '隨機', 'btn.save': '儲存 PNG', 'btn.saving': '製作中…',
+      'lbl.char': '角色', 'char.trio': '三人合照', 'lbl.pose': '姿勢・表情', 'lbl.bg': '背景',
+      'bg.neon': '釜山夜景霓虹', 'bg.snow': '冬日雪花', 'bg.focus': '漫畫集中線', 'bg.pastel': '粉彩流行',
+      'lbl.bubble': '對話框・字幕', 'bubble.bubble': '對話框', 'bubble.caption': '底部字幕', 'bubble.pop': '粗體邊框', 'bubble.none': '不要文字',
+      'lbl.text': '文字', 'text.hint': '最多 90 字・可換行',
+      'lbl.font': '字體・裝飾', 'stamp.none': '不加裝飾',
+      'foot.privacy': '零個資 · 您輸入的文字不會傳到伺服器，只在瀏覽器內處理。角色為 AI 輔助製作的 NIA CREW G1 官方素材。',
+      'foot.ai': '角色圖片以 AI 輔助製作。',
+      'store.h2': '9 款 LINE 貼圖', 'store.sub': '做出喜歡的貼圖後，也來看看 LINE 上的動態原版。',
+      'toast.saved': 'PNG 已儲存 — 請到相簿確認。',
+      'toast.fail': '儲存失敗。請長按圖片後儲存。',
+      'ph': '今天也要加油！',
+      sugs: ['今天也要加油！', '謝謝你♥', '外送完成！', '週末好好休息', '考試順利！', '生日快樂']
+    },
+    th: {
+      'brand.sub': 'ทำมีม・โปสเตอร์',
+      'stage.loading': 'กำลังโหลด…',
+      'stage.note': 'PNG ความละเอียดสูง 1080×1080 (1:1) หรือ 1080×1350 (4:5) สร้างบนเครื่องนี้เท่านั้น',
+      'btn.random': 'สุ่ม', 'btn.save': 'บันทึก PNG', 'btn.saving': 'กำลังสร้าง…',
+      'lbl.char': 'ตัวละคร', 'char.trio': 'สามคน', 'lbl.pose': 'ท่า・สีหน้า', 'lbl.bg': 'พื้นหลัง',
+      'bg.neon': 'บุซานยามค่ำ', 'bg.snow': 'หิมะฤดูหนาว', 'bg.focus': 'เส้นสมาธิมังงะ', 'bg.pastel': 'พาสเทลป็อป',
+      'lbl.bubble': 'กรอบคำพูด・ซับ', 'bubble.bubble': 'กรอบคำพูด', 'bubble.caption': 'ซับล่าง', 'bubble.pop': 'ตัวอักษรขอบหนา', 'bubble.none': 'ไม่ใส่ข้อความ',
+      'lbl.text': 'ข้อความ', 'text.hint': 'ไม่เกิน 90 ตัวอักษร・ขึ้นบรรทัดใหม่ได้',
+      'lbl.font': 'ฟอนต์・ตกแต่ง', 'stamp.none': 'ไม่ตกแต่ง',
+      'foot.privacy': 'ไม่เก็บข้อมูลส่วนตัว · ข้อความของคุณไม่ถูกส่งไปเซิร์ฟเวอร์ ประมวลผลในเบราว์เซอร์เท่านั้น',
+      'foot.ai': 'ภาพตัวละครสร้างด้วยความช่วยเหลือของ AI',
+      'store.h2': 'สติกเกอร์ LINE ทั้ง 9 ชุด', 'store.sub': 'ถ้าชอบมีมที่ทำ ก็ไปดูต้นฉบับแบบเคลื่อนไหวบน LINE ได้',
+      'toast.saved': 'บันทึก PNG แล้ว — ดูในแกลเลอรี',
+      'toast.fail': 'บันทึกไม่สำเร็จ กดค้างที่ภาพแล้วบันทึก',
+      'ph': 'สู้ๆ นะ!',
+      sugs: ['สู้ๆ นะ!', 'ขอบคุณ♥', 'ส่งถึงแล้ว!', 'วันหยุดพักผ่อน', 'ขอให้สอบผ่าน!', 'สุขสันต์วันเกิด']
+    }
+  };
+
+  var LANGS = ['ko', 'en', 'ja', 'zh-Hant', 'th'];
+
+  /* ---------------- state ---------------- */
+  var S = {
+    lang: 'ko', char: 'narin', pose: 1, bg: 'neon', bubble: 'bubble',
+    font: 'jua', stamp: 'none', ratio: '1', text: ''
+  };
+
+  var POSES = { jieun: 6, narin: 6, seoa: 6, trio: 1 };
+
+  function ls(key, val) {
+    try {
+      if (val === undefined) return localStorage.getItem(key);
+      localStorage.setItem(key, String(val));
+    } catch (e) { return null; }
+  }
+
+  function detectLang() {
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || ''];
+    for (var i = 0; i < list.length; i++) {
+      var l = String(list[i] || '').toLowerCase();
+      if (l.indexOf('ko') === 0) return 'ko';
+      if (l.indexOf('ja') === 0) return 'ja';
+      if (l.indexOf('th') === 0) return 'th';
+      if (l.indexOf('zh') === 0 && (l.indexOf('hant') > -1 || l.indexOf('-tw') > -1 || l.indexOf('-hk') > -1)) return 'zh-Hant';
+      if (l.indexOf('zh') === 0) return 'zh-Hant';
+    }
+    return 'en';
+  }
+
+  function t(key) {
+    var d = I18N[S.lang] || I18N.ko;
+    return d[key] != null ? d[key] : (I18N.ko[key] || '');
+  }
+
+  /* ---------------- fonts ---------------- */
+  var FONTS = {
+    jua: { css: 'Jua, "Apple SD Gothic Neo", "Noto Sans Thai", sans-serif', weight: '400', scale: 1 },
+    black: { css: '"Black Han Sans", "Jua", "Noto Sans Thai", sans-serif', weight: '400', scale: .94 },
+    pen: { css: '"Nanum Pen", "Nanum Pen Script", "Jua", cursive', weight: '400', scale: 1.16 },
+    pre: { css: 'Pretendard, "Pretendard Variable", system-ui, "Noto Sans Thai", sans-serif', weight: '800', scale: .92 }
+  };
+
+  /* ---------------- image cache ---------------- */
+  var cache = {};
+  function loadImg(file) {
+    if (cache[file]) return cache[file];
+    var p = new Promise(function (res) {
+      var im = new Image();
+      im.onload = function () { res(im); };
+      im.onerror = function () { res(null); };
+      im.src = 'assets/' + file;
+    });
+    cache[file] = p;
+    return p;
+  }
+
+  /* ---------------- deterministic rng ---------------- */
+  function mulberry(seed) {
+    var a = seed >>> 0;
+    return function () {
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function hashStr(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+
+  /* ---------------- palette ---------------- */
+  var PALETTE = {
+    neon: { accent: '#ff4fa3', accent2: '#35e0ff', ink: '#ffffff', light: false },
+    snow: { accent: '#5b8cff', accent2: '#ff6fae', ink: '#0e1a36', light: true },
+    focus: { accent: '#ff2f6d', accent2: '#111116', ink: '#111116', light: false },
+    pastel: { accent: '#e0578f', accent2: '#6d5bd0', ink: '#231f33', light: false }
+  };
+
+  /* ---------------- drawing helpers ---------------- */
+  function rr(c, x, y, w, h, r) {
+    c.beginPath();
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+
+  function wrapText(c, text, maxW) {
+    var out = [];
+    String(text).split('\n').forEach(function (par) {
+      if (!par) { out.push(''); return; }
+      var chars = Array.from(par), line = '';
+      for (var i = 0; i < chars.length; i++) {
+        var test = line + chars[i];
+        if (c.measureText(test).width > maxW && line) {
+          var sp = line.lastIndexOf(' ');
+          if (sp > line.length * 0.45 && chars[i] !== ' ') {
+            out.push(line.slice(0, sp));
+            line = line.slice(sp + 1) + chars[i];
+          } else {
+            out.push(line);
+            line = chars[i];
+          }
+        } else {
+          line = test;
+        }
+      }
+      out.push(line);
+    });
+    return out;
+  }
+
+  function fitText(c, text, maxW, maxLines, start, family) {
+    var size = start;
+    var best = null;
+    for (; size >= 40; size -= 3) {
+      c.font = family.replace('{s}', size);
+      var lines = wrapText(c, text, maxW);
+      var widest = 0;
+      lines.forEach(function (l) { widest = Math.max(widest, c.measureText(l).width); });
+      if (lines.length <= maxLines && widest <= maxW) { best = { size: size, lines: lines }; break; }
+    }
+    if (!best) {
+      c.font = family.replace('{s}', 40);
+      best = { size: 40, lines: wrapText(c, text, maxW).slice(0, maxLines + 1) };
+    }
+    return best;
+  }
+
+  /* ---------------- backgrounds ---------------- */
+  function bgNeon(W, H, rnd) {
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#070b22');
+    g.addColorStop(.35, '#151040');
+    g.addColorStop(.62, '#2a0f3f');
+    g.addColorStop(.80, '#120b28');
+    g.addColorStop(1, '#06070f');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    // far bokeh
+    for (var i = 0; i < 16; i++) {
+      var x = rnd() * W, y = H * (0.18 + rnd() * 0.6), r = 18 + rnd() * 90;
+      var col = rnd() < .5 ? '255,79,163' : (rnd() < .5 ? '53,224,255' : '157,107,255');
+      var rg = ctx.createRadialGradient(x, y, 0, x, y, r);
+      rg.addColorStop(0, 'rgba(' + col + ',.20)');
+      rg.addColorStop(1, 'rgba(' + col + ',0)');
+      ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+    }
+
+    // skyline
+    var base = H * 0.735;
+    var x = -40;
+    while (x < W + 60) {
+      var bw = 44 + rnd() * 92;
+      var bh = 60 + rnd() * (H * 0.26);
+      ctx.fillStyle = 'rgba(8,10,26,.92)';
+      ctx.fillRect(x, base - bh, bw, bh + 8);
+      // windows
+      var cols = Math.max(2, Math.floor(bw / 17));
+      var rows = Math.max(3, Math.floor(bh / 20));
+      for (var cy = 0; cy < rows; cy++) {
+        for (var cx = 0; cx < cols; cx++) {
+          if (rnd() < .42) continue;
+          var wc = rnd() < .62 ? '255,190,90' : (rnd() < .5 ? '53,224,255' : '255,79,163');
+          ctx.fillStyle = 'rgba(' + wc + ',' + (0.25 + rnd() * 0.6).toFixed(2) + ')';
+          ctx.fillRect(x + 6 + cx * 15, base - bh + 8 + cy * 18, 6, 8);
+        }
+      }
+      x += bw + 4 + rnd() * 10;
+    }
+
+    // bridge arc (광안대교 느낌)
+    ctx.save();
+    ctx.strokeStyle = 'rgba(53,224,255,.75)';
+    ctx.shadowColor = 'rgba(53,224,255,.85)'; ctx.shadowBlur = 18;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    var by = H * 0.635;
+    ctx.moveTo(-20, by + 30);
+    ctx.quadraticCurveTo(W * 0.5, by - 90, W + 20, by + 20);
+    ctx.stroke();
+    // towers
+    [0.30, 0.66].forEach(function (p) {
+      var tx = W * p;
+      ctx.beginPath(); ctx.moveTo(tx, by + 34); ctx.lineTo(tx, by - 118); ctx.stroke();
+      for (var k = 1; k <= 6; k++) {
+        ctx.globalAlpha = .35;
+        ctx.beginPath();
+        ctx.moveTo(tx, by - 118 + k * 20);
+        ctx.lineTo(tx - 90 + k * 8, by + 26);
+        ctx.moveTo(tx, by - 118 + k * 20);
+        ctx.lineTo(tx + 90 - k * 8, by + 26);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+    });
+    ctx.restore();
+
+    // road reflection
+    var rgd = ctx.createLinearGradient(0, H * 0.74, 0, H);
+    rgd.addColorStop(0, 'rgba(255,79,163,.16)');
+    rgd.addColorStop(.5, 'rgba(53,224,255,.10)');
+    rgd.addColorStop(1, 'rgba(10,8,24,.94)');
+    ctx.fillStyle = rgd; ctx.fillRect(0, H * 0.735, W, H * 0.265);
+
+    // wet streaks
+    for (var s = 0; s < 26; s++) {
+      var sx = rnd() * W, sw = 6 + rnd() * 26, sy = H * (0.75 + rnd() * 0.22);
+      ctx.fillStyle = 'rgba(' + (rnd() < .5 ? '255,79,163' : '53,224,255') + ',' + (0.05 + rnd() * 0.10).toFixed(2) + ')';
+      ctx.fillRect(sx, sy, sw, 2 + rnd() * 3);
+    }
+
+    // corner grid
+    ctx.strokeStyle = 'rgba(120,140,255,.07)'; ctx.lineWidth = 1;
+    for (var gl = 0; gl < W; gl += 90) {
+      ctx.beginPath(); ctx.moveTo(gl, 0); ctx.lineTo(gl, H); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(0, gl); ctx.lineTo(W, gl); ctx.stroke();
+    }
+  }
+
+  function bgSnow(W, H, rnd) {
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#0a1530');
+    g.addColorStop(.45, '#20356b');
+    g.addColorStop(.78, '#7f9fd8');
+    g.addColorStop(1, '#eaf2ff');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    // stars
+    for (var i = 0; i < 70; i++) {
+      ctx.fillStyle = 'rgba(255,255,255,' + (0.15 + rnd() * 0.55).toFixed(2) + ')';
+      ctx.beginPath(); ctx.arc(rnd() * W, rnd() * H * 0.5, 0.8 + rnd() * 1.8, 0, 7); ctx.fill();
+    }
+    // moon glow
+    var mx = W * 0.78, my = H * 0.17, mr = W * 0.13;
+    var mg = ctx.createRadialGradient(mx, my, 0, mx, my, mr * 2.4);
+    mg.addColorStop(0, 'rgba(255,255,255,.55)');
+    mg.addColorStop(.35, 'rgba(210,230,255,.20)');
+    mg.addColorStop(1, 'rgba(210,230,255,0)');
+    ctx.fillStyle = mg; ctx.beginPath(); ctx.arc(mx, my, mr * 2.4, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,252,.96)';
+    ctx.beginPath(); ctx.arc(mx, my, mr * 0.62, 0, 7); ctx.fill();
+
+    // snowflakes
+    for (var s = 0; s < 64; s++) {
+      var x = rnd() * W, y = rnd() * H, r = 3 + rnd() * 13;
+      ctx.save();
+      ctx.translate(x, y); ctx.rotate(rnd() * Math.PI);
+      ctx.strokeStyle = 'rgba(255,255,255,' + (0.35 + rnd() * 0.55).toFixed(2) + ')';
+      ctx.lineWidth = Math.max(1, r / 7); ctx.lineCap = 'round';
+      for (var a = 0; a < 6; a++) {
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(0, -r); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, -r * .62); ctx.lineTo(-r * .26, -r * .84); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(0, -r * .62); ctx.lineTo(r * .26, -r * .84); ctx.stroke();
+        ctx.rotate(Math.PI / 3);
+      }
+      ctx.restore();
+    }
+    // big bokeh
+    for (var b = 0; b < 7; b++) {
+      var bx = rnd() * W, by2 = H * (0.5 + rnd() * 0.4), br = 26 + rnd() * 46;
+      var bg2 = ctx.createRadialGradient(bx, by2, 0, bx, by2, br);
+      bg2.addColorStop(0, 'rgba(255,255,255,.30)');
+      bg2.addColorStop(1, 'rgba(255,255,255,0)');
+      ctx.fillStyle = bg2; ctx.beginPath(); ctx.arc(bx, by2, br, 0, 7); ctx.fill();
+    }
+    // snow drift
+    ctx.fillStyle = '#f4f9ff';
+    ctx.beginPath();
+    ctx.moveTo(0, H * 0.86);
+    ctx.bezierCurveTo(W * .24, H * .80, W * .42, H * .92, W * .62, H * .87);
+    ctx.bezierCurveTo(W * .80, H * .83, W * .90, H * .90, W, H * .86);
+    ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.75)';
+    ctx.beginPath();
+    ctx.moveTo(0, H * 0.92);
+    ctx.bezierCurveTo(W * .3, H * .87, W * .55, H * .97, W, H * .91);
+    ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+  }
+
+  function bgFocus(W, H, rnd) {
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#fff8f1');
+    g.addColorStop(1, '#ffe6ee');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    // glow circle behind
+    var cx = W * .5, cy = H * .58, cr = W * .40;
+    var rg = ctx.createRadialGradient(cx, cy, 0, cx, cy, cr);
+    rg.addColorStop(0, 'rgba(255,255,255,.98)');
+    rg.addColorStop(.62, 'rgba(255,214,230,.85)');
+    rg.addColorStop(1, 'rgba(255,214,230,0)');
+    ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(cx, cy, cr, 0, 7); ctx.fill();
+
+    // radial speed lines
+    ctx.save();
+    ctx.translate(cx, cy);
+    var inner = W * 0.30, outer = W * 1.25;
+    for (var i = 0; i < 132; i++) {
+      var a = (i / 132) * Math.PI * 2 + rnd() * 0.02;
+      var wdt = (0.0035 + rnd() * 0.012);
+      ctx.fillStyle = 'rgba(22,18,30,' + (0.55 + rnd() * 0.4).toFixed(2) + ')';
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * inner, Math.sin(a) * inner * 0.98);
+      ctx.lineTo(Math.cos(a - wdt) * outer, Math.sin(a - wdt) * outer);
+      ctx.lineTo(Math.cos(a + wdt) * outer, Math.sin(a + wdt) * outer);
+      ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+
+    // halftone dots corners
+    ctx.fillStyle = 'rgba(255,47,109,.28)';
+    for (var y = 0; y < H; y += 22) {
+      for (var x = 0; x < W; x += 22) {
+        var d = Math.hypot(x - W * .5, y - H * .5) / (W * .5);
+        if (d < 0.86) continue;
+        var r = Math.max(0, (d - 0.86) * 26);
+        if (r < 0.6) continue;
+        ctx.beginPath(); ctx.arc(x + ((y / 22) % 2) * 11, y, r, 0, 7); ctx.fill();
+      }
+    }
+    // diagonal stripes top-left
+    ctx.save();
+    ctx.globalAlpha = .18;
+    ctx.strokeStyle = '#ff2f6d'; ctx.lineWidth = 10;
+    for (var k = -H; k < W; k += 46) {
+      ctx.beginPath(); ctx.moveTo(k, 0); ctx.lineTo(k + H, H); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function bgPastel(W, H, rnd) {
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#ffe1ef');
+    g.addColorStop(.36, '#e9e2ff');
+    g.addColorStop(.68, '#d6f4ec');
+    g.addColorStop(1, '#fff5cf');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+
+    var blobs = [['255,190,220', .55], ['196,225,255', .5], ['200,246,226', .5], ['255,240,186', .5], ['226,205,255', .45]];
+    for (var i = 0; i < 9; i++) {
+      var b = blobs[i % blobs.length];
+      var x = rnd() * W, y = rnd() * H, r = W * (0.10 + rnd() * 0.20);
+      ctx.fillStyle = 'rgba(' + b[0] + ',' + b[1] + ')';
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
+    }
+    // polka grid
+    for (var yy = 24; yy < H; yy += 64) {
+      for (var xx = 24; xx < W; xx += 64) {
+        var off = ((yy / 64) % 2) * 32;
+        ctx.fillStyle = 'rgba(255,255,255,.55)';
+        ctx.beginPath(); ctx.arc(xx + off, yy, 6, 0, 7); ctx.fill();
+      }
+    }
+    // wavy bands
+    ctx.strokeStyle = 'rgba(255,255,255,.65)'; ctx.lineWidth = 22; ctx.lineCap = 'round';
+    [0.10, 0.16].forEach(function (p, idx) {
+      ctx.beginPath();
+      ctx.moveTo(-20, H * p);
+      ctx.bezierCurveTo(W * .3, H * (p - .05), W * .6, H * (p + .06), W + 20, H * (p - .02));
+      ctx.stroke();
+    });
+    // little crosses
+    ctx.strokeStyle = 'rgba(109,91,208,.45)'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+    for (var c = 0; c < 14; c++) {
+      var x2 = rnd() * W, y2 = rnd() * H * .8, s2 = 6 + rnd() * 8;
+      ctx.beginPath(); ctx.moveTo(x2 - s2, y2); ctx.lineTo(x2 + s2, y2);
+      ctx.moveTo(x2, y2 - s2); ctx.lineTo(x2, y2 + s2); ctx.stroke();
+    }
+  }
+
+  /* ---------------- stamps ---------------- */
+  function heartPath(c, x, y, s) {
+    c.beginPath();
+    c.moveTo(x, y + s * .3);
+    c.bezierCurveTo(x, y - s * .1, x - s, y - s * .15, x - s, y);
+    c.bezierCurveTo(x - s, y + s * .55, x, y + s * .85, x, y + s * 1.15);
+    c.bezierCurveTo(x, y + s * .85, x + s, y + s * .55, x + s, y);
+    c.bezierCurveTo(x + s, y - s * .15, x, y - s * .1, x, y + s * .3);
+    c.closePath();
+  }
+  function starPath(c, x, y, s, points) {
+    var n = points || 5;
+    c.beginPath();
+    for (var i = 0; i < n * 2; i++) {
+      var r = i % 2 === 0 ? s : s * .42;
+      var a = (Math.PI / n) * i - Math.PI / 2;
+      var px = x + Math.cos(a) * r, py = y + Math.sin(a) * r;
+      i ? c.lineTo(px, py) : c.moveTo(px, py);
+    }
+    c.closePath();
+  }
+  function sparklePath(c, x, y, s) {
+    c.beginPath();
+    c.moveTo(x, y - s);
+    c.quadraticCurveTo(x + s * .16, y - s * .16, x + s, y);
+    c.quadraticCurveTo(x + s * .16, y + s * .16, x, y + s);
+    c.quadraticCurveTo(x - s * .16, y + s * .16, x - s, y);
+    c.quadraticCurveTo(x - s * .16, y - s * .16, x, y - s);
+    c.closePath();
+  }
+  function snowPath(c, x, y, s) {
+    c.save(); c.translate(x, y);
+    c.strokeStyle = c.fillStyle; c.lineWidth = s * .16; c.lineCap = 'round';
+    for (var i = 0; i < 6; i++) {
+      c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -s); c.stroke();
+      c.beginPath(); c.moveTo(0, -s * .6); c.lineTo(-s * .22, -s * .82); c.stroke();
+      c.beginPath(); c.moveTo(0, -s * .6); c.lineTo(s * .22, -s * .82); c.stroke();
+      c.rotate(Math.PI / 3);
+    }
+    c.restore();
+  }
+
+  function drawStamps(W, H, rnd, pal, kind) {
+    if (!kind || kind === 'none') return;
+    var cols = ['rgba(255,79,163,.92)', 'rgba(53,224,255,.9)', 'rgba(255,214,90,.95)', 'rgba(169,123,255,.9)'];
+    if (S.bg === 'focus') cols = ['rgba(255,47,109,.9)', 'rgba(109,91,208,.9)', 'rgba(255,180,60,.95)', 'rgba(20,18,30,.85)'];
+    if (S.bg === 'pastel') cols = ['rgba(224,87,143,.85)', 'rgba(109,91,208,.8)', 'rgba(60,170,150,.8)', 'rgba(255,170,60,.9)'];
+    var spots = [
+      [W * .12, H * .10], [W * .88, H * .09], [W * .07, H * .30],
+      [W * .93, H * .33], [W * .16, H * .68], [W * .85, H * .70]
+    ];
+    for (var i = 0; i < 5; i++) {
+      var sp = spots[i];
+      var x = sp[0] + (rnd() - .5) * 40, y = sp[1] + (rnd() - .5) * 40;
+      var s = 26 + rnd() * 34;
+      ctx.save();
+      ctx.fillStyle = cols[i % cols.length];
+      ctx.globalAlpha = .85;
+      ctx.translate(x, y); ctx.rotate((rnd() - .5) * .5);
+      if (kind === 'heart') heartPath(ctx, 0, -s * .4, s);
+      else if (kind === 'star') starPath(ctx, 0, 0, s, 5);
+      else if (kind === 'snow') { snowPath(ctx, 0, 0, s); ctx.restore(); continue; }
+      else sparklePath(ctx, 0, 0, s);
+      ctx.fill();
+      ctx.restore();
+    }
+  }
+
+  /* ---------------- character ---------------- */
+  function drawChar(W, H, imgs, bottomY) {
+    if (!imgs.length) return;
+    var single = imgs.length === 1;
+    if (single) {
+      var im = imgs[0];
+      var h = H * (S.char === 'jieun' ? 0.66 : 0.62);
+      var w = im.width * (h / im.height);
+      if (w > W * 0.96) { w = W * 0.96; h = im.height * (w / im.width); }
+      var x = (W - w) / 2;
+      var y = bottomY - h;
+      // ground shadow
+      ctx.save();
+      var rg = ctx.createRadialGradient(W / 2, bottomY - 6, 4, W / 2, bottomY - 6, w * .5);
+      rg.addColorStop(0, 'rgba(0,0,0,.34)');
+      rg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = rg;
+      ctx.beginPath(); ctx.ellipse(W / 2, bottomY - 4, w * .46, h * .05, 0, 0, 7); ctx.fill();
+      ctx.restore();
+      ctx.drawImage(im, x, y, w, h);
+    } else {
+      // trio: left, center(front), right
+      var geo = [
+        { x: .18, h: .50, dy: .02 },
+        { x: .50, h: .58, dx: 0 },
+        { x: .82, h: .50, dy: .02 }
+      ];
+      var order = [0, 2, 1];
+      // shadows
+      ctx.save();
+      var rg2 = ctx.createRadialGradient(W / 2, bottomY - 8, 10, W / 2, bottomY - 8, W * .46);
+      rg2.addColorStop(0, 'rgba(0,0,0,.30)');
+      rg2.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = rg2;
+      ctx.beginPath(); ctx.ellipse(W / 2, bottomY - 6, W * .44, H * .035, 0, 0, 7); ctx.fill();
+      ctx.restore();
+      order.forEach(function (i) {
+        var g = geo[i], im2 = imgs[i];
+        var h2 = H * g.h;
+        var w2 = im2.width * (h2 / im2.height);
+        var x2 = W * g.x - w2 / 2;
+        var y2 = bottomY - h2 + H * (g.dy || 0);
+        ctx.drawImage(im2, x2, y2, w2, h2);
+      });
+    }
+  }
+
+  /* ---------------- text ---------------- */
+  function drawText(W, H, bottomY) {
+    var txt = S.text.trim();
+    if (!txt || S.bubble === 'none') return;
+    var fam = FONTS[S.font] || FONTS.jua;
+    var famTpl = fam.weight + ' {s}px ' + fam.css;
+
+    if (S.bubble === 'caption') {
+      var maxW = W * .84;
+      var fit = fitText(ctx, txt, maxW, 4, Math.round(W * .085 * fam.scale), famTpl);
+      var lh = fit.size * 1.24;
+      var bandH = fit.lines.length * lh + W * .075;
+      var g = ctx.createLinearGradient(0, H - bandH * 1.7, 0, H);
+      g.addColorStop(0, 'rgba(6,6,12,0)');
+      g.addColorStop(.45, 'rgba(6,6,12,.72)');
+      g.addColorStop(1, 'rgba(6,6,12,.90)');
+      ctx.fillStyle = g; ctx.fillRect(0, H - bandH * 1.7, W, bandH * 1.7);
+      ctx.font = famTpl.replace('{s}', fit.size);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#fff';
+      ctx.shadowColor = 'rgba(0,0,0,.55)'; ctx.shadowBlur = 12; ctx.shadowOffsetY = 3;
+      var startY = H - bandH / 2 - (fit.lines.length - 1) * lh / 2 - W * .012;
+      fit.lines.forEach(function (l, i) { ctx.fillText(l, W / 2, startY + i * lh); });
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+      return bandH;
+    }
+
+    if (S.bubble === 'bubble') {
+      var maxW2 = W * .74;
+      var fit2 = fitText(ctx, txt, maxW2, 3, Math.round(W * .078 * fam.scale), famTpl);
+      var lh2 = fit2.size * 1.26;
+      var widest = 0;
+      fit2.lines.forEach(function (l) { widest = Math.max(widest, ctx.measureText(l).width); });
+      var padX = W * .058, padY = W * .050;
+      var bw = Math.min(W * .90, widest + padX * 2);
+      var bh = fit2.lines.length * lh2 + padY * 2;
+      var bx = (W - bw) / 2, by = H * .062;
+      ctx.save();
+      ctx.shadowColor = 'rgba(0,0,0,.30)'; ctx.shadowBlur = 26; ctx.shadowOffsetY = 10;
+      ctx.fillStyle = '#ffffff';
+      rr(ctx, bx, by, bw, bh, W * .045); ctx.fill();
+      // tail
+      ctx.beginPath();
+      var tx = W / 2 + W * .015;
+      ctx.moveTo(tx - W * .042, by + bh - 4);
+      ctx.lineTo(tx + W * .042, by + bh - 4);
+      ctx.lineTo(tx + W * .006, by + bh + W * .052);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+      ctx.font = famTpl.replace('{s}', fit2.size);
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = '#171327';
+      var ty = by + padY + lh2 / 2;
+      fit2.lines.forEach(function (l, i) { ctx.fillText(l, W / 2, ty + i * lh2); });
+      return by + bh + W * .06;
+    }
+
+    // pop outline
+    var fit3 = fitText(ctx, txt, W * .86, 3, Math.round(W * .098 * fam.scale), famTpl);
+    var lh3 = fit3.size * 1.14;
+    var totalH = fit3.lines.length * lh3;
+    var cy = H * .085 + totalH / 2;
+    var pal = PALETTE[S.bg] || PALETTE.neon;
+    ctx.save();
+    ctx.translate(W / 2, cy);
+    ctx.rotate(-0.035);
+    ctx.font = famTpl.replace('{s}', fit3.size);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineJoin = 'round'; ctx.miterLimit = 2;
+    fit3.lines.forEach(function (l, i) {
+      var y = (i - (fit3.lines.length - 1) / 2) * lh3;
+      // shadow
+      ctx.fillStyle = 'rgba(0,0,0,.35)';
+      ctx.strokeStyle = 'rgba(0,0,0,.35)';
+      ctx.lineWidth = fit3.size * .30;
+      ctx.strokeText(l, W * .006, y + fit3.size * .05);
+      // white outline
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = fit3.size * .26;
+      ctx.strokeText(l, 0, y);
+      // fill gradient
+      var fg = ctx.createLinearGradient(0, y - fit3.size * .6, 0, y + fit3.size * .6);
+      fg.addColorStop(0, pal.accent);
+      fg.addColorStop(1, pal.accent2);
+      ctx.fillStyle = fg;
+      ctx.fillText(l, 0, y);
+    });
+    ctx.restore();
+    return totalH + H * .05;
+  }
+
+  /* ---------------- render ---------------- */
+  var renderToken = 0;
+
+  function currentFiles() {
+    var c = S.char;
+    if (c === 'trio') return ['trio1.webp', 'trio2.webp', 'trio3.webp'];
+    var p = Math.min(S.pose, POSES[c]);
+    return [c + p + '.webp'];
+  }
+
+  function render() {
+    var token = ++renderToken;
+    var W = 1080, H = (S.ratio === '45') ? 1350 : 1080;
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    spin.classList.remove('off');
+
+    var files = currentFiles();
+    Promise.all(files.map(loadImg)).then(function (imgs) {
+      if (token !== renderToken) return;
+      imgs = imgs.filter(Boolean);
+      var rnd = mulberry(hashStr(S.bg + '|' + S.char + '|' + S.pose + '|' + S.stamp));
+      ctx.clearRect(0, 0, W, H);
+      ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+      ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
+
+      if (S.bg === 'neon') bgNeon(W, H, rnd);
+      else if (S.bg === 'snow') bgSnow(W, H, rnd);
+      else if (S.bg === 'focus') bgFocus(W, H, rnd);
+      else bgPastel(W, H, rnd);
+
+      drawStamps(W, H, mulberry(hashStr('stamp' + S.stamp + S.bg)), PALETTE[S.bg], S.stamp);
+
+      var bottomY = H * .995;
+      if (S.bubble === 'caption' && S.text.trim()) bottomY = H * .855;
+      drawChar(W, H, imgs, bottomY);
+      drawText(W, H, bottomY);
+
+      // watermark
+      ctx.save();
+      var pal = PALETTE[S.bg] || PALETTE.neon;
+      ctx.globalAlpha = .55;
+      ctx.font = '700 ' + Math.round(W * .024) + 'px Pretendard, system-ui, sans-serif';
+      ctx.textAlign = 'right'; ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = (S.bg === 'focus' || S.bg === 'pastel') ? 'rgba(30,26,44,.75)' : 'rgba(255,255,255,.85)';
+      ctx.shadowColor = (S.bg === 'focus' || S.bg === 'pastel') ? 'transparent' : 'rgba(0,0,0,.4)';
+      ctx.shadowBlur = 8;
+      ctx.fillText('NIA CREW G1 ★', W - W * .03, H - H * .022);
+      ctx.restore();
+
+      spin.classList.add('off');
+    });
+  }
+
+  /* ---------------- UI wiring ---------------- */
+  function applyLang(lang, save) {
+    S.lang = lang;
+    document.documentElement.lang = lang;
+    document.title = (lang === 'ko') ? 'NIA CREW 짤·포스터 스튜디오'
+      : 'NIA CREW Meme & Poster Studio';
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      var v = t(el.getAttribute('data-i18n'));
+      if (v) el.textContent = v;
+    });
+    var ta = document.getElementById('txt');
+    ta.setAttribute('placeholder', t('ph'));
+    document.querySelectorAll('#lang button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
+    });
+    buildSugs();
+    if (save) ls('st-lang', lang);
+  }
+
+  function buildSugs() {
+    var box = document.getElementById('sugs');
+    box.innerHTML = '';
+    (I18N[S.lang] || I18N.ko).sugs.forEach(function (s) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = s;
+      b.addEventListener('click', function () {
+        document.getElementById('txt').value = s;
+        S.text = s; updateCount(); ls('st-text', s); render();
+      });
+      box.appendChild(b);
+    });
+  }
+
+  function buildPoses() {
+    var row = document.getElementById('poseRow');
+    row.innerHTML = '';
+    var n = POSES[S.char];
+    for (var i = 1; i <= n; i++) {
+      (function (idx) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-pressed', String(S.pose === idx));
+        b.setAttribute('aria-label', 'pose ' + idx);
+        var img = document.createElement('img');
+        img.loading = 'lazy'; img.decoding = 'async'; img.alt = '';
+        img.src = 'assets/th/' + S.char + idx + '.webp';
+        b.appendChild(img);
+        b.addEventListener('click', function () {
+          S.pose = idx; ls('st-pose', idx);
+          row.querySelectorAll('button').forEach(function (x, k) { x.setAttribute('aria-pressed', String(k === idx - 1)); });
+          render();
+        });
+        row.appendChild(b);
+      })(i);
+    }
+  }
+
+  function pressGroup(sel, attr, val) {
+    document.querySelectorAll(sel + ' button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset[attr] === String(val)));
+    });
+  }
+
+  function updateCount() {
+    document.getElementById('cnt').textContent = String(Array.from(S.text).length);
+  }
+
+  // language
+  document.querySelectorAll('#lang button').forEach(function (b) {
+    b.addEventListener('click', function () { applyLang(b.dataset.lang, true); });
+  });
+
+  // character
+  document.querySelectorAll('#charRow button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      S.char = b.dataset.char;
+      S.pose = 1;
+      ls('st-char', S.char); ls('st-pose', 1);
+      pressGroup('#charRow', 'char', S.char);
+      buildPoses();
+      render();
+    });
+  });
+
+  // background
+  document.querySelectorAll('#bgRow button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      S.bg = b.dataset.bg; ls('st-bg', S.bg);
+      pressGroup('#bgRow', 'bg', S.bg);
+      render();
+    });
+  });
+
+  // bubble
+  document.querySelectorAll('#bubbleRow button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      S.bubble = b.dataset.bubble; ls('st-bubble', S.bubble);
+      pressGroup('#bubbleRow', 'bubble', S.bubble);
+      render();
+    });
+  });
+
+  // font
+  document.querySelectorAll('#fontRow button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      S.font = b.dataset.font; ls('st-font', S.font);
+      pressGroup('#fontRow', 'font', S.font);
+      render();
+    });
+  });
+
+  // stamp
+  document.querySelectorAll('#stampRow button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      S.stamp = b.dataset.stamp; ls('st-stamp', S.stamp);
+      pressGroup('#stampRow', 'stamp', S.stamp);
+      render();
+    });
+  });
+
+  // ratio
+  document.querySelectorAll('#ratio button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      S.ratio = b.dataset.r; ls('st-ratio', S.ratio);
+      pressGroup('#ratio', 'r', S.ratio);
+      render();
+    });
+  });
+
+  // text
+  var deb;
+  var ta = document.getElementById('txt');
+  ta.addEventListener('input', function () {
+    S.text = ta.value;
+    updateCount();
+    clearTimeout(deb);
+    deb = setTimeout(function () { ls('st-text', S.text); render(); }, 140);
+  });
+
+  // random
+  document.getElementById('shuffle').addEventListener('click', function () {
+    var chars = ['jieun', 'narin', 'seoa', 'trio'];
+    var bgs = ['neon', 'snow', 'focus', 'pastel'];
+    var bubbles = ['bubble', 'caption', 'pop'];
+    var fonts = ['jua', 'black', 'pen', 'pre'];
+    var stamps = ['none', 'none', 'heart', 'star', 'snow', 'sparkle'];
+    var pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+    S.char = pick(chars);
+    S.pose = 1 + Math.floor(Math.random() * POSES[S.char]);
+    S.bg = pick(bgs);
+    S.bubble = pick(bubbles);
+    S.font = pick(fonts);
+    S.stamp = pick(stamps);
+    var sugs = (I18N[S.lang] || I18N.ko).sugs;
+    S.text = pick(sugs);
+    ta.value = S.text;
+    ls('st-char', S.char); ls('st-pose', S.pose); ls('st-bg', S.bg); ls('st-bubble', S.bubble);
+    ls('st-font', S.font); ls('st-stamp', S.stamp); ls('st-text', S.text);
+    pressGroup('#charRow', 'char', S.char);
+    pressGroup('#bgRow', 'bg', S.bg);
+    pressGroup('#bubbleRow', 'bubble', S.bubble);
+    pressGroup('#fontRow', 'font', S.font);
+    pressGroup('#stampRow', 'stamp', S.stamp);
+    buildPoses();
+    updateCount();
+    render();
+  });
+
+  // save
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    setTimeout(function () { toastEl.classList.remove('on'); }, 2600);
+  }
+
+  document.getElementById('save').addEventListener('click', function () {
+    var btn = document.getElementById('save');
+    btn.disabled = true;
+    var label = btn.querySelector('span');
+    var old = label.textContent;
+    label.textContent = t('btn.saving');
+    function done() { btn.disabled = false; label.textContent = old; }
+    try {
+      cv.toBlob(function (blob) {
+        if (!blob) { showToast(t('toast.fail')); done(); return; }
+        var name = 'niacrew-' + S.char + '-' + S.bg + '-' + (S.ratio === '45' ? '1080x1350' : '1080x1080') + '.png';
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+        showToast(t('toast.saved'));
+        done();
+      }, 'image/png');
+    } catch (e) {
+      showToast(t('toast.fail'));
+      done();
+    }
+  });
+
+  /* ---------------- boot ---------------- */
+  var savedLang = ls('st-lang');
+  var lang = (savedLang && LANGS.indexOf(savedLang) > -1) ? savedLang : detectLang();
+  applyLang(lang, false);
+
+  var sc = ls('st-char'); if (sc && POSES[sc]) S.char = sc;
+  var sp = parseInt(ls('st-pose') || '1', 10); if (sp >= 1 && sp <= POSES[S.char]) S.pose = sp;
+  var sb = ls('st-bg'); if (sb && PALETTE[sb]) S.bg = sb;
+  var sbu = ls('st-bubble'); if (sbu) S.bubble = sbu;
+  var sf = ls('st-font'); if (sf && FONTS[sf]) S.font = sf;
+  var ss = ls('st-stamp'); if (ss) S.stamp = ss;
+  var sr = ls('st-ratio'); if (sr) S.ratio = sr;
+  var st = ls('st-text');
+  S.text = (st != null && st !== '') ? st : (I18N[S.lang].sugs[0]);
+  ta.value = S.text;
+
+  pressGroup('#charRow', 'char', S.char);
+  pressGroup('#bgRow', 'bg', S.bg);
+  pressGroup('#bubbleRow', 'bubble', S.bubble);
+  pressGroup('#fontRow', 'font', S.font);
+  pressGroup('#stampRow', 'stamp', S.stamp);
+  pressGroup('#ratio', 'r', S.ratio);
+  buildPoses();
+  updateCount();
+
+  // hide the hub link when the page runs inside the Pickle app
+  if (!/^https?:$/.test(location.protocol)) {
+    var hl = document.getElementById('homelink');
+    if (hl) hl.removeAttribute('href');
+  }
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { render(); });
+  }
+  render();
+})();
+</script>
+</body>
+</html>
