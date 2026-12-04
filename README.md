@@ -16,6 +16,7 @@ Live site: **https://atoz3190-collab.github.io/**
 | Jieun · Arcade Action 24 | https://store.line.me/stickershop/product/38343331 |
 | Seoa · Hanbok Motion 24 | https://store.line.me/stickershop/product/38296637 |
 | YouTube Shorts | https://www.youtube.com/@niacrewg1 |
+| Shorts — 3 Sisters Motion Relay 72 (2026-12-04, 0:33) | https://youtube.com/shorts/sXgVsqLeWb0 |
 | Intro video (16:9) | https://youtu.be/AH_vfP31Luw |
 | Webtoon / blog | https://blog.naver.com/ysj0228 |
 | Naver OGQ — Narin | https://ogqmarket.naver.com/artworks/sticker/detail?artworkId=6605ba34e22f0 |
@@ -37,6 +38,8 @@ img/og.jpg            # social preview (1200×630)
 img/cover-*.png       # LINE Store cover art per series
 img/toon/*.jpg        # web-optimized character sheets & webtoon cuts (max 900px)
 img/motion/*.webp     # animated WebP previews (나린·지은·서아 무빙 스티커, 5프레임)
+media/nia_relay_72_540.mp4    # 3자매 릴레이 쇼츠, mobile web 540×960 (4.0 MB, preload=none)
+media/nia_relay_72_poster.jpg # poster frame for that player
 ```
 
 The page is a single static `index.html` with inline CSS and JavaScript.
