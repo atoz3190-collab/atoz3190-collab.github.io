@@ -13,14 +13,16 @@
 </head>
 <body>
 <div class="bar">hub @390px — <span id="pos">top</span></div>
-<div class="phone"><iframe id="f" src="/?check=390" title="hub 390"></iframe></div>
+<div class="phone"><iframe id="f" title="hub 390"></iframe></div>
 <script>
   var f = document.getElementById('f');
   function jump() {
     var y = parseInt((location.hash || '#0').slice(1), 10) || 0;
     try { f.contentWindow.scrollTo(0, y); document.getElementById('pos').textContent = 'scrollY ' + y; } catch (e) {}
   }
-  f.addEventListener('load', function () { setTimeout(jump, 600); });
+  // cache-bust every load so a fresh deploy is what gets measured
+  f.addEventListener('load', function () { setTimeout(jump, 500); });
+  f.src = '/?cb=' + Date.now();
   window.addEventListener('hashchange', jump);
 </script>
 </body>
