@@ -21,6 +21,8 @@ Live site: **https://atoz3190-collab.github.io/**
 | Webtoon / blog | https://blog.naver.com/ysj0228 |
 | Naver OGQ — Narin | https://ogqmarket.naver.com/artworks/sticker/detail?artworkId=6605ba34e22f0 |
 | Naver OGQ — Seoa | https://naver.me/xoGkiQtY |
+| Marpple Shop — official goods (sales review in progress) | https://marpple.shop/kr/niacrew |
+| Adobe Stock — NIA CREW (in review, link opens on approval) | https://stock.adobe.com/kr/contributor/213789627 |
 
 ## Structure
 
@@ -38,6 +40,7 @@ img/og.jpg            # social preview (1200×630)
 img/cover-*.png       # LINE Store cover art per series
 img/toon/*.jpg        # web-optimized character sheets & webtoon cuts (max 900px)
 img/motion/*.webp     # animated WebP previews (나린·지은·서아 무빙 스티커, 5프레임)
+img/goods/*.webp      # #goods 굿즈 6종 프리뷰 (3:4, 640×800) + Adobe Stock 20컷 시트 (900×940)
 media/nia_relay_72_540.mp4    # 3자매 릴레이 쇼츠, mobile web 540×960 (4.0 MB, preload=none)
 media/nia_relay_72_poster.jpg # poster frame for that player
 ```
@@ -63,6 +66,16 @@ The choice is remembered in the browser; first visit follows `navigator.language
 LINE Store links follow the chosen language: every product and the author page open in that
 locale (`/ko`, `/en`, `/ja`, `/zh-Hant`, `/th`). Sticker titles and descriptions follow the
 localized titles registered on LINE STORE for each language.
+
+## Sections (index.html)
+
+`#top` hero · `.motion` moving stickers · `#short` 72-relay shorts · `#new` LINE releases ·
+`#goods` goods & global channels (Marpple Shop · Adobe Stock) · `#more` other channels.
+
+> `#goods` (2026-12-04): the Marpple Shop page is live but still shows "상품 준비 중" (sales review
+> 2–5 business days from 2026-12-04), so its card carries a **Coming soon** badge. The Adobe Stock
+> contributor page returns 404 until the 20 submitted assets are approved, so that card is not a
+> link yet — swap it for `<a href="https://stock.adobe.com/kr/contributor/213789627">` once live.
 
 ## Notes
 

@@ -323,6 +323,35 @@
   .store span{display:block;color:#d6d9e8;font-size:.8rem;margin-top:3px}
   .store .btn{flex:none}
 
+  /* ---------- goods & global channels ---------- */
+  .goods-strip{
+    display:grid;grid-auto-flow:column;grid-auto-columns:132px;gap:10px;
+    overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
+    padding:2px 2px 10px;margin:0;-webkit-overflow-scrolling:touch;
+  }
+  .goods-strip figure{margin:0;scroll-snap-align:start;min-width:0}
+  .goods-strip img{
+    width:100%;aspect-ratio:4 / 5;object-fit:cover;border-radius:16px;
+    border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);
+  }
+  .goods-strip figcaption{margin-top:7px;line-height:1.3}
+  .goods-strip figcaption b{display:block;font-size:.76rem;font-weight:800;letter-spacing:-.01em}
+  .goods-strip figcaption em{display:block;font-style:normal;font-size:.63rem;color:var(--muted);margin-top:1px}
+  .tag.soon{color:#231a00;background:#ffd166}
+  .thumb.icon.shop{background:linear-gradient(145deg,rgba(255,111,174,.26),rgba(255,111,174,.05));color:#ff9ac6;border-color:rgba(255,154,198,.26)}
+  .thumb.icon.stock{background:linear-gradient(145deg,rgba(169,123,255,.26),rgba(169,123,255,.05));color:#c3a6ff;border-color:rgba(195,166,255,.26)}
+  .card.is-soon{cursor:default}
+  .card.is-soon:hover{transform:none;box-shadow:none}
+  .card.is-soon .go{opacity:.55}
+  .stock-fig{margin:14px 0 0}
+  .stock-fig img{width:100%;border-radius:var(--r-md);border:1px solid var(--line);background:#fffdf9}
+  .stock-fig figcaption{margin-top:8px;color:var(--muted);font-size:.72rem;text-align:center}
+  @media (min-width:720px){
+    .goods-strip{grid-auto-flow:row;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;overflow:visible;padding-bottom:0}
+    .goods-strip figcaption b{font-size:.82rem}
+    .goods-strip figcaption em{font-size:.68rem}
+  }
+
   /* ---------- footer ---------- */
   footer{margin-top:64px;padding:28px 0 40px;border-top:1px solid var(--line)}
   .foot-in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start}
@@ -591,6 +620,77 @@
     </div>
   </section>
 
+  <section class="section" id="goods">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow" data-i18n="goods.eyebrow">Goods &amp; Global</p>
+        <h2 data-i18n="goods.h2">굿즈와 글로벌 채널</h2>
+        <p class="note" data-i18n="goods.note">LINE 스티커 밖으로 — 실물 굿즈와 세계로 가는 스톡 일러스트.</p>
+      </div>
+
+      <div class="goods-strip reveal">
+        <figure>
+          <img src="img/goods/g1_stand.webp" width="640" height="800" loading="lazy" decoding="async"
+               alt="아크릴 스탠드 — 지은·서아·나린" data-i18n-alt="goods.alt.g1">
+          <figcaption><b data-i18n="goods.g1">아크릴 스탠드</b><em data-i18n="goods.g1s">실사 3자매</em></figcaption>
+        </figure>
+        <figure>
+          <img src="img/goods/g2_case_narin.webp" width="640" height="800" loading="lazy" decoding="async"
+               alt="나린 원포인트 폰케이스" data-i18n-alt="goods.alt.g2">
+          <figcaption><b data-i18n="goods.g2">폰케이스</b><em data-i18n="goods.g2s">나린 원포인트</em></figcaption>
+        </figure>
+        <figure>
+          <img src="img/goods/g3_case_sd.webp" width="640" height="800" loading="lazy" decoding="async"
+               alt="3자매 SD 패턴 폰케이스" data-i18n-alt="goods.alt.g3">
+          <figcaption><b data-i18n="goods.g3">폰케이스</b><em data-i18n="goods.g3s">3자매 SD 패턴</em></figcaption>
+        </figure>
+        <figure>
+          <img src="img/goods/g4_keyring_jieun.webp" width="640" height="800" loading="lazy" decoding="async"
+               alt="지은 아크릴 키링" data-i18n-alt="goods.alt.g4">
+          <figcaption><b data-i18n="goods.g4">아크릴 키링</b><em data-i18n="goods.g4s">지은</em></figcaption>
+        </figure>
+        <figure>
+          <img src="img/goods/g5_keyring_seoa.webp" width="640" height="800" loading="lazy" decoding="async"
+               alt="서아 아크릴 키링" data-i18n-alt="goods.alt.g5">
+          <figcaption><b data-i18n="goods.g5">아크릴 키링</b><em data-i18n="goods.g5s">서아</em></figcaption>
+        </figure>
+        <figure>
+          <img src="img/goods/g6_keyring_narin.webp" width="640" height="800" loading="lazy" decoding="async"
+               alt="나린 아크릴 키링" data-i18n-alt="goods.alt.g6">
+          <figcaption><b data-i18n="goods.g6">아크릴 키링</b><em data-i18n="goods.g6s">나린</em></figcaption>
+        </figure>
+      </div>
+
+      <div class="cards">
+        <a class="card reveal" href="https://marpple.shop/kr/niacrew" target="_blank" rel="noopener">
+          <span class="thumb icon shop" aria-hidden="true">🛍</span>
+          <div class="card-body">
+            <span class="tag soon" data-i18n="goods.soonTag">오픈 준비중</span>
+            <h3 data-i18n="goods.shop.title">마플샵 · NIA CREW 공식 굿즈샵</h3>
+            <p data-i18n="goods.shop.desc">아크릴 스탠드·폰케이스·키링 6종. 판매 심사 중이라 지금은 샵 페이지만 열려 있고, 승인되면 바로 상품이 올라갑니다.</p>
+          </div>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+
+        <div class="card is-soon reveal">
+          <span class="thumb icon stock" aria-hidden="true">✦</span>
+          <div class="card-body">
+            <span class="tag soon" data-i18n="goods.reviewTag">심사중</span>
+            <h3 data-i18n="goods.stock.title">Adobe Stock · NIA CREW</h3>
+            <p data-i18n="goods.stock.desc">비즈니스 우먼 캐릭터 일러스트 20컷을 글로벌 스톡에 심사 제출했습니다. 승인되면 링크가 열립니다.</p>
+          </div>
+          <span class="go" aria-hidden="true">⏳</span>
+        </div>
+      </div>
+
+      <figure class="stock-fig reveal">
+        <img src="img/goods/stock20.webp" width="900" height="940" loading="lazy" decoding="async"
+             alt="Adobe Stock 제출용 비즈니스 우먼 캐릭터 일러스트 20컷 시트" data-i18n-alt="goods.alt.stock">
+        <figcaption data-i18n="goods.stock.cap">Adobe Stock 심사 제출본 20컷 — 비즈니스 우먼 캐릭터 일러스트</figcaption>
+      </figure>
+    </div>
+  </section>
+
   <section class="section" id="more">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -693,6 +793,7 @@
       <p class="ai-note" data-i18n="foot.ai">이 페이지의 캐릭터 이미지와 스티커는 AI 기술을 활용해 제작되었습니다.</p>
     </div>
     <div class="foot-right">
+      <a class="foot-link" href="#goods" data-i18n="foot.goods">굿즈</a>
       <a class="foot-link" href="tarot/" data-i18n="foot.tarot">타로·운세</a>
       <a class="foot-link" href="portfolio/" data-i18n="foot.portfolio">포트폴리오</a>
       <p class="copy">© 2026 NIA CREW G1</p>
@@ -744,6 +845,27 @@
       'm6.desc': '수익·환급·체크리스트를 브라우저에서 바로. 설치 없이 쓰는 웹 도구.',
       'm7.title': '오늘의 타로·운세',
       'm7.desc': '지은·나린·서아가 건네는 오늘의 카드 한 장. 뽑고 나서 바로 보는 오늘의 운세.',
+      'goods.eyebrow': 'Goods & Global',
+      'goods.h2': '굿즈와 글로벌 채널',
+      'goods.note': 'LINE 스티커 밖으로 — 실물 굿즈와 세계로 가는 스톡 일러스트.',
+      'goods.g1': '아크릴 스탠드', 'goods.g1s': '실사 3자매',
+      'goods.g2': '폰케이스', 'goods.g2s': '나린 원포인트',
+      'goods.g3': '폰케이스', 'goods.g3s': '3자매 SD 패턴',
+      'goods.g4': '아크릴 키링', 'goods.g4s': '지은',
+      'goods.g5': '아크릴 키링', 'goods.g5s': '서아',
+      'goods.g6': '아크릴 키링', 'goods.g6s': '나린',
+      'goods.soonTag': '오픈 준비중',
+      'goods.reviewTag': '심사중',
+      'goods.shop.title': '마플샵 · NIA CREW 공식 굿즈샵',
+      'goods.shop.desc': '아크릴 스탠드·폰케이스·키링 6종. 판매 심사 중이라 지금은 샵 페이지만 열려 있고, 승인되면 바로 상품이 올라갑니다.',
+      'goods.stock.title': 'Adobe Stock · NIA CREW',
+      'goods.stock.desc': '비즈니스 우먼 캐릭터 일러스트 20컷을 글로벌 스톡에 심사 제출했습니다. 승인되면 링크가 열립니다.',
+      'goods.stock.cap': 'Adobe Stock 심사 제출본 20컷 — 비즈니스 우먼 캐릭터 일러스트',
+      'goods.alt.g1': '아크릴 스탠드 — 지은·서아·나린', 'goods.alt.g2': '나린 원포인트 폰케이스',
+      'goods.alt.g3': '3자매 SD 패턴 폰케이스', 'goods.alt.g4': '지은 아크릴 키링',
+      'goods.alt.g5': '서아 아크릴 키링', 'goods.alt.g6': '나린 아크릴 키링',
+      'goods.alt.stock': 'Adobe Stock 제출용 비즈니스 우먼 캐릭터 일러스트 20컷 시트',
+      'foot.goods': '굿즈',
       'motion.lead': '정지 커버가 아니라 실제로 움직이는 스티커입니다. 세트를 누르면 LINE 스토어로 이동합니다.',
       'motion.narin': '코믹 무빙 24', 'motion.jieun': '아케이드 액션 24', 'motion.seoa': '한복 무빙 24',
       'motion.alt.narin': '나린 무빙 스티커 미리보기', 'motion.alt.jieun': '지은 무빙 스티커 미리보기', 'motion.alt.seoa': '서아 무빙 스티커 미리보기',
@@ -804,6 +926,27 @@
       'm6.desc': 'Income, refunds and checklists right in the browser — no install needed.',
       'm7.title': "Today's tarot",
       'm7.desc': 'One card from Jieun, Narin and Seoa — draw it and read your reading for today.',
+      'goods.eyebrow': 'Goods & Global',
+      'goods.h2': 'Goods & global channels',
+      'goods.note': 'Beyond LINE stickers — real-world goods, and stock illustrations made for the whole world.',
+      'goods.g1': 'Acrylic stand', 'goods.g1s': 'Photo-style trio',
+      'goods.g2': 'Phone case', 'goods.g2s': 'Narin one-point',
+      'goods.g3': 'Phone case', 'goods.g3s': 'SD pattern',
+      'goods.g4': 'Acrylic keyring', 'goods.g4s': 'Jieun',
+      'goods.g5': 'Acrylic keyring', 'goods.g5s': 'Seoa',
+      'goods.g6': 'Acrylic keyring', 'goods.g6s': 'Narin',
+      'goods.soonTag': 'Coming soon',
+      'goods.reviewTag': 'In review',
+      'goods.shop.title': 'Marpple Shop · NIA CREW official goods',
+      'goods.shop.desc': 'Six goods — acrylic stand, phone cases and keyrings. The shop is under sales review, so only its page is open for now; the goods appear as soon as it is approved.',
+      'goods.stock.title': 'Adobe Stock · NIA CREW',
+      'goods.stock.desc': 'Twenty business-woman character illustrations are in review for the global stock library. The link opens once they are approved.',
+      'goods.stock.cap': 'The 20-cut sheet submitted to Adobe Stock — businesswoman character illustrations',
+      'goods.alt.g1': 'Acrylic stand — Jieun, Seoa and Narin', 'goods.alt.g2': 'Narin one-point phone case',
+      'goods.alt.g3': 'SD pattern phone case with the three sisters', 'goods.alt.g4': 'Jieun acrylic keyring',
+      'goods.alt.g5': 'Seoa acrylic keyring', 'goods.alt.g6': 'Narin acrylic keyring',
+      'goods.alt.stock': 'Sheet of 20 businesswoman character illustrations submitted to Adobe Stock',
+      'foot.goods': 'Goods',
       'motion.lead': 'Not a still cover — these stickers actually move. Tap a set to open the LINE Store.',
       'motion.narin': 'Comic Motion 24', 'motion.jieun': 'Arcade Action 24', 'motion.seoa': 'Hanbok Motion 24',
       'motion.alt.narin': 'Narin moving sticker preview', 'motion.alt.jieun': 'Jieun moving sticker preview', 'motion.alt.seoa': 'Seoa moving sticker preview',
@@ -864,6 +1007,27 @@
       'm6.desc': '収入・還付・チェックリストをブラウザで。インストール不要のWebツール。',
       'm7.title': '今日のタロット',
       'm7.desc': 'ジウン・ナリン・ソアが差し出す今日の一枚。引いたその場で読めるタロット占い。',
+      'goods.eyebrow': 'Goods & Global',
+      'goods.h2': 'グッズとグローバルチャンネル',
+      'goods.note': 'LINEスタンプの外へ — 実物グッズと、世界へ届けるストックイラスト。',
+      'goods.g1': 'アクリルスタンド', 'goods.g1s': '実写・三姉妹',
+      'goods.g2': 'スマホケース', 'goods.g2s': 'ナリン ワンポイント',
+      'goods.g3': 'スマホケース', 'goods.g3s': '三姉妹SDパターン',
+      'goods.g4': 'アクリルキーホルダー', 'goods.g4s': 'ジウン',
+      'goods.g5': 'アクリルキーホルダー', 'goods.g5s': 'ソア',
+      'goods.g6': 'アクリルキーホルダー', 'goods.g6s': 'ナリン',
+      'goods.soonTag': 'オープン準備中',
+      'goods.reviewTag': '審査中',
+      'goods.shop.title': 'マープルショップ · NIA CREW 公式グッズショップ',
+      'goods.shop.desc': 'アクリルスタンド・スマホケース・キーホルダーの6点。販売審査中のため今はショップページのみ公開中で、承認後に商品が並びます。',
+      'goods.stock.title': 'Adobe Stock · NIA CREW',
+      'goods.stock.desc': 'ビジネスウーマンキャラクターのイラスト20点をグローバルストックに審査提出しました。承認後にリンクが開きます。',
+      'goods.stock.cap': 'Adobe Stock 審査提出分20点 — ビジネスウーマンキャラクターイラスト',
+      'goods.alt.g1': 'アクリルスタンド — ジウン・ソア・ナリン', 'goods.alt.g2': 'ナリン ワンポイント スマホケース',
+      'goods.alt.g3': '三姉妹SDパターンのスマホケース', 'goods.alt.g4': 'ジウンのアクリルキーホルダー',
+      'goods.alt.g5': 'ソアのアクリルキーホルダー', 'goods.alt.g6': 'ナリンのアクリルキーホルダー',
+      'goods.alt.stock': 'Adobe Stock 提出用ビジネスウーマンキャラクターイラスト20点シート',
+      'foot.goods': 'グッズ',,
       'motion.lead': '静止画ではなく、実際に動くスタンプです。セットを押すとLINEストアが開きます。',
       'motion.narin': 'コミックモーション24', 'motion.jieun': 'アーケードアクション24', 'motion.seoa': '韓服ムービング24',
       'motion.alt.narin': 'ナリンの動くスタンプ', 'motion.alt.jieun': 'ジウンの動くスタンプ', 'motion.alt.seoa': 'ソアの動くスタンプ',
@@ -924,6 +1088,27 @@
       'm6.desc': '收入、退稅與檢查清單直接在瀏覽器計算，免安裝。',
       'm7.title': '今日塔羅',
       'm7.desc': '從智恩、娜琳、瑞亞手中抽一張牌，馬上看看今天的運勢。',
+      'goods.eyebrow': 'Goods & Global',
+      'goods.h2': '周邊與全球頻道',
+      'goods.note': '不只 LINE 貼圖 — 實體周邊，以及面向全世界的圖庫插畫。',
+      'goods.g1': '壓克力立牌', 'goods.g1s': '實拍三姊妹',
+      'goods.g2': '手機殼', 'goods.g2s': '娜琳單點',
+      'goods.g3': '手機殼', 'goods.g3s': '三姊妹 SD 圖案',
+      'goods.g4': '壓克力鑰匙圈', 'goods.g4s': '智恩',
+      'goods.g5': '壓克力鑰匙圈', 'goods.g5s': '瑞亞',
+      'goods.g6': '壓克力鑰匙圈', 'goods.g6s': '娜琳',
+      'goods.soonTag': '即將開幕',
+      'goods.reviewTag': '審核中',
+      'goods.shop.title': 'Marpple Shop · NIA CREW 官方周邊商店',
+      'goods.shop.desc': '壓克力立牌、手機殼與鑰匙圈共 6 款。目前販售審核中，僅商店頁面公開，通過後商品就會上架。',
+      'goods.stock.title': 'Adobe Stock · NIA CREW',
+      'goods.stock.desc': '20 張商務女性角色插畫已提交全球圖庫審核，通過後即開放連結。',
+      'goods.stock.cap': '提交 Adobe Stock 審核的 20 張 — 商務女性角色插畫',
+      'goods.alt.g1': '壓克力立牌 — 智恩、瑞亞、娜琳', 'goods.alt.g2': '娜琳單點手機殼',
+      'goods.alt.g3': '三姊妹 SD 圖案手機殼', 'goods.alt.g4': '智恩壓克力鑰匙圈',
+      'goods.alt.g5': '瑞亞壓克力鑰匙圈', 'goods.alt.g6': '娜琳壓克力鑰匙圈',
+      'goods.alt.stock': '提交 Adobe Stock 的商務女性角色插畫 20 張',
+      'foot.goods': '周邊',,
       'motion.lead': '不是靜態封面，而是真的會動的貼圖。點選組合即可開啟 LINE 商店。',
       'motion.narin': '漫畫動態24', 'motion.jieun': '街機動作24', 'motion.seoa': '韓服動態24',
       'motion.alt.narin': '娜琳動態貼圖預覽', 'motion.alt.jieun': '智恩動態貼圖預覽', 'motion.alt.seoa': '瑞亞動態貼圖預覽',
@@ -984,6 +1169,27 @@
       'm6.desc': 'คำนวณรายได้ ภาษีคืน และเช็กลิสต์ได้ในเบราว์เซอร์ ไม่ต้องติดตั้ง',
       'm7.title': 'ไพ่ทาโรต์ประจำวัน',
       'm7.desc': 'จั่วไพ่หนึ่งใบจากจีอึน นาริน และซออา แล้วอ่านคำทำนายของวันนี้ได้ทันที',
+      'goods.eyebrow': 'Goods & Global',
+      'goods.h2': 'สินค้าและช่องทางทั่วโลก',
+      'goods.note': 'เกินกว่าสติกเกอร์ LINE — สินค้าจริง และภาพประกอบสต็อกที่ส่งไปทั่วโลก',
+      'goods.g1': 'อะคริลิกสแตนด์', 'goods.g1s': 'สามพี่น้อง',
+      'goods.g2': 'เคสโทรศัพท์', 'goods.g2s': 'นาริน วันพอยต์',
+      'goods.g3': 'เคสโทรศัพท์', 'goods.g3s': 'ลาย SD สามพี่น้อง',
+      'goods.g4': 'พวงกุญแจอะคริลิก', 'goods.g4s': 'จีอึน',
+      'goods.g5': 'พวงกุญแจอะคริลิก', 'goods.g5s': 'ซออา',
+      'goods.g6': 'พวงกุญแจอะคริลิก', 'goods.g6s': 'นาริน',
+      'goods.soonTag': 'เร็ว ๆ นี้',
+      'goods.reviewTag': 'อยู่ระหว่างตรวจ',
+      'goods.shop.title': 'Marpple Shop · ร้านสินค้าอย่างเป็นทางการ NIA CREW',
+      'goods.shop.desc': 'สินค้า 6 แบบ — อะคริลิกสแตนด์ เคสโทรศัพท์ และพวงกุญแจ ตอนนี้อยู่ระหว่างการตรวจอนุมัติการขาย จึงเปิดเฉพาะหน้าร้าน สินค้าจะขึ้นทันทีที่ผ่านการอนุมัติ',
+      'goods.stock.title': 'Adobe Stock · NIA CREW',
+      'goods.stock.desc': 'ภาพประกอบตัวละครสาวออฟฟิศ 20 ภาพส่งตรวจกับสต็อกระดับโลกแล้ว ลิงก์จะเปิดเมื่อผ่านการอนุมัติ',
+      'goods.stock.cap': 'ชุด 20 ภาพที่ส่งตรวจกับ Adobe Stock — ภาพประกอบตัวละครสาวออฟฟิศ',
+      'goods.alt.g1': 'อะคริลิกสแตนด์ — จีอึน ซออา นาริน', 'goods.alt.g2': 'เคสโทรศัพท์นาริน วันพอยต์',
+      'goods.alt.g3': 'เคสโทรศัพท์ลาย SD สามพี่น้อง', 'goods.alt.g4': 'พวงกุญแจอะคริลิกจีอึน',
+      'goods.alt.g5': 'พวงกุญแจอะคริลิกซออา', 'goods.alt.g6': 'พวงกุญแจอะคริลิกนาริน',
+      'goods.alt.stock': 'ชุดภาพประกอบตัวละครสาวออฟฟิศ 20 ภาพที่ส่งให้ Adobe Stock',
+      'foot.goods': 'สินค้า',,
       'motion.lead': 'ไม่ใช่ภาพนิ่ง แต่เป็นสติกเกอร์ที่ขยับได้จริง แตะชุดเพื่อเปิด LINE Store',
       'motion.narin': 'คอมิกมูฟชั่น24', 'motion.jieun': 'อาร์เคดแอ็กชัน24', 'motion.seoa': 'ฮันบกมูฟชั่น24',
       'motion.alt.narin': 'ตัวอย่างสติกเกอร์นาริน', 'motion.alt.jieun': 'ตัวอย่างสติกเกอร์จีอึน', 'motion.alt.seoa': 'ตัวอย่างสติกเกอร์ซออา',
