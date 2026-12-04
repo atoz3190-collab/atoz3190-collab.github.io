@@ -55,7 +55,7 @@
 
   /* ---------- bar ---------- */
   .intro{padding:4px 2px 12px}
-  .intro h1{margin:0;font-size:1.18rem;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+  .intro h1{margin:0;font-size:1.18rem;font-weight:800;letter-spacing:-.03em;line-height:1.35;word-break:keep-all}
   .intro h1 .st{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
   .intro p{margin:5px 0 0;font-size:.79rem;color:var(--muted);line-height:1.5}
   @media (min-width:900px){.intro h1{font-size:1.42rem}.intro p{font-size:.85rem}}
@@ -93,7 +93,7 @@
   .btn:active{transform:scale(.98)}
   .btn.primary{background:var(--grad);border-color:transparent;color:#0e0a16;box-shadow:0 12px 26px -14px var(--pink)}
   .btn.primary[disabled]{opacity:.6}
-  .seg{display:flex;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--panel)}
+  .seg{display:flex;flex:0 0 auto;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:var(--panel)}
   .seg button{padding:0 12px;font-size:.8rem;font-weight:700;color:var(--muted)}
   .seg button[aria-pressed="true"]{background:rgba(255,255,255,.14);color:#fff}
 
@@ -152,6 +152,7 @@
   .toast.on{opacity:1;transform:translate(-50%,0)}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   @media (max-width:560px){
+    .intro h1{font-size:1.02rem}
     .brand{font-size:.84rem;gap:7px}
     .brand .mk{width:27px;height:27px;border-radius:9px;font-size:13px}
     .brand small{display:none}
@@ -195,7 +196,7 @@
 
     <!-- ============ stage ============ -->
     <div class="stage-col">
-      <section class="stage" aria-label="미리보기">
+      <section class="stage" aria-label="Preview">
         <div class="cvwrap">
           <canvas id="cv" width="1080" height="1080" aria-label="짤 미리보기" data-i18n-label="lbl.preview"></canvas>
           <div class="spin off" id="spin" data-i18n="stage.loading">불러오는 중…</div>
@@ -287,19 +288,19 @@
   </div>
 
   <!-- ============ store ============ -->
-  <section class="store">
+  <section class="store" aria-label="LINE stickers">
     <h2 data-i18n="store.h2">LINE 스티커 9종 바로가기</h2>
     <p data-i18n="store.sub">마음에 드는 짤을 만들었다면, 움직이는 원본 스티커도 LINE에서 만나보세요.</p>
     <ul>
-      <li><a href="https://store.line.me/stickershop/product/38438836/ko" target="_blank" rel="noopener"><span class="who p">나린</span><span class="t" data-i18n="st.s1">코믹 무빙 24종</span><span class="go">↗</span></a></li>
-      <li><a href="https://store.line.me/stickershop/product/38343331/ko" target="_blank" rel="noopener"><span class="who b">지은</span><span class="t" data-i18n="st.s2">아케이드 액션 24종</span><span class="go">↗</span></a></li>
-      <li><a href="https://store.line.me/stickershop/product/38296637/ko" target="_blank" rel="noopener"><span class="who v">서아</span><span class="t" data-i18n="st.s3">한복 무빙 24종</span><span class="go">↗</span></a></li>
-      <li><a href="https://store.line.me/stickershop/product/38186329/ko" target="_blank" rel="noopener"><span class="who v">서아</span><span class="t" data-i18n="st.s4">시크 버터플라이</span><span class="go">↗</span></a></li>
-      <li><a href="https://store.line.me/stickershop/product/38186342/ko" target="_blank" rel="noopener"><span class="who b">지은</span><span class="t" data-i18n="st.s5">배달 라이더 라이프</span><span class="go">↗</span></a></li>
-      <li><a href="https://store.line.me/stickershop/product/38186350/ko" target="_blank" rel="noopener"><span class="who p">나린</span><span class="t" data-i18n="st.s6">핑크 카오스</span><span class="go">↗</span></a></li>
-      <li><a href="https://store.line.me/stickershop/product/38281720/ko" target="_blank" rel="noopener"><span class="who p">나린</span><span class="t" data-i18n="st.s7">애니메이티드 코믹 16</span><span class="go">↗</span></a></li>
-      <li><a href="https://store.line.me/stickershop/product/38215629/ko" target="_blank" rel="noopener"><span class="who p">나린</span><span class="t" data-i18n="st.s8">한복 에디션</span><span class="go">↗</span></a></li>
-      <li><a href="https://store.line.me/stickershop/product/38245504/ko" target="_blank" rel="noopener"><span class="who b">지은</span><span class="t" data-i18n="st.s9">한복 SD 에디션</span><span class="go">↗</span></a></li>
+      <li><a href="https://store.line.me/stickershop/product/38438836/ko" target="_blank" rel="noopener"><span class="who who p"><span data-i18n="nm.narin">나린</span></span><span class="t" data-i18n="st.s1">코믹 무빙 24종</span><span class="go">↗</span></a></li>
+      <li><a href="https://store.line.me/stickershop/product/38343331/ko" target="_blank" rel="noopener"><span class="who who b"><span data-i18n="nm.jieun">지은</span></span><span class="t" data-i18n="st.s2">아케이드 액션 24종</span><span class="go">↗</span></a></li>
+      <li><a href="https://store.line.me/stickershop/product/38296637/ko" target="_blank" rel="noopener"><span class="who who v"><span data-i18n="nm.seoa">서아</span></span><span class="t" data-i18n="st.s3">한복 무빙 24종</span><span class="go">↗</span></a></li>
+      <li><a href="https://store.line.me/stickershop/product/38186329/ko" target="_blank" rel="noopener"><span class="who who v"><span data-i18n="nm.seoa">서아</span></span><span class="t" data-i18n="st.s4">시크 버터플라이</span><span class="go">↗</span></a></li>
+      <li><a href="https://store.line.me/stickershop/product/38186342/ko" target="_blank" rel="noopener"><span class="who who b"><span data-i18n="nm.jieun">지은</span></span><span class="t" data-i18n="st.s5">배달 라이더 라이프</span><span class="go">↗</span></a></li>
+      <li><a href="https://store.line.me/stickershop/product/38186350/ko" target="_blank" rel="noopener"><span class="who who p"><span data-i18n="nm.narin">나린</span></span><span class="t" data-i18n="st.s6">핑크 카오스</span><span class="go">↗</span></a></li>
+      <li><a href="https://store.line.me/stickershop/product/38281720/ko" target="_blank" rel="noopener"><span class="who who p"><span data-i18n="nm.narin">나린</span></span><span class="t" data-i18n="st.s7">애니메이티드 코믹 16</span><span class="go">↗</span></a></li>
+      <li><a href="https://store.line.me/stickershop/product/38215629/ko" target="_blank" rel="noopener"><span class="who who p"><span data-i18n="nm.narin">나린</span></span><span class="t" data-i18n="st.s8">한복 에디션</span><span class="go">↗</span></a></li>
+      <li><a href="https://store.line.me/stickershop/product/38245504/ko" target="_blank" rel="noopener"><span class="who who b"><span data-i18n="nm.jieun">지은</span></span><span class="t" data-i18n="st.s9">한복 SD 에디션</span><span class="go">↗</span></a></li>
     </ul>
   </section>
 
