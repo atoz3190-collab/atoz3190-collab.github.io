@@ -4,21 +4,26 @@
 <meta charset="utf-8">
 <title>390px check</title>
 <style>
-  html,body{margin:0;background:#111;font-family:system-ui,sans-serif}
-  .row{display:flex;gap:12px;padding:12px;align-items:flex-start}
-  .phone{width:390px;height:844px;border:0;background:#fff;border-radius:18px;overflow:hidden}
-  p{color:#888;font-size:12px;margin:0 0 6px}
+  html,body{margin:0;background:#0b0b12;font-family:system-ui,sans-serif}
+  .wrap{display:flex;gap:16px;padding:14px;align-items:flex-start}
+  .col{}
+  .cap{color:#9aa;font-size:12px;margin:0 0 6px}
+  .phone{width:390px;overflow:hidden;border-radius:20px;background:#fff;box-shadow:0 0 0 1px #222}
+  .phone iframe{width:390px;height:6300px;border:0;display:block}
+  #p1{height:880px}
+  #p2{height:1420px}
+  #p2 iframe{margin-top:-1880px}
 </style>
 </head>
 <body>
-<div class="row">
-  <div>
-    <p>https://atoz3190-collab.github.io/ — 390px · top</p>
-    <iframe class="phone" src="https://atoz3190-collab.github.io/?v=390a" scrolling="no"></iframe>
+<div class="wrap">
+  <div class="col">
+    <p class="cap">atoz3190-collab.github.io · 390px · top</p>
+    <div class="phone" id="p1"><iframe src="https://atoz3190-collab.github.io/?v=390top" title="hub top"></iframe></div>
   </div>
-  <div>
-    <p>#new — 390px · 8 LINE sets</p>
-    <iframe class="phone" src="https://atoz3190-collab.github.io/?v=390b#new" scrolling="no"></iframe>
+  <div class="col">
+    <p class="cap">#new · 390px · LINE 8 sets</p>
+    <div class="phone" id="p2"><iframe src="https://atoz3190-collab.github.io/?v=390new" title="hub new"></iframe></div>
   </div>
 </div>
 </body>
