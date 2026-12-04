@@ -54,6 +54,11 @@
   .wrap{max-width:1180px;margin:0 auto;padding:0 14px}
 
   /* ---------- bar ---------- */
+  .intro{padding:4px 2px 12px}
+  .intro h1{margin:0;font-size:1.18rem;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+  .intro h1 .st{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .intro p{margin:5px 0 0;font-size:.79rem;color:var(--muted);line-height:1.5}
+  @media (min-width:900px){.intro h1{font-size:1.42rem}.intro p{font-size:.85rem}}
   .bar{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     background:linear-gradient(180deg,rgba(11,12,20,.92),rgba(11,12,20,.62));border-bottom:1px solid var(--line)}
   .bar-in{display:flex;align-items:center;gap:10px;min-height:56px;padding-block:8px}
@@ -165,6 +170,12 @@
 
 <main>
 <div class="wrap">
+
+  <div class="intro">
+    <h1>NIA CREW <span class="st" data-i18n="h1">짤 · 포스터 스튜디오</span></h1>
+    <p data-i18n="intro.lead">지은·나린·서아 표정을 고르고 배경과 한 줄만 얹으면 끝. 1080px PNG로 바로 저장하세요.</p>
+  </div>
+
   <div class="grid">
 
     <!-- ============ stage ============ -->
@@ -192,9 +203,9 @@
       <div class="box">
         <h3><span data-i18n="lbl.char">캐릭터</span></h3>
         <div class="chips" id="charRow">
-          <button class="chip" type="button" data-char="jieun" aria-pressed="false"><span class="dot b"></span>지은</button>
-          <button class="chip" type="button" data-char="narin" aria-pressed="true"><span class="dot p"></span>나린</button>
-          <button class="chip" type="button" data-char="seoa" aria-pressed="false"><span class="dot v"></span>서아</button>
+          <button class="chip" type="button" data-char="jieun" aria-pressed="false"><span class="dot b"></span><span data-i18n="nm.jieun">지은</span></button>
+          <button class="chip" type="button" data-char="narin" aria-pressed="true"><span class="dot p"></span><span data-i18n="nm.narin">나린</span></button>
+          <button class="chip" type="button" data-char="seoa" aria-pressed="false"><span class="dot v"></span><span data-i18n="nm.seoa">서아</span></button>
           <button class="chip" type="button" data-char="trio" aria-pressed="false"><span class="dot g"></span><span data-i18n="char.trio">3인 단체</span></button>
         </div>
       </div>
@@ -319,6 +330,9 @@
   var I18N = {
     ko: {
       'brand.sub': '짤 · 포스터 메이커',
+      'intro.lead': '지은·나린·서아 표정을 고르고 배경과 한 줄만 얹으면 끝. 1080px PNG로 바로 저장하세요.',
+      'h1': '짤 · 포스터 스튜디오', 'doc.title': 'NIA CREW 짤·포스터 스튜디오 — 1080px 바로 저장',
+      'nm.jieun': '지은', 'nm.narin': '나린', 'nm.seoa': '서아',
       'stage.loading': '불러오는 중…',
       'stage.note': '1080×1080(1:1) / 1080×1350(4:5) 고화질 PNG. 사진은 이 기기 안에서만 만들어집니다.',
       'btn.random': '랜덤', 'btn.save': 'PNG 저장', 'btn.saving': '만드는 중…',
@@ -337,6 +351,9 @@
     },
     en: {
       'brand.sub': 'Meme · Poster Maker',
+      'intro.lead': 'Pick an expression, choose a background, type one line — then save a 1080px PNG.',
+      'h1': 'Meme · Poster Studio', 'doc.title': 'NIA CREW Meme & Poster Studio — 1080px PNG',
+      'nm.jieun': 'Jieun', 'nm.narin': 'Narin', 'nm.seoa': 'Seoa',
       'stage.loading': 'Loading…',
       'stage.note': 'High-res PNG, 1080×1080 (1:1) or 1080×1350 (4:5). Everything is rendered on this device.',
       'btn.random': 'Shuffle', 'btn.save': 'Save PNG', 'btn.saving': 'Rendering…',
@@ -355,6 +372,9 @@
     },
     ja: {
       'brand.sub': 'ミーム・ポスター制作',
+      'intro.lead': 'ジウン・ナリン・ソアの表情を選んで、背景と一言をのせるだけ。1080pxのPNGで保存。',
+      'h1': 'ミーム・ポスタースタジオ', 'doc.title': 'NIA CREW ミーム・ポスタースタジオ',
+      'nm.jieun': 'ジウン', 'nm.narin': 'ナリン', 'nm.seoa': 'ソア',
       'stage.loading': '読み込み中…',
       'stage.note': '1080×1080(1:1) / 1080×1350(4:5) 高画質PNG。画像はこの端末内だけで作られます。',
       'btn.random': 'ランダム', 'btn.save': 'PNG保存', 'btn.saving': '作成中…',
@@ -373,6 +393,9 @@
     },
     'zh-Hant': {
       'brand.sub': '貼圖・海報製作',
+      'intro.lead': '選好智恩、娜琳、瑞亞的表情，加上背景和一句話，就能存成 1080px PNG。',
+      'h1': '貼圖・海報工作室', 'doc.title': 'NIA CREW 貼圖・海報工作室',
+      'nm.jieun': '智恩', 'nm.narin': '娜琳', 'nm.seoa': '瑞亞',
       'stage.loading': '載入中…',
       'stage.note': '1080×1080(1:1)／1080×1350(4:5) 高畫質 PNG。全部在這台裝置內完成。',
       'btn.random': '隨機', 'btn.save': '儲存 PNG', 'btn.saving': '製作中…',
@@ -391,6 +414,9 @@
     },
     th: {
       'brand.sub': 'ทำมีม・โปสเตอร์',
+      'intro.lead': 'เลือกสีหน้าของจีอึน นาริน ซออา เลือกพื้นหลัง พิมพ์หนึ่งบรรทัด แล้วบันทึกเป็น PNG 1080px',
+      'h1': 'สตูดิโอมีม・โปสเตอร์', 'doc.title': 'NIA CREW สตูดิโอมีมและโปสเตอร์',
+      'nm.jieun': 'จีอึน', 'nm.narin': 'นาริน', 'nm.seoa': 'ซออา',
       'stage.loading': 'กำลังโหลด…',
       'stage.note': 'PNG ความละเอียดสูง 1080×1080 (1:1) หรือ 1080×1350 (4:5) สร้างบนเครื่องนี้เท่านั้น',
       'btn.random': 'สุ่ม', 'btn.save': 'บันทึก PNG', 'btn.saving': 'กำลังสร้าง…',
@@ -1048,8 +1074,7 @@
   function applyLang(lang, save) {
     S.lang = lang;
     document.documentElement.lang = lang;
-    document.title = (lang === 'ko') ? 'NIA CREW 짤·포스터 스튜디오'
-      : 'NIA CREW Meme & Poster Studio';
+    document.title = t('doc.title');
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var v = t(el.getAttribute('data-i18n'));
       if (v) el.textContent = v;
