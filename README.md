@@ -25,11 +25,8 @@ Live site: **https://atoz3190-collab.github.io/**
 
 ```
 index.html            # the hub page (single file, no build step)
-sitemap.xml           # 6 URLs (hub + studio/tools/toon/tarot/portfolio)
+sitemap.xml           # 5 URLs (hub + tools/toon/tarot/portfolio)
 robots.txt            # allow all + Yeti/Daumoa + sitemap
-studio/index.html     # 짤·포스터 스튜디오 (캔버스 1080px PNG 메이커, 5개 언어)
-studio/assets/*.webp  # 캐릭터 컷 21종 (지은·나린·서아 각 6 + 3인) + 썸네일
-studio/og-studio.jpg  # 스튜디오 공유 카드 (1200×630)
 tools/index.html      # 생활·혜택·단속알리미 (계산기·체크리스트, 단일 파일)
 toon/index.html       # 캐릭터 도감 + 웹툰 뷰어 (EP.01 · EP.02)
 tarot/index.html      # 오늘의 타로·운세 (3장 뽑기 + 12장 도감, 단일 파일)
@@ -52,7 +49,6 @@ No framework, no build, no external requests.
 | `/tools/` | 라이더 순수익·K-패스·연말정산·후면 단속카메라 조회 + 미니게임. 순수 HTML/CSS/JS, 상태는 localStorage. |
 | `/toon/` | 캐릭터 도감(프로필·시그니처 컬러·세계관/비하인드 슬롯)과 웹툰 EP.01 《회식 투표의 함정》, EP.02 《겨울밤의 붕어빵 작전!》 탭 뷰어 |
 | `/portfolio/` | 구직 제출용 1페이지 포트폴리오. 인쇄·PDF 저장용 `@media print` 포함 |
-| `/studio/` | 짤·포스터 스튜디오. 지은·나린·서아 컷 18종 + 3인 단체, 배경 4종(부산 야경 네온·겨울 눈송이·만화 집중선·파스텔 팝), 말풍선·자막 4종, 문구·글꼴·데코 → 1080×1080 / 1080×1350 PNG 즉시 저장. 5개 언어 UI, 서버 전송 0건. |
 | `/tarot/` | NIA CREW 오늘의 타로·운세. 3장 중 한 장을 뽑아 오늘의 풀이를 보고, 뽑은 카드는 12장 도감에 쌓인다. 순수 HTML/CSS/JS, 상태는 localStorage. |
 
 ## Languages
