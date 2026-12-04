@@ -1,0 +1,15 @@
+# NIA CREW G1 — https://atoz3190-collab.github.io/
+# 캐릭터 IP·이모티콘 작가의 공식 링크 허브입니다. 모든 페이지는 공개 열람용입니다.
+
+User-agent: *
+Allow: /
+
+# 네이버 서치어드바이저 로봇 (Yeti)
+User-agent: Yeti
+Allow: /
+
+# 다음/카카오 검색로봇
+User-agent: Daumoa
+Allow: /
+
+Sitemap: https://atoz3190-collab.github.io/sitemap.xml

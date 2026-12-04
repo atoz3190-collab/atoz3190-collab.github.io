@@ -11,8 +11,21 @@
 <meta property="og:title" content="NIA CREW G1★ — Official Hub">
 <meta property="og:description" content="한 가지에 국한되지 않는다. 지은·서아·나린의 LINE 스티커와 채널을 한 곳에서.">
 <meta property="og:image" content="https://atoz3190-collab.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://atoz3190-collab.github.io/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="th_TH">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NIA CREW G1★ — Official Hub">
+<meta name="twitter:description" content="지은·서아·나린의 LINE 스티커·OGQ·쇼츠·웹툰·짤 스튜디오를 한 곳에서.">
+<meta name="twitter:image" content="https://atoz3190-collab.github.io/img/og.jpg">
 <link rel="canonical" href="https://atoz3190-collab.github.io/">
+<link rel="alternate" hreflang="ko" href="https://atoz3190-collab.github.io/">
+<link rel="alternate" hreflang="x-default" href="https://atoz3190-collab.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b12'/%3E%3Cpath d='M18 46V18l28 28V18' fill='none' stroke='%23ff6fae' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
   :root{
@@ -152,6 +165,33 @@
   }
   .sec-head p.note{margin:6px 0 0;color:var(--muted);font-size:.86rem}
 
+  /* ---------- moving preview strip ---------- */
+  .motion{padding:4px 0 26px}
+  .motion-head{display:flex;align-items:center;gap:9px;margin:0 0 10px}
+  .motion-head .live{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;
+    font-size:.62rem;font-weight:800;letter-spacing:.08em;color:#0c1a12;background:#3ddbc0}
+  .motion-head .live i{width:6px;height:6px;border-radius:50%;background:#0c1a12;animation:blink 1.6s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  .motion-head p{margin:0;font-size:.8rem;color:var(--muted)}
+  .motion-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .motion-row a{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;
+    padding:10px 8px 11px;border-radius:20px;border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));transition:.18s}
+  .motion-row a:hover{transform:translateY(-3px);border-color:var(--line-2);background:rgba(255,255,255,.09)}
+  .motion-row img{width:100%;height:auto;max-width:168px;filter:drop-shadow(0 10px 16px rgba(0,0,0,.45))}
+  .motion-row .mt{text-align:center;line-height:1.3}
+  .motion-row .mt b{display:block;font-size:.82rem;font-weight:800}
+  .motion-row .mt em{display:block;font-style:normal;font-size:.64rem;color:var(--muted);margin-top:2px}
+  .motion-row .badge{position:absolute;top:8px;left:8px;font-size:.56rem;font-weight:800;letter-spacing:.06em;
+    padding:2px 6px;border-radius:6px;background:rgba(61,219,192,.16);color:#7ef0d9;border:1px solid rgba(61,219,192,.3)}
+  @media (max-width:520px){
+    .motion-row{gap:7px}
+    .motion-row a{padding:8px 5px 9px;border-radius:16px}
+    .motion-row .mt b{font-size:.72rem}
+    .motion-row .mt em{font-size:.58rem}
+    .motion-row .badge{display:none}
+  }
+
   /* ---------- sticker cards ---------- */
   .cards{display:grid;gap:12px}
   .card{
@@ -181,6 +221,7 @@
   .thumb.icon.ogq.v{background:linear-gradient(145deg,rgba(169,123,255,.26),rgba(169,123,255,.05));color:#c3a6ff;border-color:rgba(195,166,255,.26)}
   .thumb.icon.tool{background:linear-gradient(145deg,rgba(255,209,102,.24),rgba(255,209,102,.05));color:#ffd166;border-color:rgba(255,209,102,.28)}
   .thumb.icon.toon{background:linear-gradient(145deg,rgba(91,140,255,.26),rgba(91,140,255,.05));color:#8fb0ff;border-color:rgba(143,176,255,.28)}
+  .thumb.icon.studio{background:linear-gradient(145deg,rgba(255,111,174,.28),rgba(91,140,255,.10));color:#ffb3d4;border-color:rgba(255,179,212,.34)}
   .thumb.icon.tarot{background:linear-gradient(145deg,rgba(245,196,81,.28),rgba(183,156,255,.08));color:#ffe6a8;border-color:rgba(245,196,81,.34)}
 
   .video{
@@ -279,6 +320,33 @@
     .reveal{opacity:1;transform:none}
   }
 </style>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","@id":"https://atoz3190-collab.github.io/#website",
+  "url":"https://atoz3190-collab.github.io/","name":"NIA CREW G1",
+  "alternateName":["니아크루 G1","NIA CREW"],
+  "inLanguage":["ko","en","ja","zh-Hant","th"],
+  "publisher":{"@id":"https://atoz3190-collab.github.io/#person"}},
+ {"@type":"Person","@id":"https://atoz3190-collab.github.io/#person",
+  "name":"NIA CREW G1","jobTitle":"Character IP / Emoticon Creator",
+  "url":"https://atoz3190-collab.github.io/portfolio/",
+  "sameAs":["https://store.line.me/stickershop/author/6849713",
+            "https://www.youtube.com/@niacrewg1",
+            "https://blog.naver.com/ysj0228"]},
+ {"@type":"ItemList","name":"LINE 스티커 시리즈","numberOfItems":4,
+  "itemListElement":[
+   {"@type":"ListItem","position":1,"name":"나린 · 코믹 무빙 24종","url":"https://store.line.me/stickershop/product/38438836"},
+   {"@type":"ListItem","position":2,"name":"서아 · 시크 버터플라이","url":"https://store.line.me/stickershop/product/38186329"},
+   {"@type":"ListItem","position":3,"name":"지은 · 아케이드 액션 24종","url":"https://store.line.me/stickershop/product/38343331"},
+   {"@type":"ListItem","position":4,"name":"서아 · 한복 무빙 24종","url":"https://store.line.me/stickershop/product/38296637"}]},
+ {"@type":"WebPage","@id":"https://atoz3190-collab.github.io/#webpage",
+  "url":"https://atoz3190-collab.github.io/","isPartOf":{"@id":"https://atoz3190-collab.github.io/#website"},
+  "about":{"@id":"https://atoz3190-collab.github.io/#person"},
+  "primaryImageOfPage":"https://atoz3190-collab.github.io/img/og.jpg",
+  "inLanguage":"ko"}
+]}
+</script>
 </head>
 <body>
 
@@ -325,6 +393,30 @@
         <img src="img/hero.jpg" width="1600" height="938"
              alt="NIA CREW G1 — 지은, 나린, 서아"
              data-i18n-alt="hero.alt" fetchpriority="high">
+      </div>
+    </div>
+  </section>
+
+  <section class="motion" aria-label="Moving stickers">
+    <div class="wrap">
+      <div class="motion-head">
+        <span class="live" aria-hidden="true"><i></i>MOVING</span>
+        <p data-i18n="motion.lead">정지 커버가 아니라 실제로 움직이는 스티커입니다. 세트를 누르면 LINE 스토어로 이동합니다.</p>
+      </div>
+      <div class="motion-row">
+        <a href="https://store.line.me/stickershop/product/38438836/ko" target="_blank" rel="noopener" data-store="38438836">
+          <span class="badge">NEW</span>
+          <img src="img/motion/narin.webp" width="284" height="240" alt="나린 무빙 스티커 미리보기" loading="lazy" decoding="async" data-i18n-alt="motion.alt.narin">
+          <span class="mt"><b data-i18n="crew.name.narin">나린</b><em data-i18n="motion.narin">코믹 무빙 24</em></span>
+        </a>
+        <a href="https://store.line.me/stickershop/product/38343331/ko" target="_blank" rel="noopener" data-store="38343331">
+          <img src="img/motion/jieun.webp" width="284" height="240" alt="지은 무빙 스티커 미리보기" loading="lazy" decoding="async" data-i18n-alt="motion.alt.jieun">
+          <span class="mt"><b data-i18n="crew.name.jieun">지은</b><em data-i18n="motion.jieun">아케이드 액션 24</em></span>
+        </a>
+        <a href="https://store.line.me/stickershop/product/38296637/ko" target="_blank" rel="noopener" data-store="38296637">
+          <img src="img/motion/seoa.webp" width="284" height="240" alt="서아 무빙 스티커 미리보기" loading="lazy" decoding="async" data-i18n-alt="motion.alt.seoa">
+          <span class="mt"><b data-i18n="crew.name.seoa">서아</b><em data-i18n="motion.seoa">한복 무빙 24</em></span>
+        </a>
       </div>
     </div>
   </section>
@@ -402,6 +494,16 @@
       </div>
 
       <div class="cards">
+
+        <a class="card reveal" href="studio/">
+          <span class="thumb icon studio" aria-hidden="true">🎨</span>
+          <div class="card-body">
+            <span class="tag new">NEW</span>
+            <h3 data-i18n="m8.title">짤·포스터 스튜디오</h3>
+            <p data-i18n="m8.desc">표정·배경·문구만 골라 1080px 짤을 바로 저장. 설치 없이 브라우저에서.</p>
+          </div>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
 
         <a class="card reveal" href="tarot/">
           <span class="thumb icon tarot" aria-hidden="true">🃏</span>
@@ -546,6 +648,11 @@
       'm6.desc': '수익·환급·체크리스트를 브라우저에서 바로. 설치 없이 쓰는 웹 도구.',
       'm7.title': '오늘의 타로·운세',
       'm7.desc': '지은·나린·서아가 건네는 오늘의 카드 한 장. 뽑고 나서 바로 보는 오늘의 운세.',
+      'motion.lead': '정지 커버가 아니라 실제로 움직이는 스티커입니다. 세트를 누르면 LINE 스토어로 이동합니다.',
+      'motion.narin': '코믹 무빙 24', 'motion.jieun': '아케이드 액션 24', 'motion.seoa': '한복 무빙 24',
+      'motion.alt.narin': '나린 무빙 스티커 미리보기', 'motion.alt.jieun': '지은 무빙 스티커 미리보기', 'motion.alt.seoa': '서아 무빙 스티커 미리보기',
+      'm8.title': '짤·포스터 스튜디오',
+      'm8.desc': '표정·배경·문구만 골라 1080px 짤을 바로 저장. 설치 없이 브라우저에서.',
       'foot.tarot': '타로·운세',
       'foot.portfolio': '포트폴리오',
       'vid.title': 'NIA CREW G1 16:9 안내 영상',
@@ -594,6 +701,11 @@
       'm6.desc': 'Income, refunds and checklists right in the browser — no install needed.',
       'm7.title': "Today's tarot",
       'm7.desc': 'One card from Jieun, Narin and Seoa — draw it and read your reading for today.',
+      'motion.lead': 'Not a still cover — these stickers actually move. Tap a set to open the LINE Store.',
+      'motion.narin': 'Comic Motion 24', 'motion.jieun': 'Arcade Action 24', 'motion.seoa': 'Hanbok Motion 24',
+      'motion.alt.narin': 'Narin moving sticker preview', 'motion.alt.jieun': 'Jieun moving sticker preview', 'motion.alt.seoa': 'Seoa moving sticker preview',
+      'm8.title': 'Meme & Poster Studio',
+      'm8.desc': 'Pick a face, a background and one line — save a 1080px image in your browser.',
       'foot.tarot': 'Tarot',
       'foot.portfolio': 'Portfolio',
       'vid.title': 'NIA CREW G1 — 16:9 intro video',
@@ -642,6 +754,11 @@
       'm6.desc': '収入・還付・チェックリストをブラウザで。インストール不要のWebツール。',
       'm7.title': '今日のタロット',
       'm7.desc': 'ジウン・ナリン・ソアが差し出す今日の一枚。引いたその場で読めるタロット占い。',
+      'motion.lead': '静止画ではなく、実際に動くスタンプです。セットを押すとLINEストアが開きます。',
+      'motion.narin': 'コミックモーション24', 'motion.jieun': 'アーケードアクション24', 'motion.seoa': '韓服ムービング24',
+      'motion.alt.narin': 'ナリンの動くスタンプ', 'motion.alt.jieun': 'ジウンの動くスタンプ', 'motion.alt.seoa': 'ソアの動くスタンプ',
+      'm8.title': 'ミーム・ポスタースタジオ',
+      'm8.desc': '表情・背景・セリフを選ぶだけ。1080pxの画像をブラウザで保存。',
       'foot.tarot': 'タロット',
       'foot.portfolio': 'ポートフォリオ',
       'vid.title': 'NIA CREW G1 16:9 紹介映像',
@@ -690,6 +807,11 @@
       'm6.desc': '收入、退稅與檢查清單直接在瀏覽器計算，免安裝。',
       'm7.title': '今日塔羅',
       'm7.desc': '從智恩、娜琳、瑞亞手中抽一張牌，馬上看看今天的運勢。',
+      'motion.lead': '不是靜態封面，而是真的會動的貼圖。點選組合即可開啟 LINE 商店。',
+      'motion.narin': '漫畫動態24', 'motion.jieun': '街機動作24', 'motion.seoa': '韓服動態24',
+      'motion.alt.narin': '娜琳動態貼圖預覽', 'motion.alt.jieun': '智恩動態貼圖預覽', 'motion.alt.seoa': '瑞亞動態貼圖預覽',
+      'm8.title': '貼圖・海報工作室',
+      'm8.desc': '選好表情、背景和一句話，就能在瀏覽器存成 1080px 圖片。',
       'foot.tarot': '塔羅占卜',
       'foot.portfolio': '作品集',
       'vid.title': 'NIA CREW G1 16:9 介紹影片',
@@ -738,6 +860,11 @@
       'm6.desc': 'คำนวณรายได้ ภาษีคืน และเช็กลิสต์ได้ในเบราว์เซอร์ ไม่ต้องติดตั้ง',
       'm7.title': 'ไพ่ทาโรต์ประจำวัน',
       'm7.desc': 'จั่วไพ่หนึ่งใบจากจีอึน นาริน และซออา แล้วอ่านคำทำนายของวันนี้ได้ทันที',
+      'motion.lead': 'ไม่ใช่ภาพนิ่ง แต่เป็นสติกเกอร์ที่ขยับได้จริง แตะชุดเพื่อเปิด LINE Store',
+      'motion.narin': 'คอมิกมูฟชั่น24', 'motion.jieun': 'อาร์เคดแอ็กชัน24', 'motion.seoa': 'ฮันบกมูฟชั่น24',
+      'motion.alt.narin': 'ตัวอย่างสติกเกอร์นาริน', 'motion.alt.jieun': 'ตัวอย่างสติกเกอร์จีอึน', 'motion.alt.seoa': 'ตัวอย่างสติกเกอร์ซออา',
+      'm8.title': 'สตูดิโอมีม・โปสเตอร์',
+      'm8.desc': 'เลือกสีหน้า พื้นหลัง และหนึ่งบรรทัด แล้วบันทึกภาพ 1080px ในเบราว์เซอร์',
       'foot.tarot': 'ไพ่ทาโรต์',
       'foot.portfolio': 'ผลงาน',
       'vid.title': 'วิดีโอแนะนำ NIA CREW G1 (16:9)',
