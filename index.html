@@ -194,6 +194,61 @@
     .motion-row .badge{display:none}
   }
 
+  /* ---------- shorts spotlight (2026-12-04 3-sister relay) ---------- */
+  .reel-sec{padding:30px 0 6px}
+  .reel{
+    position:relative;display:grid;gap:20px;align-items:center;
+    padding:16px;border-radius:var(--r-lg);
+    background:
+      radial-gradient(34rem 22rem at 88% -6%, rgba(255,111,174,.22), transparent 62%),
+      radial-gradient(30rem 22rem at 4% 104%, rgba(91,140,255,.20), transparent 60%),
+      rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.14);
+    box-shadow:0 26px 60px -34px rgba(0,0,0,.9);
+  }
+  .reel-frame{
+    position:relative;width:100%;max-width:318px;margin-inline:auto;aspect-ratio:9 / 16;
+    border-radius:22px;overflow:hidden;background:#0b0c16;
+    border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 44px -18px rgba(0,0,0,.95);
+  }
+  .reel-frame video{display:block;width:100%;height:100%;object-fit:cover;background:#0b0c16}
+  .reel-play{
+    position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    border:0;padding:0;cursor:pointer;font:inherit;color:#fff;-webkit-tap-highlight-color:transparent;
+    background:linear-gradient(180deg,rgba(7,8,14,.02) 32%,rgba(7,8,14,.62));transition:background .2s;
+  }
+  .reel-play:hover{background:linear-gradient(180deg,rgba(7,8,14,.06) 32%,rgba(7,8,14,.7))}
+  .reel-play[hidden]{display:none}
+  .reel-play .pb{
+    display:grid;place-items:center;width:62px;height:62px;border-radius:50%;padding-left:3px;
+    background:var(--grad);color:#0a0b12;font-size:1.12rem;
+    box-shadow:0 14px 34px rgba(255,111,174,.42),0 0 0 8px rgba(255,255,255,.06);transition:transform .2s;
+  }
+  .reel-play:hover .pb{transform:scale(1.06)}
+  .reel-play .pt{
+    margin-top:12px;font-size:.72rem;font-weight:800;letter-spacing:.02em;
+    padding:5px 13px;border-radius:999px;background:rgba(7,8,14,.66);border:1px solid rgba(255,255,255,.22);
+  }
+  .reel-copy{min-width:0;text-align:center}
+  .reel-badge{
+    display:inline-flex;align-items:center;gap:6px;font-size:.58rem;font-weight:900;letter-spacing:.15em;
+    padding:4px 10px;border-radius:999px;background:var(--grad);color:#0a0b12;
+  }
+  .reel-copy h2{margin:11px 0 0;font-size:clamp(1.28rem,5.6vw,1.65rem);font-weight:900;letter-spacing:-.025em;line-height:1.28}
+  .reel-copy p{margin:10px auto 0;color:#d9dceb;font-size:.875rem;line-height:1.6;max-width:34rem}
+  .reel-meta{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 0;padding:0;list-style:none;justify-content:center}
+  .reel-meta li{font-size:.68rem;font-weight:700;color:#d3d7e7;padding:4px 10px;border-radius:999px;
+    background:rgba(255,255,255,.07);border:1px solid var(--line)}
+  .reel-cta{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px;justify-content:center}
+  @media (min-width:760px){
+    .reel{grid-template-columns:minmax(0,292px) minmax(0,1fr);gap:32px;padding:24px 28px}
+    .reel-frame{max-width:292px}
+    .reel-copy{text-align:left}
+    .reel-copy p{margin-inline:0}
+    .reel-meta,.reel-cta{justify-content:flex-start}
+  }
+  @media (max-width:380px){ .reel{padding:12px;gap:16px} }
+
   /* ---------- sticker cards ---------- */
   .cards{display:grid;gap:12px}
   .card{
@@ -345,7 +400,19 @@
   "url":"https://atoz3190-collab.github.io/","isPartOf":{"@id":"https://atoz3190-collab.github.io/#website"},
   "about":{"@id":"https://atoz3190-collab.github.io/#person"},
   "primaryImageOfPage":"https://atoz3190-collab.github.io/img/og.jpg",
-  "inLanguage":"ko"}
+  "inLanguage":"ko"},
+ {"@type":"VideoObject","@id":"https://atoz3190-collab.github.io/#relay72",
+  "name":"NIA CREW G1 3姉妹リレー 72種 / 3자매 무빙 릴레이 72종",
+  "description":"72 animated LINE stickers from Narin, Seoa and Jieun relayed one every 1.1 seconds; the QR in the video opens this hub.",
+  "thumbnailUrl":["https://atoz3190-collab.github.io/media/nia_relay_72_poster.jpg"],
+  "uploadDate":"2026-12-04T11:21:00+09:00",
+  "duration":"PT33S",
+  "contentUrl":"https://atoz3190-collab.github.io/media/nia_relay_72_540.mp4",
+  "embedUrl":"https://www.youtube.com/embed/sXgVsqLeWb0",
+  "url":"https://youtube.com/shorts/sXgVsqLeWb0",
+  "isFamilyFriendly":true,
+  "publisher":{"@id":"https://atoz3190-collab.github.io/#person"},
+  "inLanguage":["ko","en","ja","zh-Hant","th"]}
 ]}
 </script>
 </head>
@@ -418,6 +485,44 @@
           <img src="img/motion/seoa.webp" width="284" height="240" alt="서아 무빙 스티커 미리보기" loading="lazy" decoding="async" data-i18n-alt="motion.alt.seoa">
           <span class="mt"><b data-i18n="crew.name.seoa">서아</b><em data-i18n="motion.seoa">한복 무빙 24</em></span>
         </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="reel-sec" id="short" aria-labelledby="short-h">
+    <div class="wrap">
+      <div class="reel reveal">
+        <div class="reel-frame">
+          <video id="reelVideo" poster="media/nia_relay_72_poster.jpg" preload="none"
+                 playsinline muted loop controls disablepictureinpicture
+                 width="540" height="960" data-i18n-aria="reel.aria"
+                 aria-label="NIA CREW G1 3자매 무빙 릴레이 72종 쇼츠">
+            <source src="media/nia_relay_72_540.mp4" type="video/mp4">
+            <a href="https://youtube.com/shorts/sXgVsqLeWb0" target="_blank" rel="noopener">YouTube</a>
+          </video>
+          <button type="button" class="reel-play" id="reelPlay">
+            <span class="pb" aria-hidden="true">▶</span>
+            <span class="pt" data-i18n="reel.play">영상 재생</span>
+          </button>
+        </div>
+        <div class="reel-copy">
+          <span class="reel-badge">NEW SHORT</span>
+          <h2 id="short-h" data-i18n="reel.h2">3자매 무빙 릴레이 72종</h2>
+          <p data-i18n="reel.note">나린·서아·지은의 실제 판매 중인 무빙 스티커 72종을 1.1초마다 릴레이로 담았습니다. 영상 속 QR을 스캔하면 이 허브로 연결됩니다.</p>
+          <ul class="reel-meta">
+            <li data-i18n="reel.meta1">0:33 · 72종</li>
+            <li data-i18n="reel.meta2">무음 · 반복 재생</li>
+            <li data-i18n="reel.meta3">QR → 이 허브</li>
+          </ul>
+          <div class="reel-cta">
+            <a class="btn btn-primary" href="https://youtube.com/shorts/sXgVsqLeWb0" target="_blank" rel="noopener">
+              <span class="ico" aria-hidden="true">▶</span><span data-i18n="reel.yt">유튜브에서 보기</span>
+            </a>
+            <a class="btn btn-ghost" href="https://store.line.me/stickershop/author/6849713/ko" target="_blank" rel="noopener" data-store="author">
+              <span class="ico" aria-hidden="true">✦</span><span data-i18n="reel.store">LINE 스토어 3종</span>
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -642,6 +747,15 @@
       'motion.lead': '정지 커버가 아니라 실제로 움직이는 스티커입니다. 세트를 누르면 LINE 스토어로 이동합니다.',
       'motion.narin': '코믹 무빙 24', 'motion.jieun': '아케이드 액션 24', 'motion.seoa': '한복 무빙 24',
       'motion.alt.narin': '나린 무빙 스티커 미리보기', 'motion.alt.jieun': '지은 무빙 스티커 미리보기', 'motion.alt.seoa': '서아 무빙 스티커 미리보기',
+      'reel.aria': 'NIA CREW G1 3자매 무빙 릴레이 72종 쇼츠',
+      'reel.h2': '3자매 무빙 릴레이 72종',
+      'reel.note': '나린·서아·지은의 실제 판매 중인 무빙 스티커 72종을 1.1초마다 릴레이로 담았습니다. 영상 속 QR을 스캔하면 이 허브로 연결됩니다.',
+      'reel.play': '영상 재생',
+      'reel.meta1': '0:33 · 72종',
+      'reel.meta2': '무음 · 반복 재생',
+      'reel.meta3': 'QR → 이 허브',
+      'reel.yt': '유튜브에서 보기',
+      'reel.store': 'LINE 스토어 3종',
       'foot.tarot': '타로·운세',
       'foot.portfolio': '포트폴리오',
       'vid.title': 'NIA CREW G1 16:9 안내 영상',
@@ -693,6 +807,15 @@
       'motion.lead': 'Not a still cover — these stickers actually move. Tap a set to open the LINE Store.',
       'motion.narin': 'Comic Motion 24', 'motion.jieun': 'Arcade Action 24', 'motion.seoa': 'Hanbok Motion 24',
       'motion.alt.narin': 'Narin moving sticker preview', 'motion.alt.jieun': 'Jieun moving sticker preview', 'motion.alt.seoa': 'Seoa moving sticker preview',
+      'reel.aria': 'NIA CREW G1 — 3 Sisters Motion Relay, 72 stickers',
+      'reel.h2': '3 Sisters Motion Relay · 72 stickers',
+      'reel.note': 'All 72 animated stickers on sale from Narin, Seoa and Jieun, relayed one every 1.1 seconds. Scan the QR in the video to land back on this hub.',
+      'reel.play': 'Play video',
+      'reel.meta1': '0:33 · 72 stickers',
+      'reel.meta2': 'Muted · loops',
+      'reel.meta3': 'QR → this hub',
+      'reel.yt': 'Watch on YouTube',
+      'reel.store': 'LINE Store · 3 sets',
       'foot.tarot': 'Tarot',
       'foot.portfolio': 'Portfolio',
       'vid.title': 'NIA CREW G1 — 16:9 intro video',
@@ -744,6 +867,15 @@
       'motion.lead': '静止画ではなく、実際に動くスタンプです。セットを押すとLINEストアが開きます。',
       'motion.narin': 'コミックモーション24', 'motion.jieun': 'アーケードアクション24', 'motion.seoa': '韓服ムービング24',
       'motion.alt.narin': 'ナリンの動くスタンプ', 'motion.alt.jieun': 'ジウンの動くスタンプ', 'motion.alt.seoa': 'ソアの動くスタンプ',
+      'reel.aria': 'NIA CREW G1 3姉妹リレー 72種 ショート動画',
+      'reel.h2': '3姉妹リレー 72種',
+      'reel.note': 'ナリン・ソア・ジウンの販売中の動くスタンプ72種を、1.1秒ごとにリレーで収録。動画内のQRからこのハブに戻れます。',
+      'reel.play': '動画を再生',
+      'reel.meta1': '0:33・72種',
+      'reel.meta2': '無音・ループ',
+      'reel.meta3': 'QR → このハブ',
+      'reel.yt': 'YouTubeで見る',
+      'reel.store': 'LINEストア 3種',
       'foot.tarot': 'タロット',
       'foot.portfolio': 'ポートフォリオ',
       'vid.title': 'NIA CREW G1 16:9 紹介映像',
@@ -795,6 +927,15 @@
       'motion.lead': '不是靜態封面，而是真的會動的貼圖。點選組合即可開啟 LINE 商店。',
       'motion.narin': '漫畫動態24', 'motion.jieun': '街機動作24', 'motion.seoa': '韓服動態24',
       'motion.alt.narin': '娜琳動態貼圖預覽', 'motion.alt.jieun': '智恩動態貼圖預覽', 'motion.alt.seoa': '瑞亞動態貼圖預覽',
+      'reel.aria': 'NIA CREW G1 三姊妹動態接力 72 款短影音',
+      'reel.h2': '三姊妹動態接力 72 款',
+      'reel.note': '娜琳、瑞亞、智恩實際販售中的 72 款動態貼圖，每 1.1 秒接力登場。掃描影片中的 QR 即可回到本頁。',
+      'reel.play': '播放影片',
+      'reel.meta1': '0:33・72 款',
+      'reel.meta2': '靜音・循環',
+      'reel.meta3': 'QR → 本頁',
+      'reel.yt': '在 YouTube 觀看',
+      'reel.store': 'LINE 貼圖 3 款',
       'foot.tarot': '塔羅占卜',
       'foot.portfolio': '作品集',
       'vid.title': 'NIA CREW G1 16:9 介紹影片',
@@ -846,6 +987,15 @@
       'motion.lead': 'ไม่ใช่ภาพนิ่ง แต่เป็นสติกเกอร์ที่ขยับได้จริง แตะชุดเพื่อเปิด LINE Store',
       'motion.narin': 'คอมิกมูฟชั่น24', 'motion.jieun': 'อาร์เคดแอ็กชัน24', 'motion.seoa': 'ฮันบกมูฟชั่น24',
       'motion.alt.narin': 'ตัวอย่างสติกเกอร์นาริน', 'motion.alt.jieun': 'ตัวอย่างสติกเกอร์จีอึน', 'motion.alt.seoa': 'ตัวอย่างสติกเกอร์ซออา',
+      'reel.aria': 'NIA CREW G1 คลิปสั้น 3 พี่น้องมูฟชั่นรีเลย์ 72 แบบ',
+      'reel.h2': '3 พี่น้องมูฟชั่นรีเลย์ 72 แบบ',
+      'reel.note': 'สติกเกอร์เคลื่อนไหว 72 แบบที่วางขายจริงของนาริน ซออา และจีอึน เล่นต่อกันทุก 1.1 วินาที สแกน QR ในคลิปเพื่อกลับมาที่ศูนย์รวมนี้',
+      'reel.play': 'เล่นวิดีโอ',
+      'reel.meta1': '0:33 · 72 แบบ',
+      'reel.meta2': 'ปิดเสียง · วนซ้ำ',
+      'reel.meta3': 'QR → ศูนย์รวมนี้',
+      'reel.yt': 'ดูบน YouTube',
+      'reel.store': 'LINE Store 3 ชุด',
       'foot.tarot': 'ไพ่ทาโรต์',
       'foot.portfolio': 'ผลงาน',
       'vid.title': 'วิดีโอแนะนำ NIA CREW G1 (16:9)',
@@ -876,6 +1026,10 @@
     document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
       var key = el.getAttribute('data-i18n-alt');
       if (dict[key]) el.setAttribute('alt', dict[key]);
+    });
+    document.querySelectorAll('[data-i18n-aria]').forEach(function (el) {
+      var key = el.getAttribute('data-i18n-aria');
+      if (dict[key]) el.setAttribute('aria-label', dict[key]);
     });
 
     // LINE Store links follow the chosen language locale.
@@ -913,6 +1067,22 @@
   try { saved = localStorage.getItem('nia-lang'); } catch (e) {}
   var initial = (saved && LANGS.indexOf(saved) > -1) ? saved : detect();
   apply(initial);
+
+  // shorts spotlight: poster first, 4 MB only on tap (mobile-safe click to play)
+  var reelVideo = document.getElementById('reelVideo');
+  var reelPlay = document.getElementById('reelPlay');
+  if (reelVideo && reelPlay) {
+    reelPlay.addEventListener('click', function () {
+      reelVideo.controls = true;
+      var p = reelVideo.play();
+      if (p && p.catch) p.catch(function () {
+        reelVideo.muted = true;
+        var q = reelVideo.play();
+        if (q && q.catch) q.catch(function () {});
+      });
+      reelPlay.hidden = true;
+    });
+  }
 
   // sticky bar border
   var bar = document.getElementById('topbar');
