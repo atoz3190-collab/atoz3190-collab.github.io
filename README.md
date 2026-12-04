@@ -16,6 +16,7 @@ Live site: **https://atoz3190-collab.github.io/**
 | Jieun · Arcade Action 24 | https://store.line.me/stickershop/product/38343331 |
 | Seoa · Hanbok Motion 24 | https://store.line.me/stickershop/product/38296637 |
 | YouTube Shorts | https://www.youtube.com/@niacrewg1 |
+| Shorts — PV teaser EP.1 《낮엔 평범한 자매, 밤엔…?》 (2026-12-05, 0:20) | https://youtube.com/shorts/51XQaDw6qR8 |
 | Shorts — 3 Sisters Motion Relay 72 (2026-12-04, 0:33) | https://youtube.com/shorts/sXgVsqLeWb0 |
 | Intro video (16:9) | https://youtu.be/AH_vfP31Luw |
 | Webtoon / blog | https://blog.naver.com/ysj0228 |
@@ -38,6 +39,7 @@ portfolio/index.html  # 1-page creative portfolio (print friendly)
 img/hero.jpg          # hero artwork
 img/og.jpg            # social preview (1200×630)
 img/cover-*.png       # LINE Store cover art per series
+img/shorts/pv-ep1.webp # poster for the PV teaser short (from pv_ending_title.png, 720×1279)
 img/toon/*.jpg        # web-optimized character sheets & webtoon cuts (max 900px)
 img/motion/*.webp     # animated WebP previews (나린·지은·서아 무빙 스티커, 5프레임)
 img/goods/*.webp      # #goods 굿즈 6종 프리뷰 (3:4, 640×800) + Adobe Stock 20컷 시트 (900×940)
@@ -69,7 +71,7 @@ localized titles registered on LINE STORE for each language.
 
 ## Sections (index.html)
 
-`#top` hero · `.motion` moving stickers · `#short` 72-relay shorts · `#new` LINE releases ·
+`#top` hero · `.motion` moving stickers · `#short` PV teaser + 72-relay shorts · `#new` LINE releases ·
 `#goods` goods & global channels (Marpple Shop · Adobe Stock) · `#more` other channels.
 
 > `#goods` (2026-12-04): the Marpple Shop page is live but still shows "상품 준비 중" (sales review
