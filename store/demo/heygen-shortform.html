@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>숏폼 대본 조립기 체험판 · HeyGen AI 숏폼 셀프·자동화 올인원팩</title>
+<meta name="description" content="업종별 3초 훅과 15·30·60초 대본 자동 조립을 한 화면에서 체험하는 무료 체험판. 훅 50선·안전영역·API 자동화는 본품에 들어 있습니다.">
+<style>
+:root{--paper:#f7f5f0;--card:#fff;--ink:#111a2b;--sub:#4a5568;--muted:#7c8798;--line:#e3e0d8;--navy:#101a2e;--mint:#12b886;--mint-d:#0b8f6a;--mint-l:#e6f7f1;--amber:#b45309;--amber-l:#fdf3e3}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:15px;line-height:1.6}
+.top{background:var(--navy);color:#fff;padding:16px 0}
+.in{max-width:960px;margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700}
+.mark{width:26px;height:26px;border-radius:8px;background:linear-gradient(140deg,var(--mint),#2dd4bf);display:grid;place-items:center;color:#062e24;font-weight:800;font-size:13px}
+.brand small{display:block;font-weight:500;font-size:11px;color:#93a3b8}
+.badge{margin-left:auto;font-size:11.5px;color:#062e24;background:var(--mint);padding:4px 10px;border-radius:999px;font-weight:700}
+.hero{padding:34px 0 8px}
+.hero h1{font-size:30px;line-height:1.28;letter-spacing:-.02em;margin:0 0 10px}
+.hero p{margin:0;color:var(--sub);font-size:14.5px;max-width:640px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(16,26,46,.04),0 8px 24px rgba(16,26,46,.05)}
+.card-h{padding:15px 18px 0;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.card-h h2{margin:0;font-size:15px;font-weight:700}
+.card-h span{font-size:12px;color:var(--muted)}
+.card-b{padding:14px 18px 18px}
+.grid{display:grid;grid-template-columns:360px minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.field{margin-bottom:12px}
+.lbl{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--sub);margin-bottom:5px}
+.lbl em{font-style:normal;font-weight:500;color:var(--muted);font-size:11.5px}
+.inp{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:10px;background:#fdfcfa;font-size:13.5px;outline:none}
+.inp:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgba(18,184,134,.14);background:#fff}
+.hooks{display:flex;flex-direction:column;gap:6px}
+.hook{text-align:left;padding:9px 10px;border:1px solid var(--line);border-radius:9px;background:#fdfcfa;font-size:13px;font-weight:600;line-height:1.45}
+.hook[aria-pressed="true"]{border-color:var(--mint);background:var(--mint-l);box-shadow:inset 0 0 0 1px var(--mint)}
+.hook i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.hook var{font-style:normal;color:var(--mint-d)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.metric{background:#fdfcfa;border:1px solid #ece9e2;border-radius:10px;padding:9px 11px}
+.metric span{display:block;font-size:11px;color:var(--muted)}
+.metric b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.block{border-left:3px solid var(--mint);padding:2px 0 2px 13px;margin-bottom:10px}
+.block b{display:block;font-size:11px;letter-spacing:.06em;color:var(--muted);margin-bottom:3px}
+.block p{margin:0;font-size:14.5px;line-height:1.65}
+.lines{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px}
+.chip{font-family:Consolas,monospace;font-size:11.5px;background:#f3f1ea;border:1px solid #ece9e2;color:#4a5568;padding:2px 6px;border-radius:6px}
+.chip.long{background:#fdeceb;border-color:#f3c3bf;color:#b42318}
+.substyle{margin-top:12px;background:var(--navy);border-radius:12px;padding:15px 17px;color:#fff}
+.substyle .cap{font-size:10.5px;letter-spacing:.14em;color:#8ea1b8;margin-bottom:8px}
+.substyle p{margin:0 0 3px;font-size:20px;font-weight:700;line-height:1.32}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:10px;background:var(--navy);color:#fff;font-weight:600;font-size:13px;border:0;cursor:pointer}
+.btn.line{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.locks{margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lock{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:#fff;min-height:150px}
+.lock-in{padding:16px 16px 18px;filter:blur(3.4px);opacity:.62;user-select:none}
+.lock-in h3{margin:0 0 6px;font-size:14px}
+.lock-in p{margin:0;font-size:12px;color:var(--sub);line-height:1.55}
+.lock-ov{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.92));text-align:center;padding:14px}
+.lock-ov b{display:block;font-size:12.5px;margin-bottom:4px}
+.lock-ov span{font-size:11.5px;color:var(--muted)}
+.cta{margin:22px 0 10px;background:var(--navy);color:#fff;border-radius:14px;padding:18px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.cta b{font-size:15px}
+.cta p{margin:0;font-size:12.5px;color:#a9b6c7;flex:1;min-width:220px}
+.cta .pill{background:var(--mint);color:#062e24;font-weight:700;font-size:12px;padding:5px 10px;border-radius:999px}
+.note{font-size:11.5px;color:var(--muted);line-height:1.7;margin:16px 0 40px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.locks{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in"><div class="brand"><div class="mark">S</div><div>숏폼 스튜디오<small>HeyGen AI 숏폼 셀프·자동화 올인원팩</small></div><span class="badge">무료 체험판 · 1면</span></div></div></header>
+
+<main class="in">
+  <div class="hero">
+    <h1>대본이 없어도, 촬영 없이<br>첫 3초가 살아 있는 숏폼 대본</h1>
+    <p>업종을 고르고 제품만 넣으면 30초 대본이 자막 단위까지 조립됩니다. 체험판에서는 쇼핑몰 업종 하나를 열어 두었습니다. 훅 50선, 안전영역 시뮬레이터, API v3 자동화는 본품에서 이어집니다.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="card-h"><h2>① 훅 고르기</h2><span>샘플 3개</span></div>
+      <div class="card-b">
+        <div class="hooks" id="hooks"></div>
+        <div style="height:14px"></div>
+        <div class="card-h" style="padding:0 0 8px"><h2 style="font-size:13.5px">② 소재 입력</h2><span>쇼핑몰 · 30초</span></div>
+        <div id="fields"></div>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-h"><h2>완성 대본</h2><div><button class="btn line" id="copy" type="button">복사</button></div></div>
+        <div class="card-b">
+          <div class="metrics">
+            <div class="metric"><span>글자수</span><b id="mChars">0</b></div>
+            <div class="metric"><span>목표 대비</span><b id="mDiff">0</b></div>
+            <div class="metric"><span>예상 낭독</span><b id="mSec">0</b></div>
+          </div>
+          <div id="blocks"></div>
+          <div class="substyle"><div class="cap">자막 미리보기 · 1줄 16자</div><div id="sub"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="locks">
+    <div class="lock">
+      <div class="lock-in"><h3>훅 50선 라이브러리</h3><p>쇼핑몰·전문직·매장·B2B·글로벌 5업종, 유형 10가지, A/B 짝 25쌍. 검색과 복사.</p></div>
+      <div class="lock-ov"><div><b>본품에서 열립니다</b><span>50개 훅 + A/B 짝</span></div></div>
+    </div>
+    <div class="lock">
+      <div class="lock-in"><h3>9:16 안전영역 시뮬레이터</h3><p>상단·하단·우측 가림 영역을 실시간으로 켜고 끄며 자막 위치를 확인합니다.</p></div>
+      <div class="lock-ov"><div><b>본품에서 열립니다</b><span>가림 영역 4종 · 침범 경고</span></div></div>
+    </div>
+    <div class="lock">
+      <div class="lock-in"><h3>원가 계산기 · API v3 빌더</h3><p>아바타 엔진별 편당 원가와 웹앱 비교, API 요청을 JSON·Python·n8n으로.</p></div>
+      <div class="lock-ov"><div><b>본품에서 열립니다</b><span>원가 계산 + 요청 4종</span></div></div>
+    </div>
+  </div>
+
+  <div class="cta">
+    <span class="pill">본품 구성</span>
+    <b>웹앱 4개 도구 · 엑셀 8시트 · 가이드 PDF</b>
+    <p>15·60초 대본, 업종별 예시 15종, 납품 체크리스트, AI 표시 문구까지 한 번에 정리되어 있습니다.</p>
+  </div>
+  <p class="note">이 체험판은 쇼핑몰 업종 30초 대본 하나만 열어 둔 축소판입니다. 입력값은 이 브라우저에만 저장되고 어디로도 전송되지 않습니다. 수익을 보장하지 않으며, 실제 제작 도구의 요금과 정책은 공식 화면에서 확인하세요.</p>
+</main>
+
+<script>
+var SAMPLE = {"industry":"쇼핑몰·스마트스토어","len":30,"hooks":[{"id":"샘플1","type":"결론·반전","text":"{P}, 사진만 보고 사면 절반은 실패합니다"},{"id":"샘플2","type":"질문","text":"{P} 살 때 {A}가 제일 먼저 보는 게 뭘까요?"},{"id":"샘플3","type":"상황재현","text":"{P} 받자마자 {A}가 하는 말, 하나입니다"}],"slots":[["P","제품","무선 미니 가습기"],["A","고객","겨울 사무실에서 일하는 직장인"],["B1","장점 1","책상 한 칸만 차지하는 크기"],["B2","장점 2","물통 세척이 3분"],["N","숫자·근거","누적 4,200개 판매"],["C","행동","아래 링크에서 확인하세요"]],"blocks":[["훅","{HOOK}"],["문제","{A}가 {P}를 고를 때 제일 궁금한 건 {B1}입니다. 사진으로는 알 수 없습니다."],["해결","그래서 {B2}까지 확인했습니다."],["근거","{N}."],["행동","{C}."]],"target":90};
+(function () {
+  var state = { hook: 0, slots: {} };
+  function fill(t, ctx, labels) {
+    return t.replace(/\{([A-Z][A-Z0-9]*)\}/g, function (m, k) {
+      var v = ctx[k];
+      if (v === undefined || v === null || v === "") return "[" + ((labels && labels[k]) || k) + "]";
+      return v;
+    });
+  }
+  function tidy(s) { return s.replace(/\s+/g, " ").replace(/\s+([.,!?])/g, "$1").trim(); }
+  function wrap(text, max) {
+    var words = text.split(/\s+/).filter(Boolean), lines = [], cur = "";
+    words.forEach(function (w) {
+      if (!cur) { cur = w; return; }
+      if ((cur + " " + w).length <= max) cur += " " + w;
+      else { lines.push(cur); cur = w; }
+    });
+    if (cur) lines.push(cur);
+    return lines;
+  }
+  function chars(s) { return s.replace(/\s/g, "").length; }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  function build() {
+    var ctx = {}, labels = {};
+    SAMPLE.slots.forEach(function (s) { ctx[s[0]] = state.slots[s[0]] || ""; labels[s[0]] = s[1]; });
+    ctx.HOOK = SAMPLE.hooks[state.hook].text;
+    var all = [], blocks = [];
+    SAMPLE.blocks.forEach(function (b) {
+      var t = fill(b[1], ctx, labels);
+      if (t.indexOf("{") >= 0) t = fill(t, ctx, labels);
+      t = tidy(t);
+      all.push(t);
+      blocks.push({ label: b[0], text: t, lines: wrap(t, 16) });
+    });
+    var text = all.join(" ");
+    var n = chars(text);
+    document.getElementById("mChars").textContent = n;
+    document.getElementById("mDiff").textContent = (n - SAMPLE.target >= 0 ? "+" : "") + (n - SAMPLE.target);
+    document.getElementById("mSec").textContent = (Math.round(n / 3 * 10) / 10) + "초";
+    var box = document.getElementById("blocks");
+    box.innerHTML = "";
+    blocks.forEach(function (b) {
+      var d = el("div", "block");
+      d.appendChild(el("b", "", esc(b.label)));
+      d.appendChild(el("p", "", esc(b.text)));
+      var ls = el("div", "lines");
+      b.lines.forEach(function (l) { ls.appendChild(el("span", "chip" + (l.length > 16 ? " long" : ""), esc(l))); });
+      d.appendChild(ls);
+      box.appendChild(d);
+    });
+    var sub = document.getElementById("sub");
+    sub.innerHTML = "";
+    var first = blocks[0].lines.slice(0, 2), second = blocks[1].lines.slice(0, 2);
+    [first, second].forEach(function (ls) {
+      ls.forEach(function (l) { sub.appendChild(el("p", "", esc(l))); });
+      sub.appendChild(el("div", "", "<div style='height:8px'></div>"));
+    });
+    return all.join("\n");
+  }
+
+  function draw() {
+    var box = document.getElementById("hooks");
+    box.innerHTML = "";
+    SAMPLE.hooks.forEach(function (h, i) {
+      var b = el("button", "hook");
+      b.type = "button";
+      b.setAttribute("aria-pressed", String(i === state.hook));
+      b.innerHTML = "<i>" + esc(h.type) + "</i>" + esc(h.text).replace(/\{([A-Z][A-Z0-9]*)\}/g, "<var>{$1}</var>");
+      b.onclick = function () { state.hook = i; draw(); };
+      box.appendChild(b);
+    });
+    var f = document.getElementById("fields");
+    f.innerHTML = "";
+    SAMPLE.slots.forEach(function (s) {
+      var d = el("div", "field");
+      d.appendChild(el("div", "lbl", "<span>" + esc(s[1]) + "</span><em>{" + s[0] + "}</em>"));
+      var inp = el("input", "inp");
+      inp.type = "text";
+      inp.placeholder = "예: " + s[2];
+      inp.value = state.slots[s[0]] || "";
+      inp.oninput = function () { state.slots[s[0]] = inp.value; build(); };
+      d.appendChild(inp);
+      f.appendChild(d);
+    });
+    build();
+  }
+  document.getElementById("copy").onclick = function () {
+    var t = build();
+    var ta = document.createElement("textarea");
+    ta.value = t; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); this.textContent = "복사됨"; } catch (e) { this.textContent = "직접 선택해 주세요"; }
+    document.body.removeChild(ta);
+    var btn = this; setTimeout(function () { btn.textContent = "복사"; }, 1500);
+  };
+  draw();
+})();
+</script>
+</body>
+</html>

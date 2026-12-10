@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>G2B Bidding Studio Lite — 투찰가 범위 미리보기</title>
+<style>:root {
+  --navy: #0b1220;
+  --navy2: #111b2e;
+  --ink: #14202e;
+  --slate: #5b6b7c;
+  --line: #d7dee7;
+  --bg: #f4f7f9;
+  --card: #ffffff;
+  --mint: #17b890;
+  --mint-d: #0e8a6b;
+  --mint-l: #e6f7f2;
+  --amber: #b45309;
+  --amber-l: #fef6e7;
+  --red: #b42318;
+  --red-l: #fdeceb;
+  --blue: #1d4ed8;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--sans); font-size: 15px; line-height: 1.55;
+  word-break: keep-all;
+}
+a { color: var(--mint-d); }
+h1, h2, h3, h4 { margin: 0; line-height: 1.3; }
+
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px 72px; }
+
+/* header */
+.top {
+  background: linear-gradient(160deg, #0b1220 0%, #12233a 60%, #0e2c2a 100%);
+  color: #eaf2f6; padding: 30px 0 0; border-bottom: 1px solid #0a1524;
+}
+.top-in { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+.brand { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.logo {
+  width: 40px; height: 40px; border-radius: 11px;
+  background: linear-gradient(140deg, #17b890, #0e8a6b 60%, #0a5c49);
+  box-shadow: 0 8px 22px rgba(23,184,144,.35), inset 0 1px 0 rgba(255,255,255,.35);
+  display: grid; place-items: center; font-family: var(--mono); font-weight: 700; color: #04231b; font-size: 15px;
+}
+.brand h1 { font-size: 19px; font-weight: 700; letter-spacing: -.2px; }
+.brand .sub { color: #93a8ba; font-size: 12.5px; font-family: var(--mono); }
+.badges { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.badge {
+  font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 999px;
+  border: 1px solid #2b4056; color: #b9cbd9; background: rgba(255,255,255,.04);
+}
+.badge.mint { border-color: #1f6f5c; color: #7fe3c6; background: rgba(23,184,144,.12); }
+
+.tabs { display: flex; gap: 4px; margin-top: 22px; overflow-x: auto; }
+.tab {
+  appearance: none; border: 1px solid transparent; border-bottom: none;
+  background: transparent; color: #9db2c4; cursor: pointer;
+  font-family: var(--sans); font-size: 13.5px; font-weight: 600;
+  padding: 11px 16px 12px; border-radius: 10px 10px 0 0; white-space: nowrap;
+}
+.tab .n { font-family: var(--mono); font-size: 10.5px; color: #5f7d93; margin-right: 6px; }
+.tab:hover { color: #d9e6ef; background: rgba(255,255,255,.04); }
+.tab.on { background: var(--bg); color: var(--ink); }
+.tab.on .n { color: var(--mint-d); }
+
+/* layout */
+.panel { display: none; padding-top: 26px; }
+.panel.on { display: block; }
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: 1.15fr .85fr; }
+.g2b { grid-template-columns: .85fr 1.15fr; }
+.g3 { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .g2, .g2b, .g3 { grid-template-columns: 1fr; } }
+
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 18px 18px 16px; box-shadow: 0 1px 2px rgba(16,30,48,.04);
+}
+.card.soft { background: #fbfcfd; }
+.card h3 { font-size: 14.5px; margin-bottom: 3px; }
+.card .hint { color: var(--slate); font-size: 12.5px; margin-bottom: 14px; }
+.eyebrow {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--mint-d); font-weight: 700; margin-bottom: 6px;
+}
+
+label.f { display: block; margin-bottom: 12px; }
+label.f span.l { display: block; font-size: 12.5px; color: var(--slate); margin-bottom: 5px; font-weight: 600; }
+input[type=text], input[type=number], input[type=date], select {
+  width: 100%; padding: 9px 11px; border: 1px solid var(--line); border-radius: 8px;
+  font-family: var(--mono); font-size: 14px; color: var(--ink); background: #fff;
+}
+input:focus, select:focus { outline: 2px solid #b7e6d8; border-color: var(--mint); }
+input[type=range] { width: 100%; accent-color: var(--mint-d); }
+.row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+.row > * { flex: 1 1 130px; }
+
+.stat { display: flex; align-items: baseline; gap: 8px; }
+.stat .v { font-family: var(--mono); font-size: 27px; font-weight: 700; letter-spacing: -.5px; }
+.stat .u { font-size: 12.5px; color: var(--slate); }
+.pill {
+  display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700;
+  padding: 4px 10px; border-radius: 999px; font-family: var(--mono);
+}
+.pill.ok { background: var(--mint-l); color: var(--mint-d); }
+.pill.warn { background: var(--amber-l); color: var(--amber); }
+.pill.bad { background: var(--red-l); color: var(--red); }
+.pill.gray { background: #eef2f6; color: var(--slate); }
+
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 13px; }
+.kv dt { color: var(--slate); }
+.kv dd { margin: 0; font-family: var(--mono); font-weight: 600; }
+
+.bar { height: 9px; background: #e9eef3; border-radius: 999px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--mint), var(--mint-d)); }
+.bar > i.warn { background: linear-gradient(90deg, #f3b24a, #d97706); }
+.bar > i.bad { background: linear-gradient(90deg, #f0857a, #b42318); }
+
+hr.sep { border: 0; border-top: 1px dashed var(--line); margin: 16px 0; }
+
+.note {
+  font-size: 12.5px; color: var(--slate); background: #f7f9fb; border: 1px dashed var(--line);
+  border-radius: 9px; padding: 10px 12px;
+}
+.note b { color: var(--ink); }
+.note.warn { background: var(--amber-l); border-color: #f3d9a4; color: #7c4a03; }
+
+table.t { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.t th, table.t td { padding: 8px 9px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+table.t th { background: #f3f7fa; font-size: 12px; color: var(--slate); font-weight: 700; }
+table.t td.num { font-family: var(--mono); text-align: right; }
+table.t tr:last-child td { border-bottom: 0; }
+
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.chip {
+  border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 6px 12px;
+  font-size: 12.5px; cursor: pointer; color: var(--slate); font-weight: 600;
+}
+.chip.on { background: var(--navy); color: #eaf2f6; border-color: var(--navy); }
+
+#scoreItems th:nth-child(3), #scoreItems td:nth-child(3) { display: none; }
+.checklist { display: grid; gap: 8px; max-height: 780px; overflow-y: auto; padding-right: 6px; }
+.ck {
+  display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; align-items: start;
+  padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; background: #fff;
+}
+.ck:hover { border-color: #b9c8d6; }
+.ck input { margin-top: 3px; accent-color: var(--mint-d); width: 16px; height: 16px; }
+.ck .t { font-size: 13.5px; font-weight: 600; }
+.ck .d { font-size: 12px; color: var(--slate); margin-top: 2px; }
+.ck .d em { color: var(--amber); font-style: normal; }
+.ck.done { background: #f4fbf8; border-color: #bfe9db; }
+.ck.done .t { color: var(--slate); text-decoration: line-through; }
+.tag {
+  font-family: var(--mono); font-size: 10.5px; padding: 2px 7px; border-radius: 5px;
+  background: #eef2f6; color: var(--slate); white-space: nowrap;
+}
+
+.ring { display: grid; place-items: center; }
+.acc { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.acc + .acc { margin-top: 8px; }
+.acc summary { cursor: pointer; padding: 12px 14px; font-weight: 600; font-size: 13.5px; background: #fbfcfd; list-style: none; }
+.acc summary::-webkit-details-marker { display: none; }
+.acc summary::before { content: "▸ "; color: var(--mint-d); font-family: var(--mono); }
+.acc[open] summary::before { content: "▾ "; }
+.acc .body { padding: 4px 14px 14px; font-size: 13px; color: #2b3948; }
+.acc .body p { margin: 6px 0; }
+
+svg text { font-family: var(--mono); }
+.foot { color: var(--slate); font-size: 11.5px; margin-top: 26px; line-height: 1.7; }
+.tiny { font-size: 11.5px; color: var(--slate); font-family: var(--mono); }
+.right { text-align: right; }
+.center { text-align: center; }
+.mt8 { margin-top: 8px; } .mt14 { margin-top: 14px; } .mt20 { margin-top: 20px; }
+.nowrap { white-space: nowrap; }
+
+.lock {
+  position: relative; border: 1px dashed #b9c8d6; border-radius: 10px;
+  background: repeating-linear-gradient(135deg, #f7f9fb, #f7f9fb 10px, #f1f5f8 10px, #f1f5f8 20px);
+  padding: 26px 16px; text-align: center; color: var(--slate); font-size: 13px;
+}
+.lock b { display: block; color: var(--ink); margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <div class="logo">G2B</div>
+      <div>
+        <h1>G2B Bidding Studio <span style="font-size:12px;color:#7fe3c6">LITE</span></h1>
+        <div class="sub">무료 체험판 · 투찰가 범위 미리보기 1개</div>
+      </div>
+      <div class="badges">
+        <span class="badge mint">1면 공개</span>
+        <span class="badge">설치 없이 실행</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap" style="padding-top:26px">
+  <div class="grid g2">
+    <div class="card">
+      <div class="eyebrow">Free Preview</div>
+      <h3>기초금액으로 투찰가 범위 보기</h3>
+      <p class="hint">기초금액만 넣으면 예정가격이 놓일 수 있는 구간과, 그 안에서 투찰가가 놓여야 하는 대략의 범위를 보여 줍니다.</p>
+      <label class="f"><span class="l">기초금액 (원)</span>
+        <input type="text" id="base" value="300,000,000" inputmode="numeric">
+      </label>
+      <label class="f"><span class="l">예가범위</span>
+        <select id="range">
+          <option value="2">±2% (국가계약 일반)</option>
+          <option value="3">±3% (지방계약 공고 등)</option>
+        </select>
+      </label>
+      <div class="note">아래 하한(85%)은 설명을 위한 예시값입니다. 실제 통과 하한은 심사유형·내 점수에 따라 달라지며, 유료판에서 계산합니다.</div>
+      <hr class="sep">
+      <dl class="kv">
+        <dt>기초금액</dt><dd id="oBase">—</dd>
+        <dt>예정가격 예상 구간</dt><dd id="oEst">—</dd>
+        <dt>투찰가 하단(예시 85%)</dt><dd id="oLow">—</dd>
+        <dt>투찰가 상한(예정가격)</dt><dd id="oHigh">—</dd>
+      </dl>
+      <div class="mt14">
+        <div class="bar"><i id="bar" style="width:0%"></i></div>
+        <div class="tiny mt8" id="rangeNote"></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="card">
+        <h3>유료판에서 열리는 것</h3>
+        <p class="hint">이 체험판에는 아래 데이터가 들어 있지 않습니다.</p>
+        <div class="lock"><b>사정률 시뮬레이션</b>복수예비가격 15개·4개 평균 분포와 유효창 확률</div>
+        <div class="lock mt8"><b>적격심사 점수표</b>물품·용역·공사 14개 유형의 배점·산식·역산</div>
+        <div class="lock mt8"><b>30항목 체크리스트</b>자격·공고·서류·투찰·계약과 D-day 타임라인</div>
+        <div class="lock mt8"><b>함정 방어 가이드</b>실격·무효 15가지와 부정당업자 제재표</div>
+      </div>
+      <div class="card mt14">
+        <h3>이 화면이 하는 일</h3>
+        <p class="hint" style="margin-bottom:0">복수예비가격은 기초금액의 일정 범위 안에서 만들어지고, 그중 4개를 평균내 예정가격이 됩니다.
+          그래서 투찰가는 <b>예정가격보다 낮아야</b> 하고, 동시에 <b>통과 하한보다 높아야</b> 합니다. 이 두 조건을 같이 보는 것이 시작입니다.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    G2B Bidding Studio Lite · 기준 확인일 2026-12-10 · 계산은 이 파일 안에서만 실행되며 개인정보를 전송하지 않습니다.<br>
+    실제 입찰 전에는 공고문과 기관 세부기준을 확인하세요.
+  </div>
+</div>
+<script>/* G2B Bidding Studio Lite — 체험판 스크립트 */
+(function () {
+  "use strict";
+  function $(id) { return document.getElementById(id); }
+  function num(v) { var n = parseFloat(String(v).replace(/[,\s]/g, "")); return isFinite(n) ? n : 0; }
+  function won(n) {
+    var s = String(Math.round(Math.abs(n))), o = "";
+    for (var i = 0; i < s.length; i++) { if (i > 0 && (s.length - i) % 3 === 0) o += ","; o += s[i]; }
+    return (n < 0 ? "-" : "") + o;
+  }
+  function fmtPct(x) { return (x * 100).toFixed(2) + "%"; }
+
+  function render() {
+    var base = num($("base").value), r = num($("range").value) / 100;
+    var lo = base * (1 - r), hi = base * (1 + r);
+    var bidLow = lo * 0.85, bidHigh = hi;
+    $("oBase").textContent = won(base) + "원";
+    $("oEst").textContent = won(lo) + " ~ " + won(hi) + "원";
+    $("oLow").textContent = won(bidLow) + "원";
+    $("oHigh").textContent = won(bidHigh) + "원";
+    $("rangeNote").textContent = "예가범위 ±" + (r * 100).toFixed(0) + "% · 기초금액 대비 " +
+      fmtPct(1 - r) + " ~ " + fmtPct(1 + r) + " 구간. 이 구간 밖의 예정가격은 나오지 않습니다(복수예비가격 방식 기준).";
+    var p = base > 0 ? (bidHigh - bidLow) / bidHigh * 100 : 0;
+    $("bar").style.width = Math.max(0, Math.min(100, p)).toFixed(1) + "%";
+  }
+  $("base").addEventListener("input", render);
+  $("range").addEventListener("change", render);
+  render();
+})();
+</script>
+</body>
+</html>
