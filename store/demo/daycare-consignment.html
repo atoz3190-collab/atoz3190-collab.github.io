@@ -1,0 +1,1075 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f2a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b12'/%3E%3Cpath d='M18 46V18l28 28V18' fill='none' stroke='%23ff6fae' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>무료 체험판 | 국공립어린이집 위탁심사 배점 역산 대비팩</title>
+<meta name="description" content="국공립어린이집 위탁심사 표준 배점 100점 배분표와 위험 신호 3개를 미리 보는 무료 체험판. 정식판은 세부항목 자가점검·운영계획서 초안·면접 60문까지 제공합니다.">
+<style>:root{
+  --navy:#0b1f2a; --navy2:#12303e; --ink:#101828; --sub:#475467; --muted:#667085;
+  --line:#e4e7ec; --line2:#d0d5dd; --bg:#f4f6f8; --card:#ffffff;
+  --teal:#0f766e; --teal-d:#0a5b55; --teal-l:#e7f4f1;
+  --gold:#b58a1b; --gold-l:#fdf6e3;
+  --amber:#b54708; --amber-l:#fef0c7; --red:#b42318; --red-l:#fee4e2;
+  --green:#067647; --green-l:#dcfae6; --blue:#175cd3; --blue-l:#eff8ff;
+  --violet:#5925dc; --violet-l:#f4f3ff;
+  --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.05);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink); word-break:keep-all;
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.55; font-size:15px; letter-spacing:-0.01em;
+}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+button{font:inherit; cursor:pointer}
+input,select,textarea{font:inherit; color:inherit}
+a{color:var(--teal-d)}
+.wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* header */
+.site-head{background:linear-gradient(180deg,#0b1f2a 0%,#12303e 100%); color:#fff; position:sticky; top:0; z-index:40; border-bottom:1px solid rgba(255,255,255,.08)}
+.head-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:64px}
+.brand{display:flex; align-items:center; gap:11px; min-width:0}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#14b8a6,#0a5b55);display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.brand strong{display:block; font-size:15.5px; font-weight:700; letter-spacing:-0.02em}
+.brand small{display:block; color:#a9b8c9; font-size:11.5px; margin-top:1px}
+.head-actions{display:flex; align-items:center; gap:8px; flex:none}
+.save-pill{font-size:11.5px; color:#b9c6d4; border:1px solid rgba(255,255,255,.16); border-radius:999px; padding:5px 10px; white-space:nowrap}
+.btn{border:1px solid transparent; border-radius:10px; padding:9px 14px; font-weight:600; font-size:13.5px; background:#fff; color:var(--ink); transition:.15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn-dark{background:rgba(255,255,255,.08); color:#e7eef6; border-color:rgba(255,255,255,.18)}
+.btn-dark:hover{background:rgba(255,255,255,.14)}
+.btn-primary{background:var(--teal); color:#fff; border-color:var(--teal)}
+.btn-primary:hover{background:var(--teal-d)}
+.btn-ghost{background:#fff; border-color:var(--line2); color:var(--ink)}
+.btn-ghost:hover{border-color:#98a2b3}
+.btn-sm{padding:7px 11px; font-size:12.5px; border-radius:9px}
+.btn:disabled{opacity:.45; cursor:not-allowed; transform:none}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#12303e 0%,#0b1f2a 60%,#08161e 100%); color:#fff; padding:34px 0 30px; position:relative; overflow:hidden}
+.hero:before{content:""; position:absolute; inset:0; background:
+  radial-gradient(900px 300px at 85% -10%, rgba(20,184,166,.20), transparent 60%),
+  radial-gradient(600px 240px at 10% 110%, rgba(181,138,27,.12), transparent 60%);}
+.hero .wrap{position:relative}
+.hero-top{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap}
+.eyebrow{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:#8fe3d5; letter-spacing:.02em; margin-bottom:12px}
+.eyebrow:before{content:""; width:18px; height:2px; background:#14b8a6; border-radius:2px}
+.hero h1{font-size:clamp(25px,4vw,38px); line-height:1.2; letter-spacing:-0.035em; font-weight:800}
+.hero h1 em{font-style:normal; color:#5eead4}
+.hero p.lead{margin-top:12px; color:#b9c6d4; font-size:14.5px; max-width:680px}
+.hero-chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:18px}
+.chip{font-size:12px; color:#d7e2ee; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.13); border-radius:999px; padding:6px 11px}
+.chip b{color:#fff; font-weight:700}
+.hero-stats{display:flex; gap:10px; margin-top:24px; flex-wrap:wrap}
+.hstat{flex:1 1 150px; min-width:140px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:13px 15px}
+.hstat span{display:block; font-size:11.5px; color:#a9b8c9}
+.hstat strong{display:block; font-size:18px; margin-top:3px; letter-spacing:-0.02em}
+.hstat strong small{font-size:11.5px; color:#a9b8c9; font-weight:500; margin-left:4px}
+
+/* tabs */
+.tabs-wrap{background:#fff; border-bottom:1px solid var(--line); position:sticky; top:64px; z-index:35}
+.tabs{display:flex; gap:6px; overflow-x:auto; padding-top:10px; padding-bottom:10px; scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:1px solid transparent; background:transparent; color:var(--sub); padding:10px 16px; border-radius:11px; font-weight:650; font-size:14px; white-space:nowrap; display:flex; align-items:center; gap:8px}
+.tab .n{width:20px;height:20px;border-radius:50%;background:#eef1f5;color:#667085;display:grid;place-items:center;font-size:11px;font-weight:800}
+.tab:hover{background:#f7f9fb; color:var(--ink)}
+.tab.active{background:var(--navy); color:#fff}
+.tab.active .n{background:rgba(255,255,255,.16); color:#fff}
+
+/* layout */
+main{padding:26px 0 60px}
+.panel{display:none}
+.panel.active{display:block; animation:fade .25s ease}
+@keyframes fade{from{opacity:.4; transform:translateY(4px)}to{opacity:1; transform:none}}
+.grid-2{display:grid; grid-template-columns:minmax(0,400px) minmax(0,1fr); gap:22px; align-items:start}
+.grid-2.wide{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+.card-pad{padding:20px}
+.form-card{position:static}
+.form-head{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:18px 20px 12px}
+.form-head h2{font-size:17px; letter-spacing:-0.02em}
+.form-head p{font-size:12px; color:var(--muted); margin-top:3px}
+.form-body{padding:0 20px 20px}
+.form-sec{padding:14px 0; border-top:1px solid #f0f2f5}
+.form-sec:first-child{border-top:0; padding-top:2px}
+.form-sec h3{font-size:12px; color:var(--muted); font-weight:700; letter-spacing:.02em; margin-bottom:10px; display:flex; align-items:center; gap:6px}
+.form-sec h3:before{content:""; width:4px; height:12px; border-radius:2px; background:var(--teal)}
+.fields{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.fields.one{grid-template-columns:1fr}
+.fields.three{grid-template-columns:1fr 1fr 1fr}
+.field{display:block; min-width:0}
+.field>span{display:block; font-size:12px; color:var(--sub); margin-bottom:5px; font-weight:600}
+.input-wrap{display:flex; align-items:center; border:1px solid var(--line2); border-radius:10px; background:#fff; overflow:hidden; transition:.15s}
+.input-wrap:focus-within{border-color:var(--teal); box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+.input-wrap input,.input-wrap select{border:0; outline:0; background:transparent; width:100%; padding:10px 11px; font-size:14px; min-width:0}
+.input-wrap input[type=number]{appearance:textfield}
+.input-wrap input[type=number]::-webkit-outer-spin-button,.input-wrap input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.input-wrap em{font-style:normal; color:var(--muted); font-size:11.5px; padding-right:11px; flex:none}
+select.input-wrap{width:100%; padding:10px 11px; border:1px solid var(--line2); border-radius:10px}
+.check{display:flex; align-items:flex-start; gap:8px; font-size:12.5px; color:var(--sub); padding:7px 0; cursor:pointer}
+.check input{width:17px; height:17px; margin:1px 0 0; accent-color:var(--teal); flex:none}
+.check b{color:var(--ink); font-weight:600}
+.hint{font-size:11px; color:var(--muted); margin-top:4px; line-height:1.5}
+.form-actions{display:flex; gap:8px; padding-top:6px}
+.form-actions .btn{flex:1}
+
+/* result */
+.result-head{display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin-bottom:14px; flex-wrap:wrap}
+.result-head h2{font-size:19px; letter-spacing:-0.02em}
+.result-head p{font-size:12.5px; color:var(--muted); margin-top:3px}
+.stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px}
+.stat{background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; box-shadow:var(--shadow)}
+.stat span{font-size:11.5px; color:var(--muted); display:block}
+.stat strong{display:block; font-size:19px; letter-spacing:-0.03em; margin-top:3px}
+.stat strong small{font-size:11.5px; color:var(--muted); font-weight:600; margin-left:3px}
+.stat.teal strong{color:var(--teal-d)}
+.stat.blue strong{color:var(--blue)}
+.stat.amber strong{color:var(--amber)}
+.stat.red strong{color:var(--red)}
+.stat.green strong{color:var(--green)}
+
+.sec-title{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:20px 0 10px}
+.sec-title h3{font-size:15px; letter-spacing:-0.02em}
+.sec-title .sub{font-size:11.5px; color:var(--muted)}
+
+/* timeline */
+.cal{display:grid; gap:0}
+.cal-item{display:grid; grid-template-columns:96px 1fr auto; gap:10px; align-items:center; padding:10px 0; border-bottom:1px dashed #eaecf0}
+.cal-item:last-child{border-bottom:0}
+.cal-date{font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums}
+.cal-main b{display:block; font-size:12.5px; font-weight:650}
+.cal-main span{display:block; font-size:10.5px; color:var(--muted); margin-top:2px; line-height:1.45}
+.cal-dday{font-size:11px; font-weight:800; border-radius:7px; padding:4px 8px; white-space:nowrap}
+.cal-item.future .cal-dday{background:#f2f4f7; color:#475467}
+.cal-item.soon .cal-dday{background:var(--amber-l); color:var(--amber)}
+.cal-item.past .cal-dday{background:#f2f4f7; color:#98a2b3}
+.cal-item.past .cal-main b{color:#98a2b3}
+.cal-item.law .cal-main b:after{content:" 법정"; font-size:9.5px; color:#fff; background:var(--teal); border-radius:4px; padding:1px 4px; margin-left:5px; vertical-align:1px}
+
+/* criteria */
+.crit{display:grid; grid-template-columns:22px 1fr auto; gap:10px; align-items:start; padding:11px 0; border-bottom:1px dashed #eaecf0}
+.crit:last-child{border-bottom:0}
+.crit .dot{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:900;margin-top:1px}
+.crit.ok .dot{background:var(--green-l); color:var(--green)}
+.crit.warn .dot{background:var(--amber-l); color:var(--amber)}
+.crit.bad .dot{background:var(--red-l); color:var(--red)}
+.crit b{font-size:12.5px; display:block}
+.crit small{display:block; font-size:10.5px; color:#98a2b3; margin-top:1px}
+.crit p{font-size:11.5px; color:var(--sub); margin-top:3px; line-height:1.5}
+.badge{font-size:10.5px; font-weight:800; border-radius:999px; padding:4px 9px; white-space:nowrap}
+.badge.ok{background:var(--green-l); color:var(--green)}
+.badge.warn{background:var(--amber-l); color:var(--amber)}
+.badge.bad{background:var(--red-l); color:var(--red)}
+.badge.no{background:#f2f4f7; color:#667085}
+.badge.na{background:#f2f4f7; color:#98a2b3}
+.badge.soon{background:var(--blue-l); color:var(--blue)}
+
+/* tables */
+table.simple{width:100%; border-collapse:collapse; font-size:12px}
+table.simple th,table.simple td{padding:8px 7px; border-bottom:1px solid #f0f2f5; text-align:left; vertical-align:top}
+table.simple th{font-size:10.5px; color:var(--muted); font-weight:700; background:#fafbfc}
+table.simple td.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+table.simple tr:last-child td{border-bottom:0}
+table.simple td.fail{color:var(--red); font-weight:700}
+table.simple td.pass{color:var(--green); font-weight:700}
+
+/* warnings */
+.warn-list{display:grid; gap:7px}
+.warn{display:flex; gap:9px; font-size:12px; color:#7a271a; background:#fffbfa; border:1px solid #fecdca; border-radius:10px; padding:10px 12px; line-height:1.5}
+.warn:before{content:"!"; flex:none; width:17px;height:17px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:10px;font-weight:900;margin-top:1px}
+.warn.good{color:#054f31; background:#f6fef9; border-color:#abefc6}
+.warn.good:before{content:"✓"; background:var(--green)}
+.warn.info{color:#194185; background:#f5faff; border-color:#b2ddff}
+.warn.info:before{content:"i"; background:var(--blue); font-style:italic}
+
+/* score ring */
+.grade-card{display:grid; grid-template-columns:168px 1fr; gap:20px; align-items:center; padding:22px}
+.ring{--score:0; --ring:#0f766e; width:148px; height:148px; border-radius:50%; display:grid; place-items:center; background:conic-gradient(var(--ring) calc(var(--score)*1%), #edf0f4 0); position:relative}
+.ring:before{content:""; position:absolute; inset:13px; border-radius:50%; background:#fff; box-shadow:inset 0 0 0 1px #eef1f5}
+.ring .in{position:relative; text-align:center}
+.ring .in b{display:block; font-size:33px; letter-spacing:-0.05em; line-height:1}
+.ring .in span{display:block; font-size:11px; color:var(--muted); margin-top:4px}
+.grade-copy .gl{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:800; border-radius:999px; padding:5px 11px}
+.grade-copy h2{font-size:21px; letter-spacing:-0.03em; margin-top:8px}
+.grade-copy p{font-size:12.5px; color:var(--sub); margin-top:5px; max-width:440px}
+.metrics{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:14px}
+.metric{border:1px solid var(--line); border-radius:12px; padding:12px; background:#fff}
+.metric span{font-size:11px; color:var(--muted); display:block}
+.metric b{display:block; font-size:16px; letter-spacing:-0.02em; margin-top:2px}
+.metric small{display:block; font-size:10.5px; color:var(--muted); margin-top:1px}
+.bar{height:6px; border-radius:99px; background:#eef1f5; overflow:hidden; margin-top:7px}
+.bar i{display:block; height:100%; border-radius:99px; background:var(--teal)}
+.bar.warn i{background:var(--amber)}
+.bar.danger i{background:var(--red)}
+
+/* indicator list */
+.toolbar{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:10px; align-items:center}
+.toolbar .field{min-width:130px; max-width:180px}
+.chips{display:flex; gap:6px; flex-wrap:wrap}
+.fchip{border:1px solid var(--line2); background:#fff; color:var(--sub); border-radius:999px; padding:6px 11px; font-size:11.5px; font-weight:650}
+.fchip.on{background:var(--navy); color:#fff; border-color:var(--navy)}
+.ind{border:1px solid var(--line); border-radius:14px; background:#fff; padding:13px 15px; margin-bottom:8px; box-shadow:0 1px 2px rgba(16,24,40,.03)}
+.ind.head{background:#fbfcfd}
+.ind-top{display:flex; align-items:flex-start; gap:9px}
+.ind-no{flex:none; width:30px; height:30px; border-radius:9px; background:#f2f4f7; color:#475467; display:grid; place-items:center; font-size:11.5px; font-weight:800; margin-top:1px}
+.ind-main{flex:1; min-width:0}
+.ind-main b{font-size:13.5px; letter-spacing:-0.01em}
+.ind-main .sc{font-size:10.5px; color:#fff; background:var(--teal); border-radius:5px; padding:1px 5px; margin-left:5px; vertical-align:1px; font-weight:700}
+.ind-main p{font-size:11.5px; color:var(--sub); margin-top:3px; line-height:1.5}
+.ind.done-full{border-color:#abefc6; background:#fbfefc}
+.ind.done-part{border-color:#fedf89; background:#fffdf7}
+.ind.done-none{border-color:#fecdca; background:#fffbfa}
+.ind.done-na{opacity:.72}
+.levels{display:flex; gap:5px; flex-wrap:wrap; margin-top:9px}
+.lv{border:1px solid var(--line2); background:#fff; color:var(--sub); border-radius:8px; padding:6px 10px; font-size:11.5px; font-weight:650}
+.lv:hover{border-color:#98a2b3}
+.lv.on-full{background:var(--green); border-color:var(--green); color:#fff}
+.lv.on-part{background:var(--amber); border-color:var(--amber); color:#fff}
+.lv.on-none{background:var(--red); border-color:var(--red); color:#fff}
+.lv.on-na{background:#667085; border-color:#667085; color:#fff}
+.evid{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px}
+.evid label{display:inline-flex; align-items:center; gap:5px; font-size:10.5px; color:var(--muted); background:#f7f9fb; border:1px solid #eaecf0; border-radius:7px; padding:4px 7px; cursor:pointer}
+.evid input{width:13px;height:13px; accent-color:var(--teal); margin:0}
+.evid label.on{background:var(--teal-l); border-color:#a6e0d4; color:var(--teal-d); font-weight:600}
+.area-head{display:flex; align-items:center; gap:9px; margin:18px 0 8px}
+.area-head:first-child{margin-top:0}
+.area-head h3{font-size:13.5px}
+.area-head .ag{margin-left:auto; font-size:11px; color:var(--muted)}
+.area-head .ab{width:90px}
+.pagehead{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px}
+.pagehead h2{font-size:19px}
+.pagehead p{font-size:12px; color:var(--muted)}
+
+/* side summary */
+.sum-card{position:static}
+.kv{display:grid; gap:7px}
+.kv-row{display:flex; justify-content:space-between; gap:10px; font-size:12px; padding:5px 0; border-bottom:1px dashed #f0f2f5}
+.kv-row:last-child{border-bottom:0}
+.kv-row span{color:var(--muted)}
+.kv-row b{font-variant-numeric:tabular-nums}
+.weak-item{border:1px solid var(--line); border-left:3px solid var(--amber); border-radius:9px; padding:9px 10px; margin-bottom:6px; background:#fff}
+.weak-item b{font-size:12px; display:block}
+.weak-item span{font-size:10.5px; color:var(--muted)}
+.weak-item.empty{border-left-color:var(--green); color:var(--green); font-size:11.5px}
+
+/* docs */
+.doc-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin-bottom:14px}
+.doc-btn{border:1px solid var(--line); background:#fff; border-radius:12px; padding:11px 12px; text-align:left; transition:.15s}
+.doc-btn b{display:block; font-size:12.5px}
+.doc-btn span{display:block; font-size:10.5px; color:var(--muted); margin-top:2px; line-height:1.4}
+.doc-btn:hover{border-color:#b8c2ce; transform:translateY(-1px)}
+.doc-btn.on{border-color:var(--teal); background:var(--teal-l); box-shadow:0 0 0 2px rgba(15,118,110,.08)}
+.text-box{border:1px solid var(--line2); border-radius:12px; background:#fcfcfd; padding:16px; font-size:12px; line-height:1.7; white-space:pre-wrap; max-height:560px; overflow:auto; font-family:inherit; margin:0}
+.text-box.small{font-size:11.5px; max-height:420px}
+
+/* qa */
+.qa{display:grid; gap:8px}
+.qa-item{border:1px solid var(--line); border-radius:13px; background:#fff; overflow:hidden}
+.qa-item summary{list-style:none; cursor:pointer; padding:13px 15px; display:flex; gap:10px; align-items:flex-start}
+.qa-item summary::-webkit-details-marker{display:none}
+.qa-item summary:hover{background:#fbfcfd}
+.qa-id{flex:none; font-size:10.5px; font-weight:800; color:var(--teal-d); background:var(--teal-l); border-radius:6px; padding:3px 7px; margin-top:1px}
+.qa-q{flex:1; font-size:13px; font-weight:650; line-height:1.5}
+.qa-cat{flex:none; font-size:10px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 7px; margin-top:1px}
+.qa-body{padding:0 15px 15px 15px; border-top:1px solid #f2f4f7}
+.qa-body .row{display:grid; grid-template-columns:64px 1fr; gap:8px; padding:9px 0; border-bottom:1px dashed #f2f4f7; font-size:12px}
+.qa-body .row:last-child{border-bottom:0}
+.qa-body .row span{color:var(--muted); font-size:11px; font-weight:700; padding-top:1px}
+.qa-body .row p{line-height:1.65; color:var(--sub)}
+.qa-body .row p.ans{color:var(--ink)}
+.qa-actions{display:flex; gap:6px; margin-top:8px}
+
+/* modal / toast */
+.modal{position:fixed;inset:0;background:rgba(11,31,42,.62);display:none;place-items:center;z-index:90;padding:18px}
+.modal.show{display:grid}
+.modal .box{background:#fff;border-radius:18px;max-width:460px;width:100%;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.modal h3{font-size:17px;letter-spacing:-0.02em}
+.modal p{font-size:12.5px;color:var(--sub);margin-top:6px;line-height:1.6}
+.modal ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.modal li{font-size:12px;color:var(--sub);display:flex;gap:7px}
+.modal li:before{content:"✓";color:var(--teal);font-weight:900}
+.modal .price-line{margin-top:14px;padding:12px;border-radius:11px;background:var(--teal-l);display:flex;justify-content:space-between;align-items:center;font-size:12.5px}
+.modal .price-line b{font-size:18px;color:var(--teal-d)}
+.modal .btn{width:100%;margin-top:12px}
+#toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,16px); background:var(--navy); color:#fff; font-size:12.5px; padding:10px 16px; border-radius:10px; opacity:0; pointer-events:none; transition:.25s; z-index:95; box-shadow:0 8px 24px rgba(0,0,0,.2); max-width:88vw; text-align:center}
+#toast.show{opacity:1; transform:translate(-50%,0)}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line); background:#fff; padding:22px 0 34px; color:var(--muted); font-size:11.5px}
+.site-foot b{color:var(--sub)}
+.site-foot p{margin-top:4px}
+.site-foot .row{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+
+/* lite */
+.lite-badge{font-size:10.5px;font-weight:800;color:#0f766e;background:#d9f2ec;border:1px solid #a6e0d4;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.lite-banner{background:linear-gradient(135deg,#0b1f2a,#15414f);color:#fff;border-radius:16px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px;box-shadow:var(--shadow)}
+.lite-banner .txt{min-width:220px;flex:1}
+.lite-banner b{display:block;font-size:14px;letter-spacing:-0.02em}
+.lite-banner p{font-size:11.5px;color:#b9c6d4;margin-top:3px}
+.lite-banner .price{font-size:13px;color:#5eead4;font-weight:800}
+.lite-hero{padding:26px 0 22px}
+.lite-hero h1{font-size:clamp(22px,4vw,32px)}
+.locked{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.locked .skeleton{display:grid;gap:7px;padding:14px}
+.locked .skeleton i{display:block;height:11px;border-radius:6px;background:#e8ecf1}
+.locked .skeleton i:nth-child(2){width:78%}
+.locked .skeleton i:nth-child(3){width:64%}
+.locked .skeleton i:nth-child(4){width:86%}
+.lock-overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,.88));padding:12px;text-align:center}
+.lock-overlay .box{background:rgba(11,31,42,.94);color:#fff;border-radius:12px;padding:12px 14px;max-width:320px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.lock-overlay .box b{display:block;font-size:12.5px;margin-bottom:3px}
+.lock-overlay .box span{display:block;font-size:10.5px;color:#b9c6d4;line-height:1.45}
+.lock-overlay .box em{display:inline-block;margin-top:7px;font-style:normal;font-size:10.5px;font-weight:800;color:#0b1f2a;background:#5eead4;border-radius:7px;padding:4px 9px}
+.lock-note{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:7px}
+.lock-note:before{content:"🔒";font-size:11px}
+.lite-list{display:grid;gap:8px}
+.lite-item{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff}
+.lite-item b{font-size:12.5px}
+.lite-item small{color:var(--muted); font-size:10.5px; margin-left:auto}
+.open-badge{display:inline-block; font-size:10px; font-weight:800; color:#fff; background:var(--gold); border-radius:5px; padding:2px 6px; margin-left:6px; vertical-align:2px}
+
+/* print */
+#printReport{display:none}
+.print-only{display:none}
+.mobile-only{display:none}
+@media(max-width:980px){
+  .grid-2,.grid-2.wide{grid-template-columns:1fr}
+  .sum-card{position:static}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{padding:26px 0 22px}
+  .doc-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  body{font-size:14px}
+  .wrap{padding:0 14px}
+  .head-inner{min-height:56px; gap:8px}
+  .brand{gap:8px; min-width:0; flex:1}
+  .logo{width:34px;height:34px;border-radius:10px;font-size:14px}
+  .brand strong{font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .brand small{display:none}
+  .save-pill{display:none}
+  .mobile-hide{display:none}
+  .head-actions .btn-sm{padding:8px 10px; font-size:12px}
+  .tabs-wrap{top:56px}
+  .tabs{display:grid; grid-template-columns:1fr 1fr; gap:6px; overflow:visible; padding-top:8px; padding-bottom:8px}
+  .tab{font-size:12px; padding:9px 8px; gap:5px; justify-content:center; border-radius:9px}
+  .tab .n{width:17px;height:17px;font-size:9.5px}
+  main{padding:16px 0 40px}
+  .card-pad{padding:15px}
+  .form-head{padding:15px 15px 10px}
+  .form-body{padding:0 15px 15px}
+  .fields{grid-template-columns:1fr 1fr}
+  .fields.three{grid-template-columns:1fr 1fr}
+  .stats{gap:8px}
+  .stat{padding:11px}
+  .stat strong{font-size:17px}
+  .grade-card{grid-template-columns:1fr; justify-items:center; text-align:center; padding:18px}
+  .grade-copy p{margin-left:auto;margin-right:auto}
+  .metrics{grid-template-columns:1fr 1fr; width:100%}
+  .metrics .metric:last-child{grid-column:1/-1}
+  .cal-item{grid-template-columns:74px 1fr auto}
+  .doc-grid{grid-template-columns:1fr}
+  .mobile-only{display:flex}
+  .qa-body .row{grid-template-columns:1fr; gap:3px}
+  .hero-stats{gap:8px}
+  .hstat{padding:11px 12px}
+  .hstat strong{font-size:16px}
+}
+@media print{
+  @page{size:A4; margin:13mm 12mm}
+  body{background:#fff; font-size:10.5pt}
+  .site-head,.hero,.tabs-wrap,main .panel,.site-foot,#toast,.no-print{display:none!important}
+  #printReport{display:block!important}
+  .print-only{display:block}
+  .pr-h1{font-size:19pt; letter-spacing:-.03em; margin:0 0 4pt}
+  .pr-sub{font-size:9pt; color:#475467; margin-bottom:12pt}
+  .pr-sec{margin-top:13pt; page-break-inside:avoid}
+  .pr-sec h2{font-size:12pt; border-bottom:1.5pt solid #0b1f2a; padding-bottom:3pt; margin-bottom:6pt}
+  .pr-sec h3{font-size:10.5pt; margin:8pt 0 3pt}
+  .pr-sec p,.pr-sec li{font-size:9.5pt; line-height:1.5}
+  .pr-table{width:100%; border-collapse:collapse; font-size:8.8pt}
+  .pr-table th,.pr-table td{border:0.6pt solid #d0d5dd; padding:4pt 5pt; text-align:left; vertical-align:top}
+  .pr-table th{background:#f4f6f8; font-weight:700}
+  .pr-badge{display:inline-block; border:0.8pt solid #0f766e; color:#0a5b55; border-radius:3pt; padding:1pt 5pt; font-size:8.5pt; font-weight:700}
+  .pr-note{font-size:8pt; color:#667085; margin-top:10pt; border-top:0.6pt solid #d0d5dd; padding-top:6pt}
+  .pr-pagebreak{page-break-before:always}
+  .pr-qa{margin:0 0 6pt; page-break-inside:avoid}
+  .pr-qa b{font-size:9.3pt}
+  .pr-qa p{font-size:8.8pt; margin:1pt 0 0}
+}
+
+/* ==================== 10호 추가 컴포넌트 ==================== */
+.brand .logo{background:linear-gradient(135deg,#2dd4bf,#0b6b62)}
+.hero{background:linear-gradient(180deg,#0c2733 0%,#0b1f2a 55%,#07151d 100%)}
+.hero:before{background:
+  radial-gradient(900px 320px at 88% -12%, rgba(45,212,191,.22), transparent 62%),
+  radial-gradient(680px 260px at 6% 108%, rgba(181,138,27,.14), transparent 62%);}
+.hero-split{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:26px; align-items:center}
+.hero-card{background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14); border-radius:16px; padding:16px 17px}
+.hero-card h4{font-size:12px; color:#8fe3d5; font-weight:800; letter-spacing:.04em; margin-bottom:10px}
+.hero-card .hrow{display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px dashed rgba(255,255,255,.13); font-size:12.5px; color:#d7e2ee}
+.hero-card .hrow:last-child{border-bottom:0}
+.hero-card .hrow b{color:#fff; font-weight:700}
+.hero-card .hrow em{font-style:normal; color:#8fe3d5; font-weight:700}
+
+.stage{display:grid; gap:12px}
+.stage-card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:16px 18px; box-shadow:var(--shadow)}
+.stage-top{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.stage-top h3{font-size:15px; letter-spacing:-.02em; display:flex; align-items:center; gap:8px}
+.stage-top .pill{font-size:10.5px; font-weight:800; border-radius:999px; padding:3px 8px; background:var(--teal-l); color:var(--teal-d)}
+.stage-top .sc{font-size:19px; font-weight:800; letter-spacing:-.03em; color:var(--teal-d); font-variant-numeric:tabular-nums}
+.stage-top .sc small{font-size:11px; color:var(--muted); font-weight:600; margin-left:2px}
+.item-row{display:grid; grid-template-columns:minmax(0,1fr) 96px; gap:12px; align-items:center; padding:8px 0; border-bottom:1px dashed #eaecf0}
+.item-row:last-child{border-bottom:0}
+.item-row .in-bar{height:8px; border-radius:99px; background:#eef1f5; overflow:hidden; margin-top:6px}
+.item-row .in-bar i{display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,#14b8a6,#0f766e)}
+.item-row .in-name{font-size:12.5px; font-weight:650; display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.item-row .in-name .assume{font-size:9.5px; color:var(--amber); background:var(--amber-l); border-radius:5px; padding:1px 5px; font-weight:800}
+.item-row .in-sc{text-align:right; font-size:13px; font-weight:800; font-variant-numeric:tabular-nums}
+.item-row .in-sc small{display:block; font-size:10px; color:var(--muted); font-weight:600}
+
+.sub-card{border:1px solid var(--line); border-radius:14px; background:#fff; padding:14px 16px; margin-bottom:9px}
+.sub-card .sh{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+.sub-card .sh h4{font-size:13px; font-weight:700; line-height:1.4; display:flex; gap:7px; align-items:baseline}
+.sub-card .sh h4 .mx{font-size:10.5px; color:var(--teal-d); background:var(--teal-l); border-radius:5px; padding:1px 6px; font-weight:800; flex:none}
+.sub-card .sh .pick{flex:none; min-width:132px}
+.sub-card .sh .pick select{width:100%; padding:7px 9px; border:1px solid var(--line2); border-radius:9px; font-size:12.5px; background:#fff}
+.sub-card .tip{font-size:11.5px; color:var(--sub); margin-top:7px; line-height:1.6}
+.sub-card .fix{font-size:11.5px; color:#0a5b55; background:#f2fbf9; border-left:3px solid #14b8a6; border-radius:0 8px 8px 0; padding:8px 10px; margin-top:8px; line-height:1.6}
+.sub-card.unanswered{border-color:#fedf89; background:#fffdf5}
+
+.lock-wrap{position:relative}
+.lock-veil{position:absolute; inset:0; background:linear-gradient(180deg,rgba(244,246,248,.55),rgba(244,246,248,.94)); border-radius:16px; display:grid; place-items:center; text-align:center; padding:22px; z-index:2}
+.lock-box{background:#fff; border:1px solid var(--line2); border-radius:16px; box-shadow:0 12px 32px rgba(16,24,40,.12); padding:20px 22px; max-width:420px}
+.lock-box .lk{font-size:26px; line-height:1}
+.lock-box h4{font-size:15px; margin-top:8px; letter-spacing:-.02em}
+.lock-box p{font-size:12px; color:var(--sub); margin-top:6px; line-height:1.6}
+.lock-list{display:grid; gap:6px; margin:12px 0 0; text-align:left}
+.lock-list li{list-style:none; font-size:11.5px; color:var(--sub); display:flex; gap:7px; align-items:flex-start}
+.lock-list li:before{content:"🔒"; flex:none; font-size:11px}
+.lock-box .price{margin-top:12px; font-size:12px; color:var(--muted)}
+.lock-box .price b{font-size:17px; color:var(--navy); letter-spacing:-.02em}
+
+.matrix{width:100%; border-collapse:separate; border-spacing:0; font-size:12px}
+.matrix th,.matrix td{border-bottom:1px solid var(--line); padding:9px 8px; text-align:left; vertical-align:top}
+.matrix th{background:#f8fafb; font-size:11px; color:var(--muted); font-weight:700; letter-spacing:.02em}
+.matrix td.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+.matrix tr.hi td{background:#f2fbf9}
+.matrix .sm{font-size:10.5px; color:var(--muted)}
+
+.plan-block{border:1px solid var(--line); border-radius:14px; background:#fff; margin-bottom:10px; overflow:hidden}
+.plan-block .pb-head{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:12px 15px; background:#fbfcfd; border-bottom:1px solid var(--line)}
+.plan-block .pb-head b{font-size:13px}
+.plan-block .pb-head span{font-size:11px; color:var(--muted)}
+.plan-block .pb-body{padding:14px 16px}
+.plan-block pre{margin:0; font-family:inherit; font-size:12.5px; line-height:1.75; white-space:pre-wrap; word-break:keep-all; color:#1b2530}
+
+.qa{border:1px solid var(--line); border-radius:12px; background:#fff; padding:12px 14px; margin-bottom:8px}
+.qa .qh{display:flex; gap:8px; align-items:flex-start}
+.qa .qn{flex:none; width:22px; height:22px; border-radius:7px; background:#eef1f5; color:#475467; display:grid; place-items:center; font-size:10px; font-weight:800; margin-top:1px}
+.qa b{font-size:12.5px; line-height:1.5}
+.qa .qc{font-size:9.5px; color:var(--teal-d); background:var(--teal-l); border-radius:5px; padding:1px 6px; font-weight:800; margin-left:4px; white-space:nowrap}
+.qa ul{margin:7px 0 0; padding-left:15px}
+.qa li{font-size:11.5px; color:var(--sub); line-height:1.6; margin-bottom:2px}
+
+.kpi-strip{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px}
+.kpi{background:#fff; border:1px solid var(--line); border-radius:14px; padding:13px 14px; box-shadow:var(--shadow)}
+.kpi span{font-size:11px; color:var(--muted); display:block}
+.kpi b{display:block; font-size:18px; letter-spacing:-.03em; margin-top:3px; font-variant-numeric:tabular-nums}
+.kpi small{display:block; font-size:10.5px; color:var(--muted); margin-top:2px}
+
+.tabs .tab .lock{font-size:10px}
+.chk{display:flex; gap:9px; align-items:flex-start; padding:9px 0; border-bottom:1px dashed #eaecf0; font-size:12.5px}
+.chk:last-child{border-bottom:0}
+.chk input{width:17px; height:17px; margin-top:1px; accent-color:var(--teal); flex:none}
+.chk b{display:block; font-weight:650}
+.chk small{display:block; color:var(--muted); font-size:10.5px; margin-top:1px; line-height:1.5}
+.chk.on b{color:#0a5b55}
+.chk.on small{color:#475467}
+.small-note{font-size:10.5px; color:var(--muted); line-height:1.6}
+.src{font-size:10px; color:#98a2b3; margin-top:3px}
+.copy-btn{margin-left:auto}
+.divider{height:1px; background:var(--line); margin:16px 0}
+
+@media (max-width:960px){
+  .hero-split{grid-template-columns:1fr}
+  .kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .item-row{grid-template-columns:minmax(0,1fr) 78px}
+  .sub-card .sh{flex-direction:column}
+  .sub-card .sh .pick{width:100%}
+}
+
+/* ---- 10호: 모바일·탭·hero 보정 ---- */
+body.compact .hero{display:none}
+body.compact .tabs-wrap{top:0}
+@media(max-width:640px){
+  .tabs{display:flex; grid-template-columns:none; flex-wrap:nowrap; overflow-x:auto; gap:6px}
+  .tab{flex:0 0 auto; padding:9px 13px; font-size:13px}
+  .hero{padding:18px 0 16px}
+  .hero-card{display:none}
+  .hero p.lead{text-align:left}
+  .hero h1{font-size:23px; line-height:1.25}
+  .hero p.lead{font-size:13px; margin-top:9px}
+  .hero-chips{display:none}
+  .hero-stats{display:none}
+  .kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .kpi b{font-size:16px}
+  .stage-top .sc{font-size:16px}
+  .item-row{grid-template-columns:minmax(0,1fr) 74px; gap:8px}
+  .sub-card{padding:12px 13px}
+  .sub-card .sh .pick{width:100%}
+  .result-head h2{font-size:17px}
+  .matrix th,.matrix td{padding:7px 6px; font-size:11px}
+  .plan-block pre{font-size:12px}
+}
+</style>
+<style>/* public copy: mobile lock-veil flow fix */
+@media(max-width:640px){
+  .lock-veil{position:static;inset:auto;margin-top:-16px;padding:14px 0 0;background:linear-gradient(180deg,rgba(244,246,248,0),rgba(244,246,248,.94) 26%)}
+  .lock-box{max-width:none}
+}
+</style>
+</head>
+<body class="lite">
+
+<header class="site-head">
+  <div class="wrap head-inner">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">위</span>
+      <div>
+        <strong>국공립어린이집 위탁심사 대비팩</strong>
+        <small>무료 체험판 · 1면 맛보기</small>
+      </div>
+    </div>
+    <div class="head-actions">
+      <span class="save-pill" style="border-color:rgba(94,234,212,.4);color:#8fe3d5">무료 체험판</span>
+    </div>
+  </div>
+</header>
+
+<section class="hero" style="padding:26px 0 24px">
+  <div class="wrap">
+    <div class="eyebrow">별표 8의2 개정 2026.11.20. 기준 · 설치 없이 브라우저에서</div>
+    <h1 style="font-size:clamp(23px,3.6vw,32px)">내 점수가 어디서 깎이는지,<br><em>딱 한 면만</em> 먼저 보여드립니다.</h1>
+    <p class="lead" style="max-width:640px">위탁 유형과 세 가지만 넣으면 표준 배점 100점의 구조와, 지금 바로 걸리는 위험 신호 3개를 계산합니다. 세부항목 역산·운영계획서 초안·예산 점검·면접 60문은 정식판에서 열립니다.</p>
+  </div>
+</section>
+
+<main class="wrap" style="padding-top:22px">
+  <div class="grid-2 wide">
+    <div class="card form-card">
+      <div class="form-head"><div><h2>3가지만 넣어 보세요</h2><p>저장되지 않습니다. 부담 없이 눌러 보십시오.</p></div></div>
+      <div class="form-body">
+        <div class="form-sec">
+          <h3>심사 유형</h3>
+          <div class="chips" id="liteMode">
+            <label class="fchip on" data-mode="new">신규 위탁</label>
+            <label class="fchip" data-mode="renew">재위탁</label>
+          </div>
+        </div>
+        <div class="form-sec">
+          <h3>기본 정보</h3>
+          <div class="fields one">
+            <label class="field"><span>정원</span><span class="input-wrap"><input type="number" id="lCap" min="0" max="300" value="60"><em>명</em></span></label>
+            <label class="field"><span>원장 내정자 경력</span><span class="input-wrap"><input type="number" id="lYears" min="0" max="45" value="6"><em>년</em></span></label>
+            <label class="field"><span>순자산 (자산 − 부채)</span><span class="input-wrap"><input type="number" id="lAsset" min="0" max="500" step="0.1" value="2.4"><em>억</em></span></label>
+          </div>
+          <label class="check"><input type="checkbox" id="lCorp" checked><span>법인·단체입니다 (재정능력 기준 5억/3억)</span></label>
+        </div>
+        <div class="form-actions">
+          <button class="btn btn-primary" id="lGo" type="button">배점 맛보기</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="kpi-strip" id="lKpi" style="grid-template-columns:repeat(2,minmax(0,1fr))"></div>
+
+      <div class="card card-pad" style="margin-top:14px">
+        <div class="sec-title"><h3>표준 배점 100점 배분</h3><span class="sub" id="lModeName">신규 위탁</span></div>
+        <div id="lBars"></div>
+      </div>
+
+      <div class="card card-pad" style="margin-top:14px">
+        <div class="sec-title"><h3>지금 걸리는 위험 신호 3</h3><span class="sub">입력값 기준</span></div>
+        <div class="warn-list" id="lRisks"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lock-wrap" style="margin-top:18px">
+    <div class="card card-pad" style="filter:blur(1.2px);opacity:.55;pointer-events:none">
+      <div class="sec-title"><h3>세부항목 자가점검 (신규 10 · 재위탁 12)</h3><span class="sub">정식판</span></div>
+      <div class="sub-card"><div class="sh"><h4><span class="mx">20점</span> 보육사업 계획(표준보육과정·법령 활동·취약보육)</h4></div><div class="tip">표준보육과정에 근거한 연간·월간·주간 계획, 취약보육 2종 운영계획이 한 흐름으로 연결되는지 봅니다.</div></div>
+      <div class="sub-card"><div class="sh"><h4><span class="mx">10점</span> 운영·관리·평가·안전 계획</h4></div><div class="tip">보육프로그램, 교직원 교육·연수, 회계·노무관리 지원, 평가계획의 구체성과 이행가능성을 봅니다.</div></div>
+      <div class="sub-card"><div class="sh"><h4><span class="mx">15점</span> 원장 내정자의 전문성·운영의지(소견발표)</h4></div><div class="tip">운영의 전문지식, 열의와 태도, 향후 발전계획을 소견발표로 종합평가합니다.</div></div>
+    </div>
+    <div class="lock-veil">
+      <div class="lock-box">
+        <div class="lk">🔒</div>
+        <h4>여기부터는 정식판입니다</h4>
+        <p>체험판은 배점 구조와 위험 신호까지만 보여드립니다. 정식판에서 아래가 열립니다.</p>
+        <ul class="lock-list">
+          <li>세부항목 10·12개 자가점검 + 총점·기준선 판정</li>
+          <li>지자체 배점 재구성(서류 35+면접 65 등) 환산</li>
+          <li>목표 점수까지 배점 역산 시뮬레이터</li>
+          <li>운영계획서 5대 영역 초안(복사 가능)</li>
+          <li>예산·인력 점검(2026 보육료 단가·법정 배치)</li>
+          <li>PT 5분 대본 + 예상질문 60문</li>
+          <li>제출서류·일정·감점 함정 체크리스트</li>
+          <li>엑셀 워크북(10시트) + 전략가이드 PDF</li>
+        </ul>
+        <div class="price">정식판 <b>199,000원</b> · 크몽에서 ‘국공립어린이집 위탁심사’로 검색</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="small-note" style="margin:18px 0 40px">본 체험판은 「영유아보육법 시행규칙」 별표 8의2(개정 2026.11.20.)의 표준 배점만 사용합니다. 심사 결과는 지방자치단체가 결정하며, 어떤 도구도 결과를 보장하지 않습니다. 기준일 2026.12.10.</p>
+</main>
+
+<script>window.DAY = {"META":{"version":"1.0","baseDate":"2026-12-10","baseLabel":"2026. 12. 10. 기준","lawEdge":"별표 8의2 <개정 2026. 11. 20.>","lawChanged":"2025. 11. 24. 개정(위탁기간 5년 미만 조정 단서) → 2026. 11. 20. 개정(시간제보육 추가)","gosi":"교육부고시 제2024-13호 (2024. 6. 27. 시행)","count":6774,"countLabel":"전국 국공립어린이집 6,774개소 (2026. 1. 31. 기준, 보육통합정보시스템)"},"CITE":{"b8_2":"영유아보육법 시행규칙 별표 8의2 (개정 2026.11.20.)","g1":"교육부고시 제2024-13호 별표 1 (신규)","g2":"교육부고시 제2024-13호 별표 2 (재위탁)","b2":"영유아보육법 시행규칙 별표 2 (배치기준)","b8":"영유아보육법 시행규칙 별표 8 (운영기준)"},"CATS":{"plan":{"key":"plan","name":"어린이집 운영계획","short":"운영계획"},"expert":{"key":"expert","name":"대표 및 원장의 전문성","short":"전문성"},"record":{"key":"record","name":"운영체의 운영실적","short":"운영실적"},"trust":{"key":"trust","name":"운영체의 공신력","short":"공신력"},"finance":{"key":"finance","name":"운영체의 재정능력","short":"재정"}},"NEW":{"key":"new","name":"신규 위탁","total":100,"cutoff":70,"cats":{"plan":{"max":40,"subs":[{"key":"plan1","name":"보육사업 계획(표준보육과정·법령 활동·취약보육)","max":20,"opts":[{"l":"우수","s":20},{"l":"보통","s":16},{"l":"미흡","s":12}]},{"key":"plan2","name":"운영·관리·평가·안전 계획","max":10,"opts":[{"l":"우수","s":10},{"l":"보통","s":8},{"l":"미흡","s":6}]},{"key":"plan3","name":"예산의 적절성(세입·세출)","max":10,"opts":[{"l":"우수","s":10},{"l":"보통","s":8},{"l":"미흡","s":6}]}]},"expert":{"max":35,"subs":[{"key":"exp1","name":"원장 내정자의 전문성·운영의지·발전계획(소견발표)","max":15,"opts":[{"l":"우수","s":15},{"l":"보통","s":12},{"l":"미흡","s":9}]},{"key":"exp2","name":"보육 관련 법령 이해 수준 및 공모사업 수상 실적","max":10,"opts":[{"l":"우수","s":10},{"l":"보통","s":8},{"l":"미흡","s":6}]},{"key":"exp3","name":"보육 등 아동복지 업무 경력(정량)","max":10,"opts":[{"l":"10년 이상","s":10},{"l":"7년 이상~10년 미만","s":7},{"l":"5년 이상~7년 미만","s":5},{"l":"3년 이상~5년 미만","s":3},{"l":"3년 미만","s":1}]}]},"record":{"max":10,"subs":[{"key":"rec1","name":"복지·보육 관련 사업 운영실적","max":5,"opts":[{"l":"우수","s":5},{"l":"보통","s":4},{"l":"미흡","s":3}]},{"key":"rec2","name":"지역사회 기여도","max":5,"opts":[{"l":"우수","s":5},{"l":"보통","s":4},{"l":"미흡","s":3}]}]},"trust":{"max":10,"subs":[{"key":"tru1","name":"도덕적·법적 건전성(지도점검·민원 처리)","max":10,"opts":[{"l":"우수","s":10},{"l":"보통","s":8},{"l":"미흡","s":6}]}]},"finance":{"max":5,"subs":[{"key":"fin","name":"자산 및 부채 현황(정량)","max":5,"opts":[{"l":"최고","s":5},{"l":"중간","s":4},{"l":"낮음","s":3}]}]}}},"RENEW":{"key":"renew","name":"재위탁","total":100,"cutoff":70,"cats":{"plan":{"max":25,"subs":[{"key":"plan1","name":"보육사업 계획(표준보육과정·법령 활동·취약보육)","max":10,"opts":[{"l":"우수","s":10},{"l":"보통","s":8},{"l":"미흡","s":6}]},{"key":"plan2","name":"운영·관리·평가 계획","max":10,"opts":[{"l":"우수","s":10},{"l":"보통","s":8},{"l":"미흡","s":6}]},{"key":"plan3","name":"예산의 적절성","max":5,"opts":[{"l":"우수","s":5},{"l":"보통","s":4},{"l":"미흡","s":3}]}]},"expert":{"max":30,"subs":[{"key":"exp1","name":"운영체(원장 내정자)의 운영 전문성과 운영 의지","max":10,"opts":[{"l":"우수","s":10},{"l":"보통","s":8},{"l":"미흡","s":6}]},{"key":"exp2","name":"보육 관련 법령 이해 수준 및 공모사업 수상 실적","max":10,"opts":[{"l":"우수","s":10},{"l":"보통","s":8},{"l":"미흡","s":6}]},{"key":"exp3","name":"보육 등 아동복지 업무 경력(정량)","max":10,"opts":[{"l":"10년 이상","s":10},{"l":"7년 이상~10년 미만","s":7},{"l":"5년 이상~7년 미만","s":5},{"l":"3년 이상~5년 미만","s":3},{"l":"3년 미만","s":1}]}]},"record":{"max":30,"subs":[{"key":"rec1","name":"시설운영 관리(운영위원회·자체평가·입소우선순위)","max":8,"opts":[{"l":"우수 상한","s":8},{"l":"우수 하한","s":7},{"l":"보통 상한","s":6},{"l":"보통 하한","s":5},{"l":"미흡 상한","s":4},{"l":"미흡 하한","s":3}]},{"key":"rec1b","name":"열린어린이집 지정 운영 실적","max":2,"opts":[{"l":"있음","s":2},{"l":"없음","s":0}]},{"key":"rec2","name":"보육사업 계획 대비 이행 실적","max":10,"opts":[{"l":"우수 상한","s":10},{"l":"우수 하한","s":9},{"l":"보통 상한","s":8},{"l":"보통 하한","s":7},{"l":"미흡 상한","s":6},{"l":"미흡 하한","s":4}]},{"key":"rec3","name":"회계관리의 적정성","max":10,"opts":[{"l":"우수 상한","s":10},{"l":"우수 하한","s":9},{"l":"보통 상한","s":8},{"l":"보통 하한","s":7},{"l":"미흡 상한","s":6},{"l":"미흡 하한","s":4}]}]},"trust":{"max":10,"subs":[{"key":"tru1","name":"도덕적·법적 건전성과 약정사항 이행","max":10,"opts":[{"l":"우수","s":10},{"l":"보통","s":8},{"l":"미흡","s":6}]}]},"finance":{"max":5,"subs":[{"key":"fin","name":"자산 및 부채 현황(정량)","max":5,"opts":[{"l":"최고","s":5},{"l":"중간","s":4},{"l":"낮음","s":3}]}]}}}};
+</script>
+<script>/* ============================================================================
+   DAYCARE CONSIGNMENT PACK — 계산 엔진 (DOM 비의존 / quickjs 검증용)
+   ============================================================================ */
+window.DAYENGINE = (function () {
+  "use strict";
+  var D = window.DAY;
+
+  function mode(key) { return key === "renew" ? D.RENEW : D.NEW; }
+
+  function allSubs(m) {
+    var out = [];
+    Object.keys(m.cats).forEach(function (ck) {
+      m.cats[ck].subs.forEach(function (s) { out.push({ cat: ck, sub: s }); });
+    });
+    return out;
+  }
+
+  function subMax(m, key) {
+    var f = allSubs(m).filter(function (x) { return x.sub.key === key; })[0];
+    return f ? f.sub.max : 0;
+  }
+
+  function hasFlag(s) { return s.opts && s.opts.length > 0; }
+
+  function yearsScore(y) {
+    y = Number(y || 0);
+    if (y >= 10) return 10;
+    if (y >= 7) return 7;
+    if (y >= 5) return 5;
+    if (y >= 3) return 3;
+    return 1;
+  }
+
+  function finScore(input) {
+    var net = Number(input.asset || 0) - Number(input.debt || 0);
+    var corp = /법인|조합/.test(String(input.orgType || ""));
+    var hi = corp ? 5 : 2;
+    var mid = corp ? 3 : 1;
+    if (!corp) hi = 2;
+    if (!corp) mid = 1;
+    if (corp) { hi = 5; mid = 3; }
+    if (net >= hi) return 5;
+    if (net >= mid) return 4;
+    return 3;
+  }
+
+  /* --------------------------------------------------------------- 자가 채점 */
+  function calc(input) {
+    var m = mode(input.mode);
+    var subsInput = input.subs || {};
+    var auto = { exp3: yearsScore(input.expYears), fin: finScore(input) };
+    if (input.mode === "renew") auto.rec1b = input.openFlag ? 2 : 0;
+    var cats = {};
+    var rows = [];
+
+    Object.keys(m.cats).forEach(function (ck) {
+      cats[ck] = { key: ck, name: D.CATS[ck].name, max: m.cats[ck].max, earned: 0, unanswered: 0, subs: [] };
+    });
+
+    allSubs(m).forEach(function (x) {
+      var s = x.sub;
+      var isAuto = (auto[s.key] !== undefined);
+      var raw = isAuto ? auto[s.key] : subsInput[s.key];
+      var val = (raw === undefined || raw === null || raw === "") ? null : Number(raw);
+      var unanswered = (val === null) && !isAuto;
+      if (val === null) val = 0;
+
+      /* 특수 규칙 */
+      if (s.key === "rec1" && m.key === "new" && input.recordFull) val = 0; // 아래에서 cat 처리
+      if (s.key === "rec1b" && !input.openFlag) val = 0;
+
+      cats[x.cat].earned += val;
+      if (unanswered) cats[x.cat].unanswered++;
+      cats[x.cat].subs.push({ key: s.key, name: s.name, max: s.max, score: val, unanswered: unanswered, auto: isAuto, tip: s.tip, fix: s.fix, opts: s.opts });
+      rows.push({ cat: x.cat, key: s.key, name: s.name, max: s.max, score: val, unanswered: unanswered, auto: isAuto });
+    });
+
+    /* 신규 운영실적 특례: 국가·지자체 설립 비영리법인·사회적협동조합은 10점 부여 */
+    var recordNote = "";
+    if (m.key === "new" && input.recordFull) {
+      cats.record.earned = cats.record.max;
+      cats.record.subs.forEach(function (s) { s.score = s.max; s.unanswered = false; });
+      recordNote = "국가·지자체 설립 비영리법인·사회적협동조합 특례(운영실적 10점 부여) 적용";
+    }
+
+    /* 공신력 안전 감점(신규 별표 1) */
+    var safety = 0;
+    if (m.key === "new" && input.safetyFlags && input.safetyFlags.length) {
+      safety = Math.max(-10, -2 * input.safetyFlags.length);
+      cats.trust.earned += safety;
+      if (cats.trust.earned < 0) { safety -= cats.trust.earned; cats.trust.earned = 0; }
+      cats.trust.adjust = safety;
+    }
+    /* 재위탁 열린어린이집 2점이 시설운영관리와 합산 10점을 넘지 않게 */
+    if (m.key === "renew") {
+      var r1 = cats.record.subs.filter(function (s) { return s.key === "rec1"; })[0];
+      var r1b = cats.record.subs.filter(function (s) { return s.key === "rec1b"; })[0];
+      var over = (r1.score + r1b.score) - 10;
+      if (over > 0) { r1b.score -= over; cats.record.earned -= over; }
+    }
+
+    var total = 0;
+    Object.keys(cats).forEach(function (k) { total += cats[k].earned; });
+    total = Math.round(total * 100) / 100;
+
+    var unansweredAll = rows.filter(function (r) { return r.unanswered; }).length;
+    var confirmed = total;
+    var projected = total; /* 미입력은 0으로 계산 → 보수적 */
+
+    var cutoff = input.cutoff || m.cutoff;
+    var verdict, verdictClass;
+    if (unansweredAll > 0 && total < cutoff) { verdict = "미입력 " + unansweredAll + "개 — 입력 후 판정"; verdictClass = "warn"; }
+    else if (total >= cutoff + 5) { verdict = "기준선 이상"; verdictClass = "ok"; }
+    else if (total >= cutoff) { verdict = "기준선 턱걸이"; verdictClass = "warn"; }
+    else { verdict = "기준선 미달"; verdictClass = "bad"; }
+
+    /* 취약 항목(상승 여력) 정렬 */
+    var gaps = rows.map(function (r) {
+      return { key: r.key, name: r.name, cat: r.cat, score: r.score, max: r.max, gap: r.max - r.score };
+    }).sort(function (a, b) { return b.gap - a.gap; });
+
+    /* 배점 프로파일 계산 */
+    var prof = getProfile(input.profileId, input.mode);
+    var profile = calcProfile(input, prof, cats);
+
+    /* 위험 신호 */
+    var st1 = profile.stages[0];
+    var risks = risksOf(input, {
+      total: total, cats: cats,
+      catRatio: { plan: (m.cats.plan.max) / 100 },
+      stage1Score: st1.earned,
+      stage1Max: st1.max,
+      stage1Ratio: st1.max > 0 ? st1.earned / st1.max : undefined
+    });
+
+    return {
+      mode: m.key, modeName: m.name,
+      cats: cats, rows: rows, total: total,
+      cutoff: cutoff, verdict: verdict, verdictClass: verdictClass,
+      unanswered: unansweredAll, gains: gaps, profile: profile, risks: risks,
+      safety: safety, recordNote: recordNote
+    };
+  }
+
+  /* ---------------------------------------------------------- 배점 프로파일 계산 */
+  function getProfile(id, modeKey) {
+    var list = D.PROFILES.filter(function (p) {
+      return p.id === id && (p.mode === "both" || p.mode === modeKey);
+    });
+    if (list.length) return list[0];
+    return D.PROFILES[0];
+  }
+
+  function catScore(cats, ck) { return cats[ck] ? cats[ck].earned : 0; }
+  function catMaxOf(m, ck) { return m.cats[ck] ? m.cats[ck].max : 0; }
+
+  function calcProfile(input, prof, cats) {
+    var m = mode(input.mode);
+    var custom = input.customWeights || null;
+    var stages = prof.stages.map(function (st, si) {
+      var items = st.items.filter(function (it) {
+        return true;
+      }).map(function (it) {
+        var max = it.max;
+        if (prof.id === "std") {
+          max = input.mode === "renew" ? (it.renewMax || it.max) : (it.newMax || it.max);
+        }
+        if (prof.id === "custom" && custom && custom[it.cat] !== undefined) max = Number(custom[it.cat]);
+        var score = 0;
+        if (it.parts) {
+          it.parts.forEach(function (p) {
+            var sm = subMax(m, p.sub);
+            var sc = 0;
+            Object.keys(cats).forEach(function (ck) {
+              cats[ck].subs.forEach(function (s) { if (s.key === p.sub) sc = s.score; });
+            });
+            score += sm > 0 ? (sc * p.max / sm) : 0;
+          });
+        } else if (it.cat) {
+          var cm = catMaxOf(m, it.cat);
+          score = cm > 0 ? catScore(cats, it.cat) * (max / cm) : 0;
+        }
+        if (it.adj && cats[it.adj] && cats[it.adj].adjust) {
+          var am = catMaxOf(m, it.adj);
+          score += am > 0 ? cats[it.adj].adjust * (max / am) : 0;
+        }
+        if (prof.id === "std") score = catScore(cats, it.cat);
+        return { label: it.label, max: max, score: Math.round(score * 100) / 100, assume: !!it.assume };
+      });
+      var earned = 0, max = 0;
+      items.forEach(function (i) { earned += i.score; max += i.max; });
+      return { name: st.name, total: st.total, earned: Math.round(earned * 100) / 100, max: max, items: items };
+    });
+    var total = 0;
+    stages.forEach(function (s) { total += s.earned; });
+    /* 1차 서류 기준선: 4~5배수 → 안내용(배점의 70% 가정하지 않고, 공고에 기준 있으면 반영) */
+    if (stages.length > 1) {
+      stages[0].cut = null; /* 공고별 상이: UI에서 안내 */
+    }
+    return {
+      id: prof.id, name: prof.name, note: prof.note, source: prof.source || "",
+      cutoff: prof.cutoff, stages: stages, total: Math.round(total * 100) / 100
+    };
+  }
+
+  /* ------------------------------------------------------------------ 위험 신호 */
+  function risksOf(input, extra) {
+    var out = [];
+    D.RISK_LIB.forEach(function (r) {
+      var hit = false;
+      try { hit = r.test(input, extra); } catch (e) { hit = false; }
+      if (hit) out.push({ key: r.key, name: r.name, msg: r.msg, fix: r.fix });
+    });
+    return out;
+  }
+
+  /* ------------------------------------------------------------------ 인력 계산 */
+  function staff(input) {
+    var ages = input.ages || {};
+    var need = {};
+    var teacher = 0;
+    D.STAFF_RATIOS.forEach(function (r) {
+      var n = Number(ages[r.key] || 0);
+      var c = n > 0 ? Math.ceil(n / r.ratio) : 0;
+      need[r.key] = { label: r.label, n: n, ratio: r.ratio, teachers: c };
+      teacher += c;
+    });
+    var total = 0;
+    Object.keys(ages).forEach(function (k) { total += Number(ages[k] || 0); });
+
+    var director = total > 0 ? 1 : 0;
+    var nurse = total >= 100 ? 1 : 0;
+    var nutrition = total >= 100 ? 1 : 0;
+    var cook = total < 40 ? 0 : 1 + Math.max(0, Math.ceil((total - 80) / 80));
+    if (total > 0 && total < 40) cook = 0;
+
+    var ext = input.extend || { u3: 0, o3: 0, dis: 0 };
+    var extendTeachers = Math.ceil(Number(ext.u3 || 0) / 5) + Math.ceil(Number(ext.o3 || 0) / 15) + Math.ceil(Number(ext.dis || 0) / 3);
+
+    return {
+      total: total,
+      byAge: need,
+      teacher: teacher,
+      teacherExtend: extendTeachers,
+      director: director, nurse: nurse, nutrition: nutrition, cook: cook,
+      headcount: director + teacher + extendTeachers + nurse + nutrition + cook
+    };
+  }
+
+  /* ------------------------------------------------------------------ 예산 계산 */
+  function budget(input) {
+    var ages = input.ages || {};
+    var lines = [];
+    var revenueFee = 0;
+    D.FEES.forEach(function (f) {
+      var n = Number(ages[f.key] || 0);
+      if (n > 0) {
+        var y = n * f.fee * 12;
+        revenueFee += y;
+        lines.push({ age: f.age, n: n, fee: f.fee, year: y });
+      }
+    });
+    var subsidy = Number(input.subsidy || 0);
+    var other = Number(input.otherIncome || 0);
+    var revenue = revenueFee + subsidy + other;
+
+    var st = staff(input);
+    var sal = input.salary || {};
+    var payroll = [
+      { key: "director", label: "원장", n: st.director, month: num(sal.director, 3200000) },
+      { key: "teacher", label: "보육교사", n: st.teacher, month: num(sal.teacher, 2450000) },
+      { key: "extend", label: "연장보육 교사", n: st.teacherExtend, month: num(sal.teacher, 2450000) },
+      { key: "nurse", label: "간호사", n: st.nurse, month: num(sal.nurse, 2700000) },
+      { key: "nutrition", label: "영양사", n: st.nutrition, month: num(sal.nutrition, 2600000) },
+      { key: "cook", label: "조리원", n: st.cook, month: num(sal.cook, 2150000) }
+    ].filter(function (p) { return p.n > 0; });
+    var payrollYear = 0;
+    payroll.forEach(function (p) { p.year = p.n * p.month * 12; payrollYear += p.year; });
+
+    var insRate = input.insRate === undefined ? 0.185 : Number(input.insRate);
+    var insYear = Math.round(payrollYear * insRate);
+    var expense = {
+      payroll: payrollYear, insurance: insYear,
+      meal: Number(input.meal || Math.round(st.total * 75000 * 12)),
+      material: Number(input.material || Math.round(revenue * 0.03)),
+      manage: Number(input.manage || Math.round(revenue * 0.08)),
+      facility: Number(input.facility || 0),
+      reserve: Number(input.reserve || Math.round(revenue * 0.01))
+    };
+    var expenseTotal = 0;
+    Object.keys(expense).forEach(function (k) { expenseTotal += expense[k]; });
+    var balance = revenue - expenseTotal;
+    var laborRatio = revenue > 0 ? (expense.payroll + expense.insurance) / revenue : 0;
+
+    var flags = [];
+    if (revenueFee === 0) flags.push({ level: "bad", msg: "보육료 수입이 0입니다. 연령별 정원을 입력하면 2026년 단가로 자동 계산됩니다." });
+    if (subsidy === 0) flags.push({ level: "warn", msg: "보조금 수입이 0입니다. 국공립은 인건비 지원·운영비 지원이 수입의 큰 부분입니다. 공고·보육사업안내로 확인해 입력하십시오." });
+    if (laborRatio > 0.85) flags.push({ level: "bad", msg: "인건비(4대보험·퇴직 포함) 비율이 " + pct(laborRatio) + "입니다. 85%를 넘으면 운영계획의 '예산 적절성'이 흔들립니다." });
+    else if (laborRatio > 0.78) flags.push({ level: "warn", msg: "인건비 비율이 " + pct(laborRatio) + "입니다. 법정 최소 배치로 다시 계산해 여유를 확인하십시오." });
+    if (expense.reserve === 0) flags.push({ level: "warn", msg: "예비비가 0입니다. 예비비·재산조성비 항목이 없으면 예산이 미완성으로 보입니다." });
+    if (balance < 0) flags.push({ level: "bad", msg: "세출이 세입보다 " + Math.abs(balance).toLocaleString() + "원 많습니다. 부족분 충당 계획(법인 전입금·자체 부담)을 예산서에 적으십시오." });
+    if (expense.meal === 0) flags.push({ level: "warn", msg: "급식비가 0입니다. 정원 기준으로 산출하십시오." });
+
+    return {
+      revenue: revenue, revenueFee: revenueFee, subsidy: subsidy, other: other,
+      feeLines: lines, payroll: payroll, payrollYear: payrollYear, insRate: insRate,
+      expense: expense, expenseTotal: expenseTotal, balance: balance,
+      laborRatio: laborRatio, staff: st, flags: flags
+    };
+  }
+
+  function num(v, d) { var n = Number(v); return isFinite(n) && n > 0 ? n : d; }
+  function pct(v) { return Math.round(v * 1000) / 10 + "%"; }
+
+  /* ------------------------------------------------------------------ D-day */
+  function dday(target, base) {
+    if (!target) return null;
+    var t = new Date(target + "T00:00:00");
+    var b = new Date((base || D.META.baseDate) + "T00:00:00");
+    if (isNaN(t.getTime())) return null;
+    return Math.round((t - b) / 86400000);
+  }
+
+  /* ------------------------------------------------------- 목표 점수 역산 시뮬레이터 */
+  function simulate(input, target) {
+    var res = calc(input);
+    var need = Math.max(0, Number(target || 0) - res.total);
+    if (need <= 0) {
+      return { already: true, need: 0, picks: [], result: res.total, target: Number(target) };
+    }
+    var cands = res.rows.slice().sort(function (a, b) {
+      if (b.max - b.score !== a.max - a.score) return (b.max - b.score) - (a.max - a.score);
+      return b.max - a.max;
+    });
+    var picks = [], got = 0;
+    for (var i = 0; i < cands.length && got < need; i++) {
+      var c = cands[i];
+      var gap = c.max - c.score;
+      if (gap <= 0) continue;
+      var add = Math.min(gap, need - got);
+      picks.push({ key: c.key, name: c.name, cat: D.CATS[c.cat].short, from: c.score, to: c.score + add, add: add });
+      got += add;
+    }
+    return { already: false, need: Math.round(need * 100) / 100, picks: picks, result: Math.round((res.total + got) * 100) / 100, target: Number(target), reachable: got >= need - 0.001 };
+  }
+
+  return {
+    mode: mode, allSubs: allSubs, subMax: subMax, calc: calc,
+    getProfile: getProfile, calcProfile: calcProfile, staff: staff,
+    budget: budget, dday: dday, simulate: simulate, pct: pct,
+    yearsScore: yearsScore, finScore: finScore
+  };
+})();
+</script>
+<script>/* ============================================================================
+   DAYCARE CONSIGNMENT PACK — LITE (1면 맛보기)
+   ============================================================================ */
+(function () {
+  "use strict";
+  var D = window.DAY, E = window.DAYENGINE;
+  var mode = "new";
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s === undefined ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  function state() {
+    return {
+      mode: mode,
+      capacity: Number($("lCap").value || 0),
+      years: Number($("lYears").value || 0),
+      asset: Number($("lAsset").value || 0),
+      debt: 0,
+      orgType: $("lCorp").checked ? "사회복지법인" : "개인"
+    };
+  }
+
+  function render() {
+    var s = state();
+    var m = E.mode(mode);
+    $("lModeName").textContent = m.name;
+    document.querySelectorAll("#liteMode .fchip").forEach(function (c) {
+      c.classList.toggle("on", c.dataset.mode === mode);
+    });
+
+    var exp = E.yearsScore(s.years);
+    var fin = E.finScore(s);
+
+    $("lKpi").innerHTML =
+      '<div class="kpi"><span>경력 정량 배점</span><b style="color:#0a5b55">' + exp + '</b><small>/ 10점 · ' + s.years + "년</small></div>" +
+      '<div class="kpi"><span>재정 정량 배점</span><b style="color:#0a5b55">' + fin + '</b><small>/ 5점 · 순자산 ' + (Math.round(s.asset * 10) / 10) + "억</small></div>";
+
+    var cats = [
+      { k: "plan", p: m.cats.plan.max, note: "운영계획서·PT" },
+      { k: "expert", p: m.cats.expert.max, note: "이 중 경력 " + exp + "점 확정" },
+      { k: "record", p: m.cats.record.max, note: mode === "new" ? "사업 실적·기여" : "5년 실적 30점" },
+      { k: "trust", p: m.cats.trust.max, note: "지도점검·민원" },
+      { k: "finance", p: m.cats.finance.max, note: "이 중 " + fin + "점 확정" }
+    ];
+    $("lBars").innerHTML = cats.map(function (c) {
+      return '<div class="item-row"><div><div class="in-name">' + esc(D.CATS[c.k].name) + ' <span class="assume" style="background:#eef1f5;color:#475467">' + esc(c.note) + '</span></div><div class="in-bar"><i style="width:' + c.p + '%"></i></div></div><div class="in-sc">' + c.p + '<small>/ 100점 중</small></div></div>';
+    }).join("") +
+      '<p class="small-note" style="margin-top:8px">합격선은 위원별 최고·최저를 제외한 평균 70점 이상입니다(별표 8의2 제3호). 동점이면 운영계획 → 전문성 → 운영실적 순입니다.</p>';
+
+    var risks = [];
+    if (s.years < 5) risks.push({ t: "경력 정량 배점이 낮습니다", d: "원장 경력 " + s.years + "년은 전문성 10점 항목에서 " + exp + "점입니다. 5년 미만이면 운영계획·소견발표에서 만회해야 합니다." });
+    if (s.asset < (s.orgType === "개인" ? 1 : 3)) risks.push({ t: "재정능력이 하한입니다", d: "순자산 " + s.asset + "억은 재정능력 " + fin + "점입니다. 부채를 뺀 순자산과 증빙(공시지가·잔액증명)을 먼저 확인하십시오." });
+    if (s.capacity > 0 && s.capacity <= 30) risks.push({ t: "소규모 정원의 예산 위험", d: "정원 " + s.capacity + "명은 인건비 비중이 80%를 넘기 쉽습니다. 예산의 적절성 항목에서 감점 요인이 됩니다." });
+    if (mode === "renew" && s.years < 10) risks.push({ t: "재위탁은 실적이 30점", d: "운영실적이 30점으로 가장 큰 단일 항목입니다. 계획 대비 이행표가 없으면 10점 항목이 비어 보입니다." });
+    var filler = [
+      { t: "공고문 배점부터 대조하십시오", d: "같은 법인데도 지자체가 서류 35+면접 65, 서류 30+면접 70처럼 배점을 다시 짭니다. 내 점수는 공고의 배점에 다시 담아야 의미가 있습니다." },
+      { t: "취약보육 2종이 전제입니다", d: "별표 8의2 제1호마목은 취약보육·시간제보육 중 2가지 이상 실시를 원칙으로 둡니다. 계획서에 2종이 없으면 운영계획이 비어 보입니다." },
+      { t: "70점 미만이면 전원 재공모", d: "경쟁자가 없어도 70점을 넘지 못하면 위탁체를 정하지 않고 다시 공고합니다. '지원자가 나뿐'은 안전이 아닙니다." }
+    ];
+    while (risks.length < 3) risks.push(filler[risks.length % filler.length]);
+
+    $("lRisks").innerHTML = risks.slice(0, 3).map(function (r) {
+      return '<div class="warn info"><div><b>' + esc(r.t) + "</b><br>" + esc(r.d) + "</div></div>";
+    }).join("");
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("#liteMode .fchip").forEach(function (c) {
+      c.addEventListener("click", function () { mode = c.dataset.mode; render(); });
+    });
+    ["lCap", "lYears", "lAsset"].forEach(function (id) { $(id).addEventListener("input", render); });
+    $("lCorp").addEventListener("change", render);
+    $("lGo").addEventListener("click", function () {
+      render();
+      document.querySelector(".lock-wrap").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+    render();
+  });
+})();
+</script>
+</body>
+</html>

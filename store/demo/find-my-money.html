@@ -1,0 +1,1346 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>내 돈 찾기 무료 체험판 — 임금체불·전세보증금 지연이자 계산기</title>
+<meta name="description" content="임금체불·전세보증금 지연이자 계산 + 내용증명·지급명령·진정서 30초 자동완성. 설치 없이 브라우저에서 실행, 입력값은 저장·전송되지 않습니다.">
+<style>:root{
+  --ink:#101828; --sub:#475467; --muted:#667085;
+  --navy:#12233a; --navy2:#1b3555; --teal:#0f766e; --teal-d:#0b5c55;
+  --teal-50:#ecfdf5; --amber:#b45309; --amber-50:#fffbeb; --red:#b42318; --red-50:#fef3f2;
+  --line:#e4e7ec; --bg:#f4f6f9; --card:#ffffff;
+  --radius:16px; --shadow:0 1px 2px rgba(16,24,40,.05),0 8px 24px -12px rgba(16,24,40,.18);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+  font-size:16px; line-height:1.6; -webkit-text-size-adjust:100%;
+  padding-bottom:40px;
+}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+
+/* ── 헤더 ── */
+header.hd{
+  background:linear-gradient(160deg,#0e1c2e 0%,#152c47 55%,#0f3f3a 100%);
+  color:#fff;padding:22px 0 18px;
+}
+.hd-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.logo{font-size:23px;font-weight:800;letter-spacing:-.5px}
+.badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25)}
+.badge.paid{background:#fde68a;color:#7c2d12;border-color:#fde68a}
+.hd p{margin:8px 0 0;font-size:14px;color:#c9d6e6;line-height:1.55}
+.hd p b{color:#fff;font-weight:700}
+.hd .warnline{
+  margin-top:12px;font-size:12.5px;color:#ffe4c7;background:rgba(180,83,9,.22);
+  border:1px solid rgba(253,230,138,.35);border-radius:10px;padding:8px 10px;line-height:1.5
+}
+
+/* ── 탭 ── */
+nav.tabs{
+  position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);
+  backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line);
+}
+.tabs-in{display:flex;max-width:880px;margin:0 auto;padding:8px 16px;gap:6px}
+.tab-btn{
+  flex:1;border:0;background:transparent;padding:10px 6px;border-radius:10px;
+  font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;gap:6px
+}
+.tab-btn span.n{font-size:11px;font-weight:800;background:#eef2f7;color:#5b6b80;border-radius:6px;padding:1px 5px}
+.tab-btn.on{background:var(--navy);color:#fff}
+.tab-btn.on span.n{background:rgba(255,255,255,.2);color:#fff}
+
+main{padding-top:16px}
+.tab-panel{display:none}
+.tab-panel.on{display:block}
+
+/* ── 카드 ── */
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin-bottom:14px;box-shadow:var(--shadow)
+}
+.card h2{margin:0 0 4px;font-size:16px;font-weight:800;letter-spacing:-.2px}
+.card .desc{margin:0 0 14px;font-size:12.5px;color:var(--muted);line-height:1.5}
+
+/* ── 유형 선택 ── */
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.case{
+  border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px;
+  text-align:left;cursor:pointer;font-family:inherit;transition:.15s;position:relative
+}
+.case .ic{font-size:19px;line-height:1}
+.case .t{display:block;font-size:14px;font-weight:800;margin-top:6px;color:var(--ink);letter-spacing:-.2px}
+.case .s{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.case.on{border-color:var(--teal);background:var(--teal-50);box-shadow:0 0 0 3px rgba(15,118,110,.10)}
+.case.on .t{color:var(--teal-d)}
+
+/* ── 입력 ── */
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:var(--sub);margin-bottom:5px}
+.field .hint{font-weight:500;color:#94a3b8;font-size:11.5px;margin-left:4px}
+.inp{position:relative}
+.inp input{
+  width:100%;height:48px;border:1px solid #d0d5dd;border-radius:11px;padding:0 44px 0 12px;
+  font-size:16px;font-family:inherit;color:var(--ink);background:#fff
+}
+.inp input:focus{outline:0;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,118,110,.13)}
+.inp input::placeholder{color:#b4bcc9}
+.inp .suffix{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;color:var(--muted);pointer-events:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sel{width:100%;height:48px;border:1px solid #d0d5dd;border-radius:11px;padding:0 10px;font-size:15px;font-family:inherit;background:#fff;color:var(--ink)}
+.chkrow{display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;color:var(--sub)}
+.chkrow label{display:flex;align-items:center;gap:6px;font-weight:600}
+.chkrow input{width:18px;height:18px;accent-color:var(--teal)}
+
+/* ── 결과 ── */
+.big{
+  background:linear-gradient(165deg,#0f766e,#0b5c55);color:#fff;border-radius:14px;
+  padding:16px;margin:2px 0 14px
+}
+.big .lbl{font-size:12px;color:#c8ece6;font-weight:700}
+.big .num{font-size:30px;font-weight:800;letter-spacing:-1px;margin-top:2px;font-variant-numeric:tabular-nums}
+.big .sub2{font-size:12px;color:#d4f0eb;margin-top:4px}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.kv .item{background:#f8fafc;border:1px solid #eef2f6;border-radius:10px;padding:9px 10px}
+.kv .k{font-size:11.5px;color:var(--muted);font-weight:700}
+.kv .v{font-size:15px;font-weight:800;letter-spacing:-.3px;font-variant-numeric:tabular-nums;margin-top:1px}
+table.seg{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+table.seg th{background:#f8fafc;color:var(--muted);font-weight:700;text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-size:11.5px}
+table.seg td{padding:7px 8px;border-bottom:1px solid #f1f4f8;font-variant-numeric:tabular-nums}
+table.seg td.r,table.seg th.r{text-align:right}
+.pill{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;vertical-align:middle}
+.pill.ok{background:#e8f7ef;color:#067647}
+.pill.warn{background:#fef0c7;color:#92400e}
+.pill.bad{background:#fee4e2;color:#b42318}
+.pill.info{background:#eaf1fb;color:#175cd3}
+
+.note{border-radius:11px;padding:10px 12px;font-size:12.5px;line-height:1.55;margin-bottom:8px;border:1px solid}
+.note.info{background:#eff8ff;border-color:#d1e9ff;color:#175cd3}
+.note.warn{background:var(--amber-50);border-color:#fde68a;color:#92400e}
+.note.danger{background:var(--red-50);border-color:#fecdca;color:var(--red)}
+.note b{font-weight:800}
+
+/* ── 문서 ── */
+.doc-chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:12px;-webkit-overflow-scrolling:touch}
+.chip{
+  flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:999px;
+  padding:9px 14px;font-size:13px;font-weight:700;color:var(--sub);cursor:pointer;font-family:inherit;white-space:nowrap
+}
+.chip.on{border-color:var(--navy);background:var(--navy);color:#fff}
+.chip small{font-weight:600;opacity:.7}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.btn{
+  border:0;border-radius:11px;padding:13px 16px;font-size:14px;font-weight:800;font-family:inherit;
+  cursor:pointer;display:inline-flex;align-items:center;gap:7px
+}
+.btn.primary{background:var(--teal);color:#fff}
+.btn.primary:active{background:var(--teal-d)}
+.btn.ghost{background:#fff;border:1.5px solid #d0d5dd;color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+pre.doc{
+  background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;
+  font-family:"Nanum Gothic","Malgun Gothic","Apple SD Gothic Neo",monospace;
+  font-size:13px;line-height:1.85;white-space:pre-wrap;word-break:keep-all;
+  max-height:520px;overflow:auto;margin:0;color:#111
+}
+.doc-meta{font-size:12px;color:var(--muted);margin:0 0 8px}
+.lock{
+  border:1.5px dashed #c7d2e0;border-radius:14px;background:linear-gradient(180deg,#fbfdff,#f5f8fc);
+  padding:18px 16px;text-align:center
+}
+.lock .ic{font-size:22px}
+.lock h3{margin:6px 0 4px;font-size:15px}
+.lock p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.lock .price{display:inline-block;margin-top:10px;background:var(--navy);color:#fff;font-size:12.5px;font-weight:800;padding:7px 12px;border-radius:9px}
+.blurred{filter:blur(3.5px);user-select:none;pointer-events:none}
+
+/* ── 로드맵 ── */
+.steps{list-style:none;margin:0;padding:0}
+.steps li{position:relative;padding:0 0 16px 30px;border-left:2px solid #e3e9f1;margin-left:8px}
+.steps li:last-child{border-left-color:transparent;padding-bottom:0}
+.steps li .dot{position:absolute;left:-9px;top:1px;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--teal)}
+.steps li.dim .dot{border-color:#cbd5e1}
+.steps li h4{margin:0 0 2px;font-size:14px;font-weight:800}
+.steps li .when{font-size:11.5px;font-weight:800;color:var(--teal-d);background:var(--teal-50);border-radius:6px;padding:1px 7px;display:inline-block;margin-bottom:4px}
+.steps li p{margin:0;font-size:12.5px;color:var(--sub);line-height:1.6}
+.check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f1f4f8;font-size:13.5px}
+.check:last-child{border-bottom:0}
+.check input{margin-top:3px;width:18px;height:18px;accent-color:var(--teal);flex:0 0 auto}
+.official{width:100%;border-collapse:collapse;font-size:12.5px}
+.official td{padding:8px;border-bottom:1px solid #f1f4f8;vertical-align:top}
+.official td:first-child{font-weight:800;white-space:nowrap;color:var(--sub)}
+footer{color:var(--muted);font-size:11.5px;line-height:1.65;padding:20px 0 0}
+footer b{color:var(--sub)}
+
+@media (min-width:640px){
+  .case-grid{grid-template-columns:repeat(4,1fr)}
+  .two{grid-template-columns:1fr 1fr}
+}
+@media print{
+  body{background:#fff;padding:0}
+  body>*{display:none !important}
+  #printArea{display:block !important;padding:0}
+  #printArea pre{
+    border:0;font-size:11.5pt;line-height:1.9;white-space:pre-wrap;
+    font-family:"Malgun Gothic","Apple SD Gothic Neo",serif;max-height:none;overflow:visible;padding:0
+  }
+  @page{size:A4;margin:20mm 18mm}
+}
+#printArea{display:none}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="wrap">
+    <div class="hd-row">
+      <span class="logo">내 돈 찾기</span>
+      <span class="badge">체험판 v1.0</span>
+      <span class="badge paid" id="liteBadge" style="display:none">무료 체험판</span>
+    </div>
+    <p>임금체불·전세보증금 <b>지연이자 자동 계산</b> + <b>내용증명·지급명령·진정서 30초 완성</b><br>
+       설치 없이 브라우저에서 바로 · 입력한 내용은 이 기기 밖으로 전송되지 않습니다</p>
+    <div class="warnline">이 앱은 <b>법률 자문이 아닙니다.</b> 공개된 법령과 법원·공공기관 안내를 바탕으로 한 <b>서식 자동 작성·절차 안내 도구</b>이며, 개별 사건의 결과를 보장하지 않습니다. 작성한 문서는 제출 전 사실관계와 금액을 직접 확인하세요.</div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="tabs-in">
+    <button class="tab-btn on" data-tab="calc"><span class="n">1</span> 내 돈 계산</button>
+    <button class="tab-btn" data-tab="doc"><span class="n">2</span> 서류 30초 완성</button>
+    <button class="tab-btn" data-tab="road"><span class="n">3</span> 실행 로드맵</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ══════════ 탭1 ══════════ -->
+  <section id="tab-calc" class="tab-panel on">
+    <div class="case-grid" id="caseGrid"></div>
+
+    <section class="card">
+      <h2>내 상황 입력</h2>
+      <p class="desc">금액과 날짜만 넣으면 지연이자와 법원 비용이 바로 계산됩니다. 모르는 칸은 비워두세요.</p>
+      <div id="fields"></div>
+    </section>
+
+    <section class="card" id="resultCard"></section>
+    <section class="card" id="costCard"></section>
+    <div id="notices"></div>
+
+    <details class="card">
+      <summary style="cursor:pointer;font-weight:800;font-size:15px">적용 법령·기준 보기</summary>
+      <div id="laws" style="margin-top:10px"></div>
+      <p class="doc-meta" style="margin-top:10px">기준일 2026. 12. 9. · 지연이자율 연 20%(근로기준법 시행령 제17조) · 송달료 1회분 5,640원(2026. 7. 1.~) · 인지법 제2조·제7조</p>
+    </details>
+  </section>
+
+  <!-- ══════════ 탭2 ══════════ -->
+  <section id="tab-doc" class="tab-panel">
+    <div class="doc-chips" id="docChips"></div>
+
+    <section class="card">
+      <h2>당사자·사건 정보</h2>
+      <p class="desc">입력하는 즉시 아래 문서가 완성됩니다. 빈 칸은 문서에 <b>○○</b>으로 남으니 직접 채우세요.</p>
+      <div id="docFields"></div>
+    </section>
+
+    <div class="actions" id="docActions" style="display:none">
+      <button class="btn primary" id="btnCopy">📋 전체 복사</button>
+      <button class="btn ghost" id="btnPrint">🖨 A4 인쇄 / PDF</button>
+      <button class="btn ghost" id="btnTxt">⬇ TXT 저장</button>
+    </div>
+    <p class="doc-meta" id="docMeta" style="display:none"></p>
+    <pre class="doc" id="docOut"></pre>
+    <div id="docLock" style="display:none"></div>
+
+    <section class="card" style="margin-top:14px">
+      <h2>발송·제출 전 3분 점검</h2>
+      <p class="desc">반려되는 가장 흔한 이유는 금액·날짜·당사자 표기의 불일치입니다.</p>
+      <div class="check"><input type="checkbox" id="d1"><label for="d1">상대방 <b>이름·주소</b>가 계약서·등기부와 같은가요? (법인은 상호 + 대표자)</label></div>
+      <div class="check"><input type="checkbox" id="d2"><label for="d2">원금과 이자 <b>금액·기산일</b>이 계산 결과와 일치하나요?</label></div>
+      <div class="check"><input type="checkbox" id="d3"><label for="d3">내용증명은 <b>3부</b>(2부 발송·1부 보관) + 배달증명을 신청했나요?</label></div>
+      <div class="check"><input type="checkbox" id="d4"><label for="d4">지급명령은 <b>채무자 주소지</b> 관할 법원인가요? (주소를 모르면 소송이 나을 수 있습니다)</label></div>
+      <div class="check"><input type="checkbox" id="d5"><label for="d5">주민등록번호·계좌 등 <b>민감정보</b>는 법원 서식에만 직접 기재했나요?</label></div>
+    </section>
+  </section>
+
+  <!-- ══════════ 탭3 ══════════ -->
+  <section id="tab-road" class="tab-panel">
+    <div id="roadBody"></div>
+  </section>
+
+  <div id="liteBar" style="display:none">
+    <div class="card" style="border-color:#c7d2e0;background:linear-gradient(180deg,#ffffff,#f7faff)">
+      <h2>무료 체험판입니다</h2>
+      <p class="desc" style="margin-bottom:8px">계산기와 내용증명 앞부분은 계속 무료로 쓰실 수 있습니다. 아래는 유료 풀버전에서 열립니다.</p>
+      <div class="check"><input type="checkbox" disabled checked><label>임금·퇴직금·전세보증금·대여금 <b>4가지 지연이자 계산</b> (무료)</label></div>
+      <div class="check"><input type="checkbox" disabled checked><label>지급명령 인지액·송달료·소액사건 판정 (무료)</label></div>
+      <div class="check"><input type="checkbox" disabled checked><label>내용증명 <b>앞부분</b> 미리보기 (무료)</label></div>
+      <div class="check"><input type="checkbox" disabled><label>내용증명 <b>전체 완성본</b> + 원클릭 복사 + A4 PDF</label></div>
+      <div class="check"><input type="checkbox" disabled><label>지급명령 <b>청구취지·청구원인</b> 완성본</label></div>
+      <div class="check"><input type="checkbox" disabled><label>임금체불 <b>진정서</b> · <b>임차권등기명령 신청서</b></label></div>
+      <div class="check"><input type="checkbox" disabled><label>유형별 전체 <b>실행 로드맵·체크리스트</b></label></div>
+      <div class="check"><input type="checkbox" disabled><label><b>엑셀 백업</b>(지연이자 계산·비용·체불내역·기록대장) + 사용가이드 PDF</label></div>
+      <p style="text-align:center;margin:12px 0 0"><span class="price" style="display:inline-block;background:#12233a;color:#fff;font-size:13px;font-weight:800;padding:8px 14px;border-radius:10px">크몽에서 「내 돈 찾기」 검색 · 풀버전 19,000원</span></p>
+    </div>
+  </div>
+
+  <footer>
+    <p><b>내 돈 찾기 v1.0</b> · 법령·요율 기준일 2026. 12. 9. · 지연이자율은 법령 개정 시 바뀔 수 있습니다.</p>
+    <p>이 앱은 공개된 법령(근로기준법 제37조·시행령 제17조, 민법 제379조, 소송촉진 등에 관한 특례법 제3조, 민사소송 등 인지법 제2조·제7조, 송달료규칙 업무처리요령)과 고용노동부·법원·공공기관 공식 안내를 정리해 만든 <b>정보·서식 도구</b>입니다. 법률 자문, 소송 대리, 승소·지급 보장이 아니며, 최종 판단과 제출은 이용자가 합니다.</p>
+    <p>입력한 이름·주소·금액은 브라우저 안에서만 계산에 쓰이고 <b>서버로 전송되거나 저장되지 않습니다</b>. 페이지를 닫으면 사라집니다. 공용 기기에서는 사용 후 창을 닫아 주세요.</p>
+    <p>수록된 공식 창구: 고용노동부 1350 · 대한법률구조공단 132 · 근로복지공단 1588-0075 · HUG 1566-9009</p>
+  </footer>
+</main>
+
+<div id="toast" style="position:fixed;left:50%;bottom:24px;transform:translate(-50%,12px);background:#12233a;color:#fff;font-size:13px;font-weight:700;padding:11px 16px;border-radius:10px;opacity:0;transition:.25s;z-index:99;max-width:88vw;text-align:center;pointer-events:none"></div>
+<div id="printArea"></div>
+
+<script>/* ============================================================
+   내 돈 찾기 — 계산 엔진 (core)
+   기준일: 2026-12-09 / 대한민국 현행 법령
+   - 근로기준법 제37조·시행령 제17조: 미지급 임금 지연이자 연 20%
+   - 민법 제379조: 법정이율 연 5% / 소송촉진법 제3조: 연 12%
+   - 민사소송 등 인지법 제2조·제7조: 지급명령 인지 = 소장 인지의 1/10
+   - 송달료규칙 업무처리요령 별표1: 독촉 6회분, 1회 5,640원(2026.7.1~)
+   이 파일은 DOM에 의존하지 않는 순수 함수 모음입니다.
+   ============================================================ */
+var FMM = (function () {
+  'use strict';
+
+  var WAGE_RATE = 0.20;          // 근로기준법 시행령 제17조
+  var CIVIL_RATE = 0.05;         // 민법 제379조
+  var COURT_RATE = 0.12;         // 소송촉진법 제3조 + 시행령(2019.6.1~)
+  var WAGE_WORKING_FROM = '2025-10-23'; // 재직자 지연이자 시행일(개정 근로기준법)
+  var WAGE_RETIRED_FROM = '2005-07-01'; // 퇴직자 지연이자제 시행일
+  var DELIVERY_UNIT = 5640;      // 1회분 송달료(2026.7.1~)
+  var ORDER_ROUNDS = 6;          // 독촉·전자독촉 당사자 1인당 회분
+  var SMALL_CASE_LIMIT = 30000000; // 소액사건심판규칙 제1조의2
+
+  /* ---------- 날짜 유틸 (UTC 기준, 시간대 영향 없음) ---------- */
+  function parseISO(s) {
+    if (!s) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s).trim());
+    if (!m) return null;
+    var y = +m[1], mo = +m[2], d = +m[3];
+    var t = Date.UTC(y, mo - 1, d);
+    var dt = new Date(t);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return null;
+    return t;
+  }
+  function toISO(t) {
+    if (t === null || t === undefined) return '';
+    var d = new Date(t);
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getUTCFullYear() + '-' + p(d.getUTCMonth() + 1) + '-' + p(d.getUTCDate());
+  }
+  function addDays(iso, n) {
+    var t = parseISO(iso);
+    if (t === null) return '';
+    return toISO(t + n * 86400000);
+  }
+  function diffDays(aISO, bISO) {
+    var a = parseISO(aISO), b = parseISO(bISO);
+    if (a === null || b === null) return 0;
+    return Math.round((b - a) / 86400000);
+  }
+  // 기산일~기준일 양 끝 포함 일수
+  function daysInclusive(aISO, bISO) {
+    var d = diffDays(aISO, bISO);
+    return d < 0 ? 0 : d + 1;
+  }
+  function kdate(iso) {
+    if (!iso) return '';
+    var p = String(iso).split('-');
+    if (p.length !== 3 || parseISO(String(iso)) === null) return '';
+    return (+p[0]) + '. ' + (+p[1]) + '. ' + (+p[2]) + '.';
+  }
+  function knum(n) {
+    if (n === null || n === undefined || isNaN(n)) return '0';
+    return Math.floor(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+
+  /* ---------- 인지대·송달료 ---------- */
+  function floor100(x) { return Math.floor(x / 100) * 100; }
+
+  // 민사소송 등 인지법 제2조 제1항 (2025.3.1 시행) + 제2항 끝수 처리
+  function civilStamp(amount) {
+    var a = Math.max(0, Math.floor(Number(amount) || 0));
+    if (a <= 0) return 0;
+    var v;
+    if (a < 10000000) v = a * 50 / 10000;
+    else if (a < 100000000) v = a * 45 / 10000 + 5000;
+    else if (a < 1000000000) v = a * 40 / 10000 + 55000;
+    else v = a * 35 / 10000 + 555000;
+    v = Math.round(v);              // 원 미만 정리(부동소수 오차 방지)
+    if (v < 1000) return 1000;
+    return floor100(v);
+  }
+
+  // 지급명령 신청 인지액 = 소장 인지액의 1/10 (인지법 제7조 제2항, 제2조 제2항 준용)
+  function orderStamp(amount) {
+    var base = civilStamp(amount);
+    if (base === 0) return 0;
+    var v = Math.round(base / 10);
+    if (v < 1000) return 1000;
+    return floor100(v);
+  }
+
+  // 전자소송 제출 시 10분의 9 (인지법 제16조, 제7조 준용)
+  function eOrderStamp(amount) {
+    var base = orderStamp(amount);
+    if (base === 0) return 0;
+    var v = Math.round(base * 0.9);
+    if (v < 1000) return 1000;
+    return floor100(v);
+  }
+
+  function deliveryFee(parties, rounds) {
+    var p = Math.max(2, Math.floor(Number(parties) || 2));
+    var r = rounds || ORDER_ROUNDS;
+    return p * r * DELIVERY_UNIT;
+  }
+
+  function orderCost(amount, parties, electronic) {
+    var stamp = electronic ? eOrderStamp(amount) : orderStamp(amount);
+    var fee = deliveryFee(parties, ORDER_ROUNDS);
+    return {
+      paperStamp: orderStamp(amount),
+      eStamp: eOrderStamp(amount),
+      stamp: stamp,
+      delivery: fee,
+      total: stamp + fee,
+      parties: Math.max(2, Math.floor(Number(parties) || 2)),
+      unit: DELIVERY_UNIT
+    };
+  }
+
+  function courtCost(amount, parties) {
+    var p = Math.max(2, Math.floor(Number(parties) || 2));
+    var rounds = amount <= SMALL_CASE_LIMIT ? 10 : 15;
+    var stamp = civilStamp(amount);
+    var fee = p * rounds * DELIVERY_UNIT;
+    return { stamp: stamp, delivery: fee, total: stamp + fee, rounds: rounds, parties: p };
+  }
+
+  function isSmallCase(amount) { return Number(amount) > 0 && Number(amount) <= SMALL_CASE_LIMIT; }
+
+  /* ---------- 이자 ---------- */
+  function interestOf(principal, rate, days) {
+    if (!(principal > 0) || !(rate > 0) || !(days > 0)) return 0;
+    return Math.floor(principal * rate * days / 365);
+  }
+
+  /* ---------- 유형별 계산 ----------
+     input: {type, principal(또는 세부금액), 날짜들, 기준일 asOf, parties, electronic, 약정이율}
+     type: 'wage_retired' | 'wage_working' | 'deposit' | 'loan'
+  */
+  function compute(input) {
+    var cfg = input || {};
+    var type = cfg.type || 'wage_retired';
+    var asOf = cfg.asOf || toISO(Date.now());
+    var notices = [];
+    var principal = 0, startDate = '', segments = [], cost = null, title = '', rateLabel = '';
+
+    if (type === 'wage_retired') {
+      var unpaidWage = Math.max(0, Math.floor(Number(cfg.unpaidWage) || 0));
+      var unpaidSeverance = Math.max(0, Math.floor(Number(cfg.unpaidSeverance) || 0));
+      principal = unpaidWage + unpaidSeverance;
+      title = '임금·퇴직금 체불(퇴직)';
+      rateLabel = '연 20% (근로기준법 제37조·시행령 제17조)';
+      if (cfg.retireDate) {
+        startDate = addDays(cfg.retireDate, 15); // 지급사유 발생일부터 14일이 되는 날의 다음 날
+        if (cfg.retireDate < WAGE_RETIRED_FROM) {
+          notices.push({ level: 'warn', text: '2005. 7. 1. 이전 퇴직 건은 이 계산기의 지연이자(연 20%) 대상이 아닙니다. 계산 결과를 그대로 쓰지 마세요.' });
+        }
+      } else {
+        notices.push({ level: 'warn', text: '퇴직일을 입력하면 지연이자 기산일(퇴직일 + 15일)이 자동으로 잡힙니다.' });
+      }
+      if (!unpaidWage && !unpaidSeverance) notices.push({ level: 'warn', text: '미지급 임금 또는 미지급 퇴직금을 1원 이상 입력하세요.' });
+      if (principal > 0 && startDate) {
+        var wDays = daysInclusive(startDate, asOf);
+        var wInt = interestOf(principal, WAGE_RATE, wDays);
+        segments.push({ label: '퇴직 후 15일째부터', from: startDate, to: asOf, days: wDays, rate: WAGE_RATE, interest: wInt });
+        notices.push({ level: 'info', text: '지연이자는 근로기준법상 임금이 아니라 민사 채권입니다. 사업주가 주지 않으면 지급명령·소송으로 따로 청구해야 합니다(노동청 진정만으로는 지급되지 않음).' });
+        notices.push({ level: 'info', text: '지연이자를 포함한 금액이 3,000만원 이하이면 소액사건으로 진행할 수 있습니다. 다만 소가는 원금 기준으로 계산합니다(이자는 소가에 넣지 않음).' });
+      }
+    }
+
+    if (type === 'wage_working') {
+      var unpaidWorking = Math.max(0, Math.floor(Number(cfg.unpaidWage) || 0));
+      principal = unpaidWorking;
+      title = '재직 중 임금 체불';
+      rateLabel = '연 20% (2025. 10. 23. 시행 개정 근로기준법)';
+      if (cfg.payDate) {
+        startDate = addDays(cfg.payDate, 1); // 정기지급일 다음 날부터
+        if (startDate < WAGE_WORKING_FROM) {
+          notices.push({ level: 'danger', text: '정기지급일이 2025. 10. 22. 이전이라 이 건은 개정법상 지연이자 대상이 아닙니다(법 시행 전 발생분). 계산 결과는 0원으로 표시됩니다. 민사상 지연손해금은 별도 검토가 필요합니다.' });
+        }
+      } else {
+        notices.push({ level: 'warn', text: '정기 임금 지급일을 입력하면 다음 날부터 지연이자를 계산합니다.' });
+      }
+      if (!unpaidWorking) notices.push({ level: 'warn', text: '미지급 임금을 1원 이상 입력하세요.' });
+      if (principal > 0 && startDate && startDate >= WAGE_WORKING_FROM) {
+        var gDays = daysInclusive(startDate, asOf);
+        var gInt = interestOf(principal, WAGE_RATE, gDays);
+        segments.push({ label: '정기지급일 다음 날부터', from: startDate, to: asOf, days: gDays, rate: WAGE_RATE, interest: gInt });
+        notices.push({ level: 'info', text: '재직 중이라도 정기지급일을 넘기면 근로기준법 제43조 위반으로 관할 노동청에 진정할 수 있습니다. 지연이자 지급 자체는 민사 청구입니다.' });
+      }
+    }
+
+    if (type === 'deposit') {
+      principal = Math.max(0, Math.floor(Number(cfg.principal) || 0));
+      title = '전세보증금 미반환';
+      var rateA = cfg.rate !== undefined && cfg.rate !== '' ? Number(cfg.rate) : CIVIL_RATE;
+      var rateB = cfg.courtRate !== undefined && cfg.courtRate !== '' ? Number(cfg.courtRate) : COURT_RATE;
+      rateLabel = '소송 전 연 ' + (rateA * 100) + '% · 소장 송달 다음 날부터 연 ' + (rateB * 100) + '%';
+      if (cfg.handoverDate) {
+        startDate = addDays(cfg.handoverDate, 1);
+        var segAEnd = cfg.filingDate ? cfg.filingDate : asOf;
+        var dA = daysInclusive(startDate, segAEnd);
+        var iA = interestOf(principal, rateA, dA);
+        if (dA > 0) segments.push({ label: '인도·이행제공 다음 날 ~ ' + (cfg.filingDate ? '송달일' : '기준일'), from: startDate, to: segAEnd, days: dA, rate: rateA, interest: iA });
+        if (cfg.filingDate) {
+          var startB = addDays(cfg.filingDate, 1);
+          var dB = daysInclusive(startB, asOf);
+          var iB = interestOf(principal, rateB, dB);
+          if (dB > 0) segments.push({ label: '소장(신청서) 송달 다음 날 ~ 기준일', from: startB, to: asOf, days: dB, rate: rateB, interest: iB });
+          notices.push({ level: 'info', text: '연 12% 구간은 소장·지급명령 신청서가 상대방에게 실제로 송달된 날의 다음 날부터입니다. 송달일을 모르면 소송 전 연 5%만 계산하세요.' });
+        }
+      } else {
+        notices.push({ level: 'warn', text: '보증금 반환과 집 인도는 동시이행 관계입니다. 집을 비우고 인도(또는 이행제공)한 날을 입력해야 지연손해금이 계산됩니다.' });
+      }
+      if (!principal) notices.push({ level: 'warn', text: '반환받지 못한 보증금을 입력하세요.' });
+      if (principal) notices.push({ level: 'info', text: '계약서에 지연이자 약정이 있으면 약정이율이 우선합니다. 요율 칸을 직접 고쳐 계산하세요.' });
+    }
+
+    if (type === 'loan') {
+      principal = Math.max(0, Math.floor(Number(cfg.principal) || 0));
+      title = '대여금(빌려준 돈) 미반환';
+      var lrA = cfg.rate !== undefined && cfg.rate !== '' ? Number(cfg.rate) : CIVIL_RATE;
+      var lrB = cfg.courtRate !== undefined && cfg.courtRate !== '' ? Number(cfg.courtRate) : COURT_RATE;
+      rateLabel = '소송 전 연 ' + (lrA * 100) + '% · 소장 송달 다음 날부터 연 ' + (lrB * 100) + '%';
+      if (cfg.dueDate) {
+        startDate = addDays(cfg.dueDate, 1);
+        var lAEnd = cfg.filingDate ? cfg.filingDate : asOf;
+        var lA = daysInclusive(startDate, lAEnd);
+        var liA = interestOf(principal, lrA, lA);
+        if (lA > 0) segments.push({ label: '변제기 다음 날 ~ ' + (cfg.filingDate ? '송달일' : '기준일'), from: startDate, to: lAEnd, days: lA, rate: lrA, interest: liA });
+        if (cfg.filingDate) {
+          var lBStart = addDays(cfg.filingDate, 1);
+          var lB = daysInclusive(lBStart, asOf);
+          var liB = interestOf(principal, lrB, lB);
+          if (lB > 0) segments.push({ label: '소장(신청서) 송달 다음 날 ~ 기준일', from: lBStart, to: asOf, days: lB, rate: lrB, interest: liB });
+        }
+        notices.push({ level: 'info', text: '변제기(갚기로 한 날)를 정하지 않았다면, 지급을 청구한 때부터 지체책임이 생깁니다(민법 제387조). 내용증명 도달일을 기산일로 보는 경우가 많습니다.' });
+      } else {
+        notices.push({ level: 'warn', text: '변제기(갚기로 한 날)를 입력하면 다음 날부터 지연손해금을 계산합니다.' });
+      }
+      if (!principal) notices.push({ level: 'warn', text: '빌려준 원금을 입력하세요.' });
+    }
+
+    var interest = 0;
+    for (var i = 0; i < segments.length; i++) interest += segments[i].interest;
+    var totalDays = 0;
+    for (var j = 0; j < segments.length; j++) totalDays += segments[j].days;
+
+    var parties = Math.max(2, Math.floor(Number(cfg.parties) || 2));
+    cost = principal > 0 ? orderCost(principal, parties, !!cfg.electronic)
+      : { paperStamp: 0, eStamp: 0, stamp: 0, delivery: 0, total: 0, parties: parties, unit: DELIVERY_UNIT };
+    var court = principal > 0 ? courtCost(principal, parties) : { stamp: 0, delivery: 0, total: 0, rounds: 0, parties: parties };
+    var small = isSmallCase(principal);
+
+    return {
+      type: type,
+      title: title,
+      principal: principal,
+      startDate: startDate,
+      asOf: asOf,
+      segments: segments,
+      days: totalDays,
+      interest: interest,
+      total: principal + interest,
+      rateLabel: rateLabel,
+      notices: notices,
+      cost: cost,
+      courtCost: court,
+      smallCase: small,
+      parties: parties,
+      laws: lawsFor(type)
+    };
+  }
+
+  function lawsFor(type) {
+    if (type === 'wage_retired') return [
+      ['근로기준법 제37조 제1항 제1호', '퇴직 후 14일 내 미지급 임금·퇴직급여의 지연이자'],
+      ['근로기준법 시행령 제17조', '지연이자율 연 20%'],
+      ['근로기준법 제36조', '퇴직 시 14일 내 금품 청산'],
+      ['근로기준법 제49조', '임금채권 소멸시효 3년']
+    ];
+    if (type === 'wage_working') return [
+      ['근로기준법 제37조 제1항 제2호', '정기지급일을 넘긴 재직자 임금의 지연이자(2025.10.23 시행)'],
+      ['근로기준법 제43조', '임금 지급 원칙(매월 1회 이상 일정한 날)'],
+      ['근로기준법 시행령 제17조', '지연이자율 연 20%']
+    ];
+    if (type === 'deposit') return [
+      ['민법 제379조·제397조', '약정이 없을 때 법정이율 연 5%'],
+      ['소송촉진 등에 관한 특례법 제3조', '소장 송달 다음 날부터 연 12%'],
+      ['주택임대차보호법 제3조의3', '임차권등기명령(임대차 종료 후 보증금 미반환)'],
+      ['민법 제536조', '보증금 반환과 인도의 동시이행']
+    ];
+    return [
+      ['민법 제379조·제397조', '약정이 없을 때 법정이율 연 5%'],
+      ['소송촉진 등에 관한 특례법 제3조', '소장 송달 다음 날부터 연 12%'],
+      ['민법 제174조', '최고 후 6개월 내 재판상 청구'],
+      ['민법 제387조', '이행기 없는 채무의 지체책임']
+    ];
+  }
+
+  /* ---------- 금액 한글 표기 (지급명령·내용증명용) ---------- */
+  function numToKorean(n) {
+    n = Math.floor(Math.abs(Number(n) || 0));
+    if (n === 0) return '영';
+    var digits = ['', '일', '이', '삼', '사', '오', '육', '칠', '팔', '구'];
+    var units = ['', '십', '백', '천'];
+    var big = ['', '만', '억', '조'];
+    var s = String(n), groups = [], out = '';
+    for (var i = s.length; i > 0; i -= 4) {
+      groups.push(s.substring(Math.max(0, i - 4), i));
+    }
+    for (var g = groups.length - 1; g >= 0; g--) {
+      var part = groups[g], chunk = '';
+      for (var k = 0; k < part.length; k++) {
+        var d = +part[k];
+        if (d) chunk += digits[d] + units[part.length - 1 - k];
+      }
+      if (chunk) out += chunk + big[g];
+    }
+    return out;
+  }
+
+  return {
+    WAGE_RATE: WAGE_RATE,
+    CIVIL_RATE: CIVIL_RATE,
+    COURT_RATE: COURT_RATE,
+    WAGE_WORKING_FROM: WAGE_WORKING_FROM,
+    DELIVERY_UNIT: DELIVERY_UNIT,
+    SMALL_CASE_LIMIT: SMALL_CASE_LIMIT,
+    parseISO: parseISO, toISO: toISO, addDays: addDays, diffDays: diffDays,
+    daysInclusive: daysInclusive, kdate: kdate, knum: knum,
+    civilStamp: civilStamp, orderStamp: orderStamp, eOrderStamp: eOrderStamp,
+    deliveryFee: deliveryFee, orderCost: orderCost, courtCost: courtCost,
+    isSmallCase: isSmallCase, interestOf: interestOf, compute: compute,
+    numToKorean: numToKorean
+  };
+})();
+
+if (typeof module !== 'undefined' && module.exports) { module.exports = FMM; }
+</script>
+<script>/* ============================================================
+   내 돈 찾기 — 체험판 문서 엔진 (앞부분 미리보기 전용)
+   유료 풀버전의 완성본 템플릿(지급명령·진정서·임차권등기명령·내용증명 전체)은
+   이 파일에 포함되어 있지 않습니다.
+   ============================================================ */
+var DOCS = (function () {
+  'use strict';
+  var F = (typeof FMM !== 'undefined') ? FMM : require('./core.js');
+
+  function v(x, f) {
+    var s = (x === undefined || x === null) ? '' : String(x).trim();
+    return s ? s : (f || '○○');
+  }
+  function d(iso) { return iso ? F.kdate(iso) : '○○. ○. ○.'; }
+  function won(n) { return F.knum(n) + '원'; }
+
+  function relation(dt) {
+    if (dt.type === 'wage_retired' || dt.type === 'wage_working') {
+      return '발신인은 귀하가 운영하는 ' + v(dt.site, '○○(사업장명)') + '에서 ' + v(dt.period, '○○년 ○월 ○일부터') +
+        ' ' + v(dt.job, '○○') + '(으)로 근무' + (dt.type === 'wage_retired' ? '하다 ' + d(dt.retireDate) + ' 퇴직하였습니다.' : '하고 있습니다.');
+    }
+    if (dt.type === 'deposit') {
+      return '발신인은 귀하 소유의 ' + v(dt.houseAddr, '○○(임차주택 소재지)') + '에 관하여 임대차계약을 체결하고, 보증금 ' +
+        won(dt.deposit) + '을 지급하였습니다.';
+    }
+    return '발신인은 귀하에게 금 ' + won(dt.principal) + '을 대여하였고, 변제기는 ' + d(dt.dueDate) + '이었습니다.';
+  }
+
+  function preview(dt) {
+    var L = [];
+    L.push('내 용 증 명');
+    L.push('');
+    L.push('발신인: ' + v(dt.name));
+    L.push('주  소: ' + v(dt.addr));
+    if (dt.phone) L.push('연락처: ' + dt.phone);
+    L.push('');
+    L.push('수신인: ' + v(dt.receiver));
+    L.push('주  소: ' + v(dt.raddr));
+    if (dt.site) L.push('상호: ' + dt.site + (dt.rep ? ' (대표자 ' + dt.rep + ')' : ''));
+    L.push('');
+    L.push('제  목: ' + (dt.type === 'deposit' ? '임차보증금 반환 청구' : dt.type === 'loan' ? '대여금 반환 청구' : '임금 및 퇴직금 지급 청구'));
+    L.push('');
+    L.push('1. 당사자의 관계');
+    L.push(relation(dt));
+    L.push('');
+    L.push('2. 사실관계 및 법적 근거');
+    L.push('발신인은 ' + d(dt.startDate) + '부터 위 금액을 지급받지 못하고 있습니다.');
+    return L.join('\n');
+  }
+
+  function build(kind, dt) {
+    if (kind === 'jeungmyeong') return preview(dt);
+    return '';
+  }
+
+  return { build: build };
+})();
+if (typeof module !== 'undefined' && module.exports) { module.exports = DOCS; }
+</script>
+<script>var MODE='lite';</script>
+<script>/* ============================================================
+   내 돈 찾기 — UI (app)
+   MODE: 'pro' | 'lite'  (build 시 주입)
+   ============================================================ */
+(function () {
+  'use strict';
+  var LITE = (typeof MODE !== 'undefined' && MODE === 'lite');
+  var PAID_PRICE = '19,000원';
+
+  var TYPE_META = {
+    wage_retired: { ic: '💼', t: '임금·퇴직금 체불', s: '퇴직 후 14일 지남' },
+    wage_working: { ic: '⏰', t: '재직 중 임금 체불', s: '정기지급일 경과' },
+    deposit: { ic: '🏠', t: '전세보증금 미반환', s: '집 인도 후' },
+    loan: { ic: '🤝', t: '대여금(빌려준 돈)', s: '변제기 경과' }
+  };
+
+  function todayISO() {
+    var d = new Date();
+    var p = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+  function num(v) { return Number(String(v === undefined || v === null ? '' : v).replace(/[^\d]/g, '')) || 0; }
+  function money(v) { return FMM.knum(num(v)); }
+
+  var S = {
+    type: 'wage_retired',
+    asOf: todayISO(),
+    calc: {
+      unpaidWage: '', unpaidSeverance: '', retireDate: '', payDate: '',
+      principal: '', handoverDate: '', filingDate: '', dueDate: '', loanDate: '',
+      rate: '', courtRate: '', parties: 2, electronic: false
+    },
+    doc: {
+      kind: 'jeungmyeong', name: '', addr: '', phone: '', receiver: '', raddr: '',
+      rep: '', site: '', siteAddr: '', period: '', job: '', wageDesc: '', payDay: '',
+      laborOffice: '', houseAddr: '', moveInDate: '', confirmDate: '', unpaidDeposit: '',
+      account: '', deadlineDays: 14
+    },
+    result: null
+  };
+
+  /* ───────── 입력 필드 정의 ───────── */
+  function calcFields() {
+    var f = [];
+    if (S.type === 'wage_retired') {
+      f.push({ k: 'unpaidWage', l: '미지급 임금', t: 'money', ph: '8,000,000', sfx: '원' });
+      f.push({ k: 'unpaidSeverance', l: '미지급 퇴직금', t: 'money', ph: '4,000,000', sfx: '원', hint: '없으면 비워두세요' });
+      f.push({ k: 'retireDate', l: '퇴직일', t: 'date' });
+    } else if (S.type === 'wage_working') {
+      f.push({ k: 'unpaidWage', l: '미지급 임금', t: 'money', ph: '3,000,000', sfx: '원' });
+      f.push({ k: 'payDate', l: '정기 임금 지급일', t: 'date' });
+    } else if (S.type === 'deposit') {
+      f.push({ k: 'principal', l: '반환받지 못한 보증금', t: 'money', ph: '300,000,000', sfx: '원' });
+      f.push({ k: 'handoverDate', l: '집을 인도(또는 이행제공)한 날', t: 'date' });
+      f.push({ k: 'filingDate', l: '소장·지급명령 송달일', t: 'date', hint: '선택 — 12% 구간' });
+    } else {
+      f.push({ k: 'principal', l: '빌려준 원금', t: 'money', ph: '5,000,000', sfx: '원' });
+      f.push({ k: 'dueDate', l: '변제기(갚기로 한 날)', t: 'date' });
+      f.push({ k: 'filingDate', l: '소장·지급명령 송달일', t: 'date', hint: '선택 — 12% 구간' });
+    }
+    f.push({ k: 'asOf', l: '계산 기준일', t: 'date', val: S.asOf });
+    return f;
+  }
+
+  function fieldHTML(f) {
+    var v = (f.k === 'asOf') ? S.asOf : (S.calc[f.k] || '');
+    var hint = f.hint ? '<span class="hint">' + f.hint + '</span>' : '';
+    if (f.t === 'date') {
+      return '<div class="field"><label>' + f.l + hint + '</label><div class="inp">' +
+        '<input type="date" data-k="' + f.k + '" value="' + v + '"></div></div>';
+    }
+    return '<div class="field"><label>' + f.l + hint + '</label><div class="inp">' +
+      '<input type="text" inputmode="numeric" data-k="' + f.k + '" value="' + v + '" placeholder="' + (f.ph || '') + '">' +
+      '<span class="suffix">' + (f.sfx || '') + '</span></div></div>';
+  }
+
+  function renderFields() {
+    var f = calcFields();
+    var html = '';
+    if (S.type === 'deposit' || S.type === 'loan') {
+      html += '<div class="two">' + fieldHTML(f[0]) + fieldHTML(f[1]) + '</div>';
+      html += '<div class="two">' + fieldHTML(f[2]) + fieldHTML(f[3]) + '</div>';
+      html += '<div class="two"><div class="field"><label>소송 전 이율<span class="hint">약정 없으면 5%</span></label>' +
+        '<div class="inp"><input type="text" inputmode="decimal" data-k="rate" value="' + (S.calc.rate || '') + '" placeholder="5">' +
+        '<span class="suffix">%</span></div></div>' +
+        '<div class="field"><label>송달 후 이율<span class="hint">소송촉진법</span></label>' +
+        '<div class="inp"><input type="text" inputmode="decimal" data-k="courtRate" value="' + (S.calc.courtRate || '') + '" placeholder="12">' +
+        '<span class="suffix">%</span></div></div></div>';
+    } else if (S.type === 'wage_retired') {
+      html += '<div class="two">' + fieldHTML(f[0]) + fieldHTML(f[1]) + '</div>';
+      html += '<div class="two">' + fieldHTML(f[2]) + fieldHTML(f[3]) + '</div>';
+    } else {
+      html += '<div class="two">' + fieldHTML(f[0]) + fieldHTML(f[1]) + '</div>';
+      html += fieldHTML(f[2]);
+    }
+    document.getElementById('fields').innerHTML = html;
+  }
+
+  /* ───────── 계산 실행 ───────── */
+  function buildCfg() {
+    var base = {
+      type: S.type,
+      asOf: S.asOf || todayISO(),
+      parties: S.calc.parties,
+      electronic: !!S.calc.electronic
+    };
+    if (S.type === 'wage_retired') {
+      base.unpaidWage = num(S.calc.unpaidWage);
+      base.unpaidSeverance = num(S.calc.unpaidSeverance);
+      base.retireDate = S.calc.retireDate;
+    } else if (S.type === 'wage_working') {
+      base.unpaidWage = num(S.calc.unpaidWage);
+      base.payDate = S.calc.payDate;
+    } else if (S.type === 'deposit') {
+      base.principal = num(S.calc.principal);
+      base.handoverDate = S.calc.handoverDate;
+      base.filingDate = S.calc.filingDate;
+      if (S.calc.rate !== '') base.rate = Number(S.calc.rate) / 100;
+      if (S.calc.courtRate !== '') base.courtRate = Number(S.calc.courtRate) / 100;
+    } else {
+      base.principal = num(S.calc.principal);
+      base.dueDate = S.calc.dueDate;
+      base.filingDate = S.calc.filingDate;
+      if (S.calc.rate !== '') base.rate = Number(S.calc.rate) / 100;
+      if (S.calc.courtRate !== '') base.courtRate = Number(S.calc.courtRate) / 100;
+    }
+    return base;
+  }
+
+  function pct(r) {
+    var p = Math.round(Number(r) * 1000) / 10;
+    return (p % 1 === 0 ? Math.round(p) : p) + '%';
+  }
+
+  function renderResult() {
+    var r = FMM.compute(buildCfg());
+    S.result = r;
+    var el = document.getElementById('resultCard');
+    var h = '<h2>계산 결과</h2><p class="desc">' + TYPE_META[S.type].t + ' · 기준일 ' + FMM.kdate(r.asOf) + '</p>';
+
+    h += '<div class="big"><div class="lbl">원금 + 지연이자 합계</div>' +
+      '<div class="num">' + FMM.knum(r.total) + '원</div>' +
+      '<div class="sub2">원금 ' + FMM.knum(r.principal) + '원 + 이자 ' + FMM.knum(r.interest) + '원' +
+      (r.segments.length ? ' · ' + r.days + '일' : '') + '</div></div>';
+
+    h += '<div class="kv">' +
+      '<div class="item"><div class="k">원금</div><div class="v">' + FMM.knum(r.principal) + '원</div></div>' +
+      '<div class="item"><div class="k">지연이자</div><div class="v">' + FMM.knum(r.interest) + '원</div></div>' +
+      '<div class="item"><div class="k">기산일</div><div class="v">' + (r.startDate ? FMM.kdate(r.startDate) : '—') + '</div></div>' +
+      '<div class="item"><div class="k">지연일수</div><div class="v">' + (r.days ? r.days + '일' : '—') + '</div></div>' +
+      '</div>';
+
+    if (r.segments.length) {
+      h += '<table class="seg"><thead><tr><th>구간</th><th>기간</th><th class="r">일수</th><th class="r">이율</th><th class="r">이자</th></tr></thead><tbody>';
+      for (var i = 0; i < r.segments.length; i++) {
+        var s = r.segments[i];
+        h += '<tr><td>' + s.label + '</td><td>' + FMM.kdate(s.from) + '~' + FMM.kdate(s.to) + '</td>' +
+          '<td class="r">' + s.days + '</td><td class="r">' + pct(s.rate) + '</td><td class="r">' + FMM.knum(s.interest) + '</td></tr>';
+      }
+      h += '</tbody></table>';
+    }
+    h += '<p class="doc-meta" style="margin-top:10px">' + r.rateLabel + ' · 이자는 원금×이율×일수÷365(원 미만 버림)로 계산합니다. ' +
+      '이자·지연손해금은 소가(인지액 기준)에 넣지 않으므로, 소송 비용은 원금 기준으로 아래에 계산했습니다.</p>';
+    el.innerHTML = h;
+
+    var laws = document.getElementById('laws');
+    if (laws) {
+      laws.innerHTML = '<table class="seg"><thead><tr><th>근거</th><th>적용 내용</th></tr></thead><tbody>' +
+        r.laws.map(function (x) { return '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>'; }).join('') +
+        '</tbody></table>';
+    }
+  }
+
+  function renderCost() {
+    var r = S.result;
+    var c = r.cost, cc = r.courtCost;
+    var el = document.getElementById('costCard');
+    var h = '<h2>지급명령·소송 비용 (예상)</h2>' +
+      '<p class="desc">2026. 12. 9. 기준 법령·법원 공지. 인지액은 청구 원금(소가) 기준이고, 송달료는 당사자 수로 달라집니다.</p>';
+
+    h += '<div class="field" style="margin-bottom:10px"><label>당사자 수 (채권자 + 채무자)</label>' +
+      '<select class="sel" id="partySel">' +
+      ['2', '3', '4'].map(function (n) {
+        return '<option value="' + n + '"' + (S.calc.parties == n ? ' selected' : '') + '>' + n + '명</option>';
+      }).join('') + '</select></div>';
+
+    h += '<div class="kv">' +
+      '<div class="item"><div class="k">지급명령 인지액(종이)</div><div class="v">' + FMM.knum(c.paperStamp) + '원</div></div>' +
+      '<div class="item"><div class="k">지급명령 인지액(전자)</div><div class="v">' + FMM.knum(c.eStamp) + '원</div></div>' +
+      '<div class="item"><div class="k">송달료 (' + c.parties + '명 × 6회 × 5,640원)</div><div class="v">' + FMM.knum(c.delivery) + '원</div></div>' +
+      '<div class="item"><div class="k">합계(전자 기준)</div><div class="v">' + FMM.knum(c.eStamp + c.delivery) + '원</div></div>' +
+      '</div>';
+
+    h += '<p style="margin:12px 0 6px;font-size:13px"><span class="pill ' + (r.smallCase ? 'ok' : 'info') + '">' +
+      (r.smallCase ? '소액사건 (3,000만원 이하)' : '일반 민사 (3,000만원 초과)') + '</span> ' +
+      (r.smallCase ? '이행권고결정으로 한 번에 끝날 수 있습니다.' : '소액사건 특례가 적용되지 않습니다.') + '</p>';
+
+    h += '<table class="seg"><thead><tr><th>같은 금액으로 소송(1심)을 내면</th><th class="r">금액</th></tr></thead><tbody>' +
+      '<tr><td>소장 인지액</td><td class="r">' + FMM.knum(cc.stamp) + '원</td></tr>' +
+      '<tr><td>송달료 (' + cc.parties + '명 × ' + cc.rounds + '회 × 5,640원)</td><td class="r">' + FMM.knum(cc.delivery) + '원</td></tr>' +
+      '<tr><td><b>합계</b></td><td class="r"><b>' + FMM.knum(cc.total) + '원</b></td></tr>' +
+      '</tbody></table>';
+
+    h += '<p class="doc-meta" style="margin-top:10px">지급명령은 소장 인지액의 1/10(전자 10분의 9)만 냅니다. 다만 채무자가 송달 후 2주 안에 이의신청하면 소송으로 넘어가 차액 인지와 송달료를 더 내야 합니다. ' +
+      '송달료는 예납금이라 사건이 끝나면 남은 금액을 돌려받습니다.</p>';
+    el.innerHTML = h;
+
+    var sel = document.getElementById('partySel');
+    if (sel) sel.addEventListener('change', function () { S.calc.parties = Number(sel.value); renderAll(); });
+  }
+
+  function renderNotices() {
+    var r = S.result;
+    var el = document.getElementById('notices');
+    if (!r.notices.length) { el.innerHTML = ''; return; }
+    el.innerHTML = r.notices.map(function (n) {
+      return '<div class="note ' + n.level + '">' + n.text + '</div>';
+    }).join('');
+  }
+
+  /* ───────── 문서 탭 ───────── */
+  var DOC_META = {
+    jeungmyeong: { t: '내용증명', s: '우편 발송용' },
+    jigeup: { t: '지급명령신청서', s: '법원 접수용' },
+    jinjeong: { t: '진정서', s: '노동청 제출용' },
+    imcha: { t: '임차권등기명령 신청서', s: '법원 접수용' }
+  };
+  var DOC_ORDER = ['jeungmyeong', 'jigeup', 'jinjeong', 'imcha'];
+
+  function renderDocChips() {
+    var el = document.getElementById('docChips');
+    el.innerHTML = DOC_ORDER.map(function (k) {
+      var m = DOC_META[k];
+      return '<button class="chip' + (S.doc.kind === k ? ' on' : '') + '" data-kind="' + k + '">' +
+        m.t + ' <small>' + m.s + '</small></button>';
+    }).join('');
+    Array.prototype.forEach.call(el.querySelectorAll('.chip'), function (b) {
+      b.addEventListener('click', function () { S.doc.kind = b.getAttribute('data-kind'); renderDocSection(); });
+    });
+  }
+
+  function docFieldDefs(kind) {
+    var f = [
+      { k: 'name', l: '내 이름(발신인·채권자·신청인)', ph: '홍길동' },
+      { k: 'addr', l: '내 주소', ph: '부산광역시 ○○구 ○○로 ○○' },
+      { k: 'phone', l: '연락처', ph: '010-○○○○-○○○○', hint: '선택' },
+      { k: 'receiver', l: '상대방 이름(대표자)', ph: '김사장' },
+      { k: 'raddr', l: '상대방 주소', ph: '부산광역시 ○○구 ○○로 ○○' }
+    ];
+    if (kind === 'jinjeong') {
+      return [
+        { k: 'name', l: '내 이름(진정인)', ph: '홍길동' },
+        { k: 'addr', l: '내 주소', ph: '부산광역시 ○○구 ○○로 ○○' },
+        { k: 'phone', l: '연락처', ph: '010-○○○○-○○○○' },
+        { k: 'site', l: '사업장명(상호)', ph: '○○식당' },
+        { k: 'rep', l: '대표자 이름', ph: '김사장' },
+        { k: 'siteAddr', l: '사업장 주소', ph: '부산광역시 ○○구 ○○로 ○○' },
+        { k: 'laborOffice', l: '관할 노동청', ph: '부산지방고용노동청 ○○지청', hint: '사업장 소재지 관할' },
+        { k: 'period', l: '근무기간', ph: '2025. 3. 1. ~ 2026. 11. 30.' },
+        { k: 'job', l: '직종·업무', ph: '주방 보조' },
+        { k: 'wageDesc', l: '임금', ph: '월 250만원 (매월 10일 지급)' }
+      ];
+    }
+    if (kind === 'imcha') {
+      return [
+        { k: 'name', l: '내 이름(임차인)', ph: '홍길동' },
+        { k: 'addr', l: '내 주소', ph: '부산광역시 ○○구 ○○로 ○○' },
+        { k: 'phone', l: '연락처', ph: '010-○○○○-○○○○' },
+        { k: 'receiver', l: '임대인 이름', ph: '김집주' },
+        { k: 'raddr', l: '임대인 주소', ph: '부산광역시 ○○구 ○○로 ○○' },
+        { k: 'houseAddr', l: '임차주택 표시', ph: '부산광역시 ○○구 ○○로 ○○, 101동 1001호' },
+        { k: 'period', l: '임대차 기간', ph: '2024. 2. 1. ~ 2026. 1. 31.' },
+        { k: 'moveInDate', l: '전입신고일', t: 'date' },
+        { k: 'confirmDate', l: '확정일자 받은 날', t: 'date', hint: '선택' },
+        { k: 'contractEnd', l: '임대차 종료일', t: 'date' },
+        { k: 'handoverDate', l: '집 인도일', t: 'date' }
+      ];
+    }
+    // 내용증명 · 지급명령
+    var out = f.slice();
+    if (S.type === 'wage_retired' || S.type === 'wage_working') {
+      out.push({ k: 'site', l: '사업장명(상호)', ph: '○○식당' });
+      out.push({ k: 'rep', l: '대표자 이름', ph: '김사장', hint: '선택' });
+      out.push({ k: 'period', l: '근무기간', ph: '2025. 3. 1. ~ 2026. 11. 30.' });
+      out.push({ k: 'job', l: '직종·업무', ph: '주방 보조' });
+      out.push({ k: 'payDay', l: '임금 지급일', ph: '10' , hint: '매월 며칠'});
+    } else if (S.type === 'deposit') {
+      out.push({ k: 'houseAddr', l: '임차주택 소재지', ph: '부산광역시 ○○구 ○○로 ○○, 101동 1001호' });
+      out.push({ k: 'period', l: '임대차 기간', ph: '2024. 2. 1. ~ 2026. 1. 31.' });
+      out.push({ k: 'contractEnd', l: '임대차 종료일', t: 'date' });
+    } else {
+      out.push({ k: 'loanDate', l: '돈을 빌려준 날', t: 'date' });
+    }
+    out.push({ k: 'account', l: '입금받을 계좌', ph: '○○은행 123-456-789012 (예금주 홍길동)', hint: '선택' });
+    out.push({ k: 'deadlineDays', l: '지급 기한(일)', ph: '14', hint: '내용증명' });
+    return out;
+  }
+
+  function docFieldHTML(f) {
+    var v = S.doc[f.k] || '';
+    var hint = f.hint ? '<span class="hint">' + f.hint + '</span>' : '';
+    if (f.t === 'date') {
+      return '<div class="field"><label>' + f.l + hint + '</label><div class="inp">' +
+        '<input type="date" data-dk="' + f.k + '" value="' + v + '"></div></div>';
+    }
+    return '<div class="field"><label>' + f.l + hint + '</label><div class="inp">' +
+      '<input type="text" data-dk="' + f.k + '" value="' + v + '" placeholder="' + (f.ph || '') + '"></div></div>';
+  }
+
+  function renderDocFields() {
+    var f = docFieldDefs(S.doc.kind);
+    var half = Math.ceil(f.length / 2);
+    var html = '<div class="two">';
+    for (var i = 0; i < half; i++) html += docFieldHTML(f[i]);
+    html += '</div><div class="two">';
+    for (var j = half; j < f.length; j++) html += docFieldHTML(f[j]);
+    html += '</div>';
+    document.getElementById('docFields').innerHTML = html;
+  }
+
+  function docData() {
+    var r = S.result || FMM.compute(buildCfg());
+    var dt = {
+      type: S.type, asOf: r.asOf, principal: r.principal, interest: r.interest, total: r.total,
+      segments: r.segments, startDate: r.startDate,
+      name: S.doc.name, addr: S.doc.addr, phone: S.doc.phone,
+      receiver: S.doc.receiver, raddr: S.doc.raddr, site: S.doc.site, rep: S.doc.rep,
+      siteAddr: S.doc.siteAddr, period: S.doc.period, job: S.doc.job, wageDesc: S.doc.wageDesc,
+      payDay: S.doc.payDay, payDate: S.calc.payDate, retireDate: S.calc.retireDate,
+      account: S.doc.account, laborOffice: S.doc.laborOffice,
+      houseAddr: S.doc.houseAddr, moveInDate: S.doc.moveInDate, confirmDate: S.doc.confirmDate,
+      contractEnd: S.doc.contractEnd, handoverDate: S.calc.handoverDate || S.doc.handoverDate,
+      deposit: r.principal, unpaidDeposit: r.principal,
+      dueDate: S.calc.dueDate, loanDate: S.doc.loanDate,
+      rateA: (S.calc.rate !== '' ? Number(S.calc.rate) / 100 : 0.05),
+      deadlineDays: Math.max(1, Math.min(60, Number(S.doc.deadlineDays) || 14)),
+      unpaidWage: num(S.calc.unpaidWage), unpaidSeverance: num(S.calc.unpaidSeverance)
+    };
+    return dt;
+  }
+
+  function currentDocText() {
+    return DOCS.build(S.doc.kind, docData());
+  }
+
+  function renderDocSection() {
+    renderDocChips();
+    renderDocFields();
+    renderDocOutput();
+  }
+
+  function renderDocOutput() {
+    var kind = S.doc.kind;
+    var locked = LITE && kind !== 'jeungmyeong';
+    var box = document.getElementById('docOut');
+    var actions = document.getElementById('docActions');
+    var meta = document.getElementById('docMeta');
+
+    if (locked) {
+      box.textContent = '';
+      box.style.display = 'none';
+      actions.style.display = 'none';
+      meta.style.display = 'none';
+      document.getElementById('docLock').style.display = 'block';
+      document.getElementById('docLock').innerHTML =
+        '<div class="lock"><div class="ic">🔒</div><h3>' + DOC_META[kind].t + '는 유료 풀버전에서</h3>' +
+        '<p>무료 체험판은 <b>내용증명 앞부분 미리보기</b>까지만 제공합니다.<br>' +
+        '지급명령 청구취지·청구원인, 진정서, 임차권등기명령 신청서 완성본과<br>원클릭 복사·A4 인쇄는 풀버전에서 사용할 수 있습니다.</p>' +
+        '<span class="price">크몽 유료 풀버전 ' + PAID_PRICE + '</span></div>';
+      return;
+    }
+    document.getElementById('docLock').style.display = 'none';
+    box.style.display = 'block';
+    actions.style.display = 'flex';
+    meta.style.display = 'block';
+
+    var text = currentDocText();
+    if (LITE) {
+      var lines = text.split('\n');
+      var preview = lines.slice(0, 11).join('\n');
+      box.textContent = preview + '\n\n' + '⋯ (이하 생략 — 유료 풀버전에서 전체 완성본 제공)';
+      document.getElementById('docLock').style.display = 'block';
+      document.getElementById('docLock').innerHTML =
+        '<div class="lock"><div class="ic">🔓</div><h3>여기부터가 풀버전</h3>' +
+        '<p>내용증명 전체 본문(청구 금액·요구사항·첨부서류), 지급명령 청구원인,<br>진정서, 임차권등기명령 신청서, 원클릭 복사·A4 PDF 인쇄가 열립니다.</p>' +
+        '<span class="price">크몽 유료 풀버전 ' + PAID_PRICE + '</span></div>';
+      document.getElementById('btnCopy').disabled = true;
+      document.getElementById('btnTxt').disabled = true;
+      document.getElementById('btnPrint').disabled = true;
+      return;
+    }
+    document.getElementById('btnCopy').disabled = false;
+    document.getElementById('btnTxt').disabled = false;
+    box.textContent = text;
+    var r = S.result;
+    meta.textContent = '기준일 ' + FMM.kdate(r.asOf) + ' · 원금 ' + FMM.knum(r.principal) + '원 · 이자 ' + FMM.knum(r.interest) +
+      '원 · 합계 ' + FMM.knum(r.total) + '원 · ' + text.split('\n').length + '줄';
+  }
+
+  /* ───────── 복사·인쇄·저장 ───────── */
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.opacity = '1';
+    t.style.transform = 'translateY(0)';
+    clearTimeout(t._tm);
+    t._tm = setTimeout(function () {
+      t.style.opacity = '0';
+      t.style.transform = 'translateY(12px)';
+    }, 1900);
+  }
+
+  function copyText(text, okMsg) {
+    var done = function () { toast(okMsg || '복사되었습니다. 한글·워드에 붙여넣으세요.'); };
+    var fail = function () { toast('복사가 막혔습니다. 본문을 길게 눌러 직접 선택해 주세요.'); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, function () { legacyCopy(text) ? done() : fail(); });
+    } else {
+      legacyCopy(text) ? done() : fail();
+    }
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  function fileName(ext) {
+    var names = { jeungmyeong: '내용증명', jigeup: '지급명령신청서', jinjeong: '진정서', imcha: '임차권등기명령신청서' };
+    var d = S.result ? S.result.asOf.replace(/-/g, '') : todayISO().replace(/-/g, '');
+    return names[S.doc.kind] + '_' + d + '.' + ext;
+  }
+
+  function downloadTxt() {
+    var text = currentDocText();
+    try {
+      var blob = new Blob(['\ufeff' + text], { type: 'text/plain;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = fileName('txt');
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1500);
+      toast('TXT 파일로 저장했습니다. 한글에서 불러오세요.');
+    } catch (e) {
+      toast('저장이 막혔습니다. 복사 버튼을 사용하세요.');
+    }
+  }
+
+  function printDoc() {
+    var text = currentDocText();
+    var area = document.getElementById('printArea');
+    area.innerHTML = '<pre></pre>';
+    area.querySelector('pre').textContent = text;
+    window.print();
+  }
+
+  /* ───────── 로드맵 ───────── */
+  var ROAD = {
+    wage_retired: [
+      { w: 'D+0 · 퇴직일', t: '증거와 금액부터 확정', p: '근로계약서, 급여명세서, 급여 이체 통장내역, 출퇴근 기록을 모아 월별 체불액을 정리합니다. 이 앱의 계산 결과를 인쇄해 두면 진정·소송에서 그대로 씁니다.' },
+      { w: 'D+1~7', t: '내용증명 + 배달증명 발송', p: '우체국 창구 또는 인터넷우체국에서 내용증명을 보내고 배달증명을 함께 신청합니다. 3부를 만들어 2부는 발송, 1부는 보관합니다. 도달일을 달력에 적어 두세요.' },
+      { w: 'D+14 경과', t: '지연이자 연 20% 발생 시작', p: '퇴직일부터 14일이 되는 날까지 지급되지 않으면 그 다음 날부터 연 20%가 붙습니다(근로기준법 제37조·시행령 제17조). 이자는 민사 채권이라 노동청이 대신 받아 주지 않습니다.' },
+      { w: 'D+15~', t: '관할 노동청에 진정', p: '사업장 소재지 관할 지방고용노동관서에 노동포털 온라인 또는 방문으로 진정합니다. 처리기간은 25일(토·공휴일 제외)이고 2회 연장될 수 있습니다.' },
+      { w: 'D+30', t: '조사 결과 확인과 다음 수', p: '30일쯤 첫 결과가 나옵니다. 지급 지시가 이행되지 않으면 형사입건 여부를 확인하고, 지급명령은 별도로 병행하세요. 그동안에도 연 20%는 계속 쌓입니다.' },
+      { w: '진정 후', t: '확인서 → 간이대지급금', p: '체불 임금등·사업주 확인서를 받으면 근로복지공단에 간이대지급금을 청구합니다. 퇴직자는 임금 700만원·퇴직금 700만원, 합계 1,000만원이 상한이고 확인서 발급일부터 6개월 안에 청구해야 합니다.' },
+      { w: '병행', t: '지급명령 신청', p: '채무자 주소지 관할 법원(전자소송 가능)에 지급명령을 냅니다. 인지액은 소장의 1/10, 송달료는 2인 기준 67,680원. 채무자가 2주 안에 이의하면 소송으로 넘어갑니다.' },
+      { w: '3,000만원 이하', t: '소액사건으로 빠르게', p: '원금이 3,000만원 이하면 소액사건으로 접수할 수 있고, 법원의 이행권고결정이 확정되면 바로 강제집행할 수 있습니다.' },
+      { w: '언제든', t: '무료 법률구조', p: '대한법률구조공단(국번 없이 132)에서 무료 법률상담·소송구조를 신청할 수 있습니다. 소득·재산 요건 심사가 있습니다.' }
+    ],
+    wage_working: [
+      { w: '즉시', t: '증거 정리', p: '급여명세서, 급여 이체 내역, 근무 일지·출퇴근 기록을 모읍니다. 정기지급일과 실제 입금일을 표로 정리하세요.' },
+      { w: '지급일 경과', t: '지연이자 발생', p: '2025. 10. 23. 시행 개정 근로기준법부터 재직 중 임금도 정기지급일 다음 날부터 연 20%가 붙습니다. 그 이전에 발생한 체불은 이자 대상이 아닙니다.' },
+      { w: '지급일 이후', t: '노동청 진정', p: '재직 중이라도 정기지급일을 넘기면 진정할 수 있습니다. 진정 사실이 회사에 알려질 수 있으니 퇴직 시점과 함께 판단하세요.' },
+      { w: 'D+30', t: '조사 결과와 지급 지시', p: '접수 후 25일(토·공휴일 제외) 기준으로 조사가 진행됩니다. 지급 지시가 이행되지 않으면 지급명령을 병행하고, 밀린 달의 지연이자는 계속 늘어납니다.' },
+      { w: '병행', t: '내용증명 → 지급명령', p: '내용증명으로 지급을 최고하고, 응하지 않으면 지급명령을 신청합니다. 최고 후 6개월 안에 재판상 청구를 해야 시효중단 효력이 유지됩니다.' },
+      { w: '퇴직 시', t: '14일 청산 규정 별도 적용', p: '퇴직하면 근로기준법 제36조에 따라 14일 안에 임금·퇴직금을 청산해야 하고, 지연이자 기산일이 퇴직일 기준으로 다시 잡힙니다.' }
+    ],
+    deposit: [
+      { w: '종료 2개월 전', t: '갱신거절 통지·확정일자 확인', p: '묵시적 갱신을 막으려면 만기 2개월 전까지 갱신하지 않겠다고 통지합니다. 계약서 확정일자와 전입신고 상태를 확인하세요.' },
+      { w: '종료·미반환', t: '임차권등기명령 신청', p: '임대차가 끝났는데 보증금을 못 받았다면 임차주택 소재지 관할 법원에 임차권등기명령을 신청합니다(인지 2,000원). 등기부에 임차권등기가 올라온 것을 확인한 뒤 이사해야 대항력·우선변제권이 유지됩니다.' },
+      { w: '인도일', t: '인도 사실을 반드시 통지', p: '보증금 반환과 집 인도는 동시이행 관계라, 집을 비웠다는 사실을 임대인에게 알리지 않으면 지연손해금이 붙지 않습니다. 문자·내용증명으로 인도일을 남기세요.' },
+      { w: '인도 다음 날~', t: '연 5% 지연손해금', p: '약정이 없으면 인도·이행제공 다음 날부터 연 5%(민법 제379조)가 발생하고, 소장이 송달된 다음 날부터는 연 12%(소송촉진법)로 올라갑니다.' },
+      { w: 'D+30', t: '지급명령 접수·송달 확인', p: '내용증명 후 30일이 지나도 응답이 없으면 지급명령을 접수합니다. 접수번호와 송달일을 기록하고, 송달 후 2주 안에 이의가 있는지 확인하세요.' },
+      { w: '즉시', t: '내용증명 → 6개월 내 지급명령', p: '내용증명을 보내고 도달일부터 6개월 안에 지급명령을 신청해야 최고의 시효중단 효력이 유지됩니다. 지급명령 인지액은 소장의 1/10입니다.' },
+      { w: '보증 가입 시', t: '전세보증금반환보증 확인', p: 'HUG(1566-9009) 전세보증금반환보증은 계약기간의 1/2이 지나기 전에 신청해야 하고, 보증금이 수도권 7억원·그 외 지역 5억원 이하여야 합니다.' },
+      { w: '언제든', t: '무료 법률구조', p: '대한법률구조공단(132)에서 무료 상담·소송구조를 신청할 수 있습니다.' }
+    ],
+    loan: [
+      { w: '즉시', t: '변제기와 시효 확인', p: '대여금은 10년의 소멸시효가 적용됩니다(민법 제162조). 일부라도 받았거나 상대가 빚을 인정하면 시효가 다시 시작될 수 있습니다.' },
+      { w: 'D+1~7', t: '내용증명 발송', p: '차용증·이체 내역을 첨부해 내용증명을 보냅니다. 변제기를 정하지 않았다면 지급 청구를 받은 때부터 지체책임이 생깁니다(민법 제387조).' },
+      { w: 'D+30', t: '응답 없으면 지급명령', p: '30일이 지나도 답이 없으면 지급명령을 접수합니다. 접수번호·송달일을 남기고 2주 안에 이의가 있는지 확인하세요.' },
+      { w: '6개월 내', t: '지급명령 신청', p: '채무자 주소지 관할 법원에 지급명령을 신청합니다. 인지액은 소장의 1/10, 송달료 2인 67,680원. 2주 안에 이의하면 소송으로 이행됩니다.' },
+      { w: '이의 시', t: '소액사건 또는 일반 민사', p: '원금 3,000만원 이하면 소액사건으로 진행됩니다. 다툼이 크면 처음부터 소송이 낫습니다.' },
+      { w: '확정 후', t: '강제집행 준비', p: '확정된 지급명령·판결로 채무자의 급여·예금·부동산을 압류·추심할 수 있습니다. 재산은 채무자 주소지 기준으로 법원에 재산명시·재산조회를 신청할 수 있습니다.' }
+    ]
+  };
+
+  var OFFICIAL = [
+    ['임금체불 진정', '고용노동부 노동포털 labor.moel.go.kr · 고객상담 1350'],
+    ['간이대지급금', '근로복지공단 1588-0075 · total.comwel.or.kr'],
+    ['지급명령·전자소송', '법원 전자소송 ecfs.scourt.go.kr · 전자민원센터 scourt.go.kr'],
+    ['내용증명', '인터넷우체국 epost.go.kr (배달증명 함께 신청)'],
+    ['무료 법률상담', '대한법률구조공단 국번 없이 132 · klac.or.kr'],
+    ['전세보증금반환보증', '주택도시보증공사 1566-9009 · khug.or.kr'],
+    ['등기·확정일자', '인터넷등기소 iros.go.kr · 정부24 gov.kr']
+  ];
+
+  function renderRoad() {
+    var el = document.getElementById('roadBody');
+    var steps = ROAD[S.type] || [];
+    var limit = LITE ? 3 : steps.length;
+    var h = '<div class="card"><h2>' + TYPE_META[S.type].t + ' — 실행 순서</h2>' +
+      '<p class="desc">날짜는 사정에 따라 달라집니다. 각 단계의 기한(6개월·1년·3년)은 놓치면 되돌릴 수 없으니 달력에 적어 두세요.</p>' +
+      '<ul class="steps">';
+    for (var i = 0; i < limit; i++) {
+      var s = steps[i];
+      h += '<li><span class="dot"></span><span class="when">' + s.w + '</span><h4>' + s.t + '</h4><p>' + s.p + '</p></li>';
+    }
+    h += '</ul>';
+    if (LITE && steps.length > limit) {
+      h += '<div class="lock" style="margin-top:14px"><div class="ic">🔒</div><h3>나머지 ' + (steps.length - limit) + '단계는 풀버전</h3>' +
+        '<p>유형별 전체 로드맵과 체크리스트, 인쇄용 절차표가 열립니다.</p>' +
+        '<span class="price">크몽 유료 풀버전 ' + PAID_PRICE + '</span></div>';
+    }
+    h += '</div>';
+
+    h += '<div class="card"><h2>놓치면 안 되는 기한</h2><p class="desc">이 앱의 계산 결과와 함께 달력에 표시하세요.</p>' +
+      '<div class="check"><input type="checkbox" id="c1"><label for="c1">임금채권 소멸시효 <b>3년</b> (근로기준법 제49조) — 매월 임금마다 따로 흐릅니다.</label></div>' +
+      '<div class="check"><input type="checkbox" id="c2"><label for="c2">내용증명 도달일부터 <b>6개월</b> 안에 지급명령·소송 (민법 제174조)</label></div>' +
+      '<div class="check"><input type="checkbox" id="c3"><label for="c3">간이대지급금 — 진정은 퇴직 다음 날부터 <b>1년</b>, 확인서는 발급일부터 <b>6개월</b></label></div>' +
+      '<div class="check"><input type="checkbox" id="c4"><label for="c4">임차권등기명령 — <b>이사 전에</b> 등기 완료 확인 (점유를 잃으면 대항력이 새로 생깁니다)</label></div>' +
+      '<div class="check"><input type="checkbox" id="c5"><label for="c5">지급명령 송달 후 <b>2주</b> — 채무자가 이의하면 소송으로 이행</label></div>' +
+      '</div>';
+
+    h += '<div class="card"><h2>공식 창구</h2><p class="desc">아래 번호·사이트는 공공기관 공식 안내입니다. 개인 연락처는 넣지 않았습니다.</p>' +
+      '<table class="official">' + OFFICIAL.map(function (o) {
+        return '<tr><td>' + o[0] + '</td><td>' + o[1] + '</td></tr>';
+      }).join('') + '</table></div>';
+    el.innerHTML = h;
+  }
+
+  /* ───────── 탭 ───────── */
+  function switchTab(name) {
+    ['calc', 'doc', 'road'].forEach(function (k) {
+      document.getElementById('tab-' + k).classList.toggle('on', k === name);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.tab-btn'), function (b) {
+      b.classList.toggle('on', b.getAttribute('data-tab') === name);
+    });
+    if (name === 'road') renderRoad();
+    if (name === 'doc') renderDocSection();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  /* ───────── 이벤트 ───────── */
+  function bind() {
+    Array.prototype.forEach.call(document.querySelectorAll('.tab-btn'), function (b) {
+      b.addEventListener('click', function () { switchTab(b.getAttribute('data-tab')); });
+    });
+
+    document.getElementById('caseGrid').addEventListener('click', function (e) {
+      var btn = e.target.closest('.case');
+      if (!btn) return;
+      S.type = btn.getAttribute('data-type');
+      Array.prototype.forEach.call(document.querySelectorAll('.case'), function (c) {
+        c.classList.toggle('on', c.getAttribute('data-type') === S.type);
+      });
+      renderFields();
+      renderAll();
+      if (S.doc.kind === 'jinjeong' && S.type !== 'wage_retired' && S.type !== 'wage_working') S.doc.kind = 'jeungmyeong';
+    });
+
+    document.getElementById('fields').addEventListener('input', function (e) {
+      var t = e.target;
+      var k = t.getAttribute('data-k');
+      if (!k) return;
+      if (t.type === 'date') {
+        if (k === 'asOf') S.asOf = t.value; else S.calc[k] = t.value;
+      } else if (k === 'rate' || k === 'courtRate') {
+        S.calc[k] = t.value.replace(/[^\d.]/g, '');
+      } else {
+        var raw = num(t.value);
+        t.value = raw ? FMM.knum(raw) : '';
+        S.calc[k] = t.value;
+      }
+      renderAll();
+    });
+
+    document.getElementById('docFields').addEventListener('input', function (e) {
+      var k = e.target.getAttribute('data-dk');
+      if (!k) return;
+      S.doc[k] = e.target.value;
+      renderDocOutput();
+    });
+
+    document.getElementById('btnCopy').addEventListener('click', function () {
+      copyText(currentDocText());
+    });
+    document.getElementById('btnPrint').addEventListener('click', function () {
+      if (LITE && S.doc.kind !== 'jeungmyeong') { toast('인쇄는 유료 풀버전에서 열립니다.'); return; }
+      printDoc();
+    });
+    document.getElementById('btnTxt').addEventListener('click', downloadTxt);
+  }
+
+  function renderAll() {
+    renderResult();
+    renderCost();
+    renderNotices();
+    if (document.getElementById('tab-doc').classList.contains('on')) renderDocOutput();
+  }
+
+  /* ───────── 시작 ───────── */
+  document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('caseGrid').innerHTML = Object.keys(TYPE_META).map(function (k) {
+      var m = TYPE_META[k];
+      return '<button class="case' + (k === S.type ? ' on' : '') + '" data-type="' + k + '">' +
+        '<span class="ic">' + m.ic + '</span><span class="t">' + m.t + '</span><span class="s">' + m.s + '</span></button>';
+    }).join('');
+    renderFields();
+    bind();
+    renderAll();
+    if (LITE) {
+      var b = document.getElementById('liteBar');
+      if (b) b.style.display = 'block';
+    }
+  });
+})();
+</script>
+</body>
+</html>

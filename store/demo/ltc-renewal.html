@@ -1,0 +1,1510 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f2a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b12'/%3E%3Cpath d='M18 46V18l28 28V18' fill='none' stroke='%23ff6fae' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>장기요양 지정갱신 D-Day·위험도 무료 진단 — 체험판</title>
+<meta name="description" content="기관 유형과 유효기간만 넣으면 지정갱신 D-Day와 부적격 위험도를 무료로 확인할 수 있습니다. 전체 지표 자가점검·서류 초안·면접 60문은 유료판에서.">
+<style>:root{
+  --navy:#0b1f2a; --navy2:#12303e; --ink:#101828; --sub:#475467; --muted:#667085;
+  --line:#e4e7ec; --line2:#d0d5dd; --bg:#f4f6f8; --card:#ffffff;
+  --teal:#0f766e; --teal-d:#0a5b55; --teal-l:#e7f4f1;
+  --gold:#b58a1b; --gold-l:#fdf6e3;
+  --amber:#b54708; --amber-l:#fef0c7; --red:#b42318; --red-l:#fee4e2;
+  --green:#067647; --green-l:#dcfae6; --blue:#175cd3; --blue-l:#eff8ff;
+  --violet:#5925dc; --violet-l:#f4f3ff;
+  --shadow:0 1px 2px rgba(16,24,40,.04), 0 8px 24px rgba(16,24,40,.05);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  line-height:1.55; font-size:15px; letter-spacing:-0.01em;
+}
+h1,h2,h3,h4,p,ul,ol{margin:0}
+button{font:inherit; cursor:pointer}
+input,select,textarea{font:inherit; color:inherit}
+a{color:var(--teal-d)}
+.wrap{max-width:1180px; margin:0 auto; padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+/* header */
+.site-head{background:linear-gradient(180deg,#0b1f2a 0%,#12303e 100%); color:#fff; position:sticky; top:0; z-index:40; border-bottom:1px solid rgba(255,255,255,.08)}
+.head-inner{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:64px}
+.brand{display:flex; align-items:center; gap:11px; min-width:0}
+.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#14b8a6,#0a5b55);display:grid;place-items:center;font-weight:800;font-size:16px;color:#fff;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.brand strong{display:block; font-size:15.5px; font-weight:700; letter-spacing:-0.02em}
+.brand small{display:block; color:#a9b8c9; font-size:11.5px; margin-top:1px}
+.head-actions{display:flex; align-items:center; gap:8px; flex:none}
+.save-pill{font-size:11.5px; color:#b9c6d4; border:1px solid rgba(255,255,255,.16); border-radius:999px; padding:5px 10px; white-space:nowrap}
+.btn{border:1px solid transparent; border-radius:10px; padding:9px 14px; font-weight:600; font-size:13.5px; background:#fff; color:var(--ink); transition:.15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn-dark{background:rgba(255,255,255,.08); color:#e7eef6; border-color:rgba(255,255,255,.18)}
+.btn-dark:hover{background:rgba(255,255,255,.14)}
+.btn-primary{background:var(--teal); color:#fff; border-color:var(--teal)}
+.btn-primary:hover{background:var(--teal-d)}
+.btn-ghost{background:#fff; border-color:var(--line2); color:var(--ink)}
+.btn-ghost:hover{border-color:#98a2b3}
+.btn-sm{padding:7px 11px; font-size:12.5px; border-radius:9px}
+.btn:disabled{opacity:.45; cursor:not-allowed; transform:none}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#12303e 0%,#0b1f2a 60%,#08161e 100%); color:#fff; padding:34px 0 30px; position:relative; overflow:hidden}
+.hero:before{content:""; position:absolute; inset:0; background:
+  radial-gradient(900px 300px at 85% -10%, rgba(20,184,166,.20), transparent 60%),
+  radial-gradient(600px 240px at 10% 110%, rgba(181,138,27,.12), transparent 60%);}
+.hero .wrap{position:relative}
+.hero-top{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; flex-wrap:wrap}
+.eyebrow{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:700; color:#8fe3d5; letter-spacing:.02em; margin-bottom:12px}
+.eyebrow:before{content:""; width:18px; height:2px; background:#14b8a6; border-radius:2px}
+.hero h1{font-size:clamp(25px,4vw,38px); line-height:1.2; letter-spacing:-0.035em; font-weight:800}
+.hero h1 em{font-style:normal; color:#5eead4}
+.hero p.lead{margin-top:12px; color:#b9c6d4; font-size:14.5px; max-width:680px}
+.hero-chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:18px}
+.chip{font-size:12px; color:#d7e2ee; background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.13); border-radius:999px; padding:6px 11px}
+.chip b{color:#fff; font-weight:700}
+.hero-stats{display:flex; gap:10px; margin-top:24px; flex-wrap:wrap}
+.hstat{flex:1 1 150px; min-width:140px; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:13px 15px}
+.hstat span{display:block; font-size:11.5px; color:#a9b8c9}
+.hstat strong{display:block; font-size:18px; margin-top:3px; letter-spacing:-0.02em}
+.hstat strong small{font-size:11.5px; color:#a9b8c9; font-weight:500; margin-left:4px}
+
+/* tabs */
+.tabs-wrap{background:#fff; border-bottom:1px solid var(--line); position:sticky; top:64px; z-index:35}
+.tabs{display:flex; gap:6px; overflow-x:auto; padding-top:10px; padding-bottom:10px; scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{border:1px solid transparent; background:transparent; color:var(--sub); padding:10px 16px; border-radius:11px; font-weight:650; font-size:14px; white-space:nowrap; display:flex; align-items:center; gap:8px}
+.tab .n{width:20px;height:20px;border-radius:50%;background:#eef1f5;color:#667085;display:grid;place-items:center;font-size:11px;font-weight:800}
+.tab:hover{background:#f7f9fb; color:var(--ink)}
+.tab.active{background:var(--navy); color:#fff}
+.tab.active .n{background:rgba(255,255,255,.16); color:#fff}
+
+/* layout */
+main{padding:26px 0 60px}
+.panel{display:none}
+.panel.active{display:block; animation:fade .25s ease}
+@keyframes fade{from{opacity:.4; transform:translateY(4px)}to{opacity:1; transform:none}}
+.grid-2{display:grid; grid-template-columns:minmax(0,400px) minmax(0,1fr); gap:22px; align-items:start}
+.grid-2.wide{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow)}
+.card-pad{padding:20px}
+.form-card{position:static}
+.form-head{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:18px 20px 12px}
+.form-head h2{font-size:17px; letter-spacing:-0.02em}
+.form-head p{font-size:12px; color:var(--muted); margin-top:3px}
+.form-body{padding:0 20px 20px}
+.form-sec{padding:14px 0; border-top:1px solid #f0f2f5}
+.form-sec:first-child{border-top:0; padding-top:2px}
+.form-sec h3{font-size:12px; color:var(--muted); font-weight:700; letter-spacing:.02em; margin-bottom:10px; display:flex; align-items:center; gap:6px}
+.form-sec h3:before{content:""; width:4px; height:12px; border-radius:2px; background:var(--teal)}
+.fields{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.fields.one{grid-template-columns:1fr}
+.fields.three{grid-template-columns:1fr 1fr 1fr}
+.field{display:block; min-width:0}
+.field>span{display:block; font-size:12px; color:var(--sub); margin-bottom:5px; font-weight:600}
+.input-wrap{display:flex; align-items:center; border:1px solid var(--line2); border-radius:10px; background:#fff; overflow:hidden; transition:.15s}
+.input-wrap:focus-within{border-color:var(--teal); box-shadow:0 0 0 3px rgba(15,118,110,.12)}
+.input-wrap input,.input-wrap select{border:0; outline:0; background:transparent; width:100%; padding:10px 11px; font-size:14px; min-width:0}
+.input-wrap input[type=number]{appearance:textfield}
+.input-wrap input[type=number]::-webkit-outer-spin-button,.input-wrap input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.input-wrap em{font-style:normal; color:var(--muted); font-size:11.5px; padding-right:11px; flex:none}
+select.input-wrap{width:100%; padding:10px 11px; border:1px solid var(--line2); border-radius:10px}
+.check{display:flex; align-items:flex-start; gap:8px; font-size:12.5px; color:var(--sub); padding:7px 0; cursor:pointer}
+.check input{width:17px; height:17px; margin:1px 0 0; accent-color:var(--teal); flex:none}
+.check b{color:var(--ink); font-weight:600}
+.hint{font-size:11px; color:var(--muted); margin-top:4px; line-height:1.5}
+.form-actions{display:flex; gap:8px; padding-top:6px}
+.form-actions .btn{flex:1}
+
+/* result */
+.result-head{display:flex; align-items:flex-end; justify-content:space-between; gap:14px; margin-bottom:14px; flex-wrap:wrap}
+.result-head h2{font-size:19px; letter-spacing:-0.02em}
+.result-head p{font-size:12.5px; color:var(--muted); margin-top:3px}
+.stats{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-bottom:16px}
+.stat{background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px; box-shadow:var(--shadow)}
+.stat span{font-size:11.5px; color:var(--muted); display:block}
+.stat strong{display:block; font-size:19px; letter-spacing:-0.03em; margin-top:3px}
+.stat strong small{font-size:11.5px; color:var(--muted); font-weight:600; margin-left:3px}
+.stat.teal strong{color:var(--teal-d)}
+.stat.blue strong{color:var(--blue)}
+.stat.amber strong{color:var(--amber)}
+.stat.red strong{color:var(--red)}
+.stat.green strong{color:var(--green)}
+
+.sec-title{display:flex; align-items:center; justify-content:space-between; gap:10px; margin:20px 0 10px}
+.sec-title h3{font-size:15px; letter-spacing:-0.02em}
+.sec-title .sub{font-size:11.5px; color:var(--muted)}
+
+/* timeline */
+.cal{display:grid; gap:0}
+.cal-item{display:grid; grid-template-columns:96px 1fr auto; gap:10px; align-items:center; padding:10px 0; border-bottom:1px dashed #eaecf0}
+.cal-item:last-child{border-bottom:0}
+.cal-date{font-size:11px; color:var(--muted); font-variant-numeric:tabular-nums}
+.cal-main b{display:block; font-size:12.5px; font-weight:650}
+.cal-main span{display:block; font-size:10.5px; color:var(--muted); margin-top:2px; line-height:1.45}
+.cal-dday{font-size:11px; font-weight:800; border-radius:7px; padding:4px 8px; white-space:nowrap}
+.cal-item.future .cal-dday{background:#f2f4f7; color:#475467}
+.cal-item.soon .cal-dday{background:var(--amber-l); color:var(--amber)}
+.cal-item.past .cal-dday{background:#f2f4f7; color:#98a2b3}
+.cal-item.past .cal-main b{color:#98a2b3}
+.cal-item.law .cal-main b:after{content:" 법정"; font-size:9.5px; color:#fff; background:var(--teal); border-radius:4px; padding:1px 4px; margin-left:5px; vertical-align:1px}
+
+/* criteria */
+.crit{display:grid; grid-template-columns:22px 1fr auto; gap:10px; align-items:start; padding:11px 0; border-bottom:1px dashed #eaecf0}
+.crit:last-child{border-bottom:0}
+.crit .dot{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:900;margin-top:1px}
+.crit.ok .dot{background:var(--green-l); color:var(--green)}
+.crit.warn .dot{background:var(--amber-l); color:var(--amber)}
+.crit.bad .dot{background:var(--red-l); color:var(--red)}
+.crit b{font-size:12.5px; display:block}
+.crit small{display:block; font-size:10.5px; color:#98a2b3; margin-top:1px}
+.crit p{font-size:11.5px; color:var(--sub); margin-top:3px; line-height:1.5}
+.badge{font-size:10.5px; font-weight:800; border-radius:999px; padding:4px 9px; white-space:nowrap}
+.badge.ok{background:var(--green-l); color:var(--green)}
+.badge.warn{background:var(--amber-l); color:var(--amber)}
+.badge.bad{background:var(--red-l); color:var(--red)}
+.badge.no{background:#f2f4f7; color:#667085}
+.badge.na{background:#f2f4f7; color:#98a2b3}
+.badge.soon{background:var(--blue-l); color:var(--blue)}
+
+/* tables */
+table.simple{width:100%; border-collapse:collapse; font-size:12px}
+table.simple th,table.simple td{padding:8px 7px; border-bottom:1px solid #f0f2f5; text-align:left; vertical-align:top}
+table.simple th{font-size:10.5px; color:var(--muted); font-weight:700; background:#fafbfc}
+table.simple td.num{text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+table.simple tr:last-child td{border-bottom:0}
+table.simple td.fail{color:var(--red); font-weight:700}
+table.simple td.pass{color:var(--green); font-weight:700}
+
+/* warnings */
+.warn-list{display:grid; gap:7px}
+.warn{display:flex; gap:9px; font-size:12px; color:#7a271a; background:#fffbfa; border:1px solid #fecdca; border-radius:10px; padding:10px 12px; line-height:1.5}
+.warn:before{content:"!"; flex:none; width:17px;height:17px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-size:10px;font-weight:900;margin-top:1px}
+.warn.good{color:#054f31; background:#f6fef9; border-color:#abefc6}
+.warn.good:before{content:"✓"; background:var(--green)}
+.warn.info{color:#194185; background:#f5faff; border-color:#b2ddff}
+.warn.info:before{content:"i"; background:var(--blue); font-style:italic}
+
+/* score ring */
+.grade-card{display:grid; grid-template-columns:168px 1fr; gap:20px; align-items:center; padding:22px}
+.ring{--score:0; --ring:#0f766e; width:148px; height:148px; border-radius:50%; display:grid; place-items:center; background:conic-gradient(var(--ring) calc(var(--score)*1%), #edf0f4 0); position:relative}
+.ring:before{content:""; position:absolute; inset:13px; border-radius:50%; background:#fff; box-shadow:inset 0 0 0 1px #eef1f5}
+.ring .in{position:relative; text-align:center}
+.ring .in b{display:block; font-size:33px; letter-spacing:-0.05em; line-height:1}
+.ring .in span{display:block; font-size:11px; color:var(--muted); margin-top:4px}
+.grade-copy .gl{display:inline-flex; align-items:center; gap:7px; font-size:12px; font-weight:800; border-radius:999px; padding:5px 11px}
+.grade-copy h2{font-size:21px; letter-spacing:-0.03em; margin-top:8px}
+.grade-copy p{font-size:12.5px; color:var(--sub); margin-top:5px; max-width:440px}
+.metrics{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:14px}
+.metric{border:1px solid var(--line); border-radius:12px; padding:12px; background:#fff}
+.metric span{font-size:11px; color:var(--muted); display:block}
+.metric b{display:block; font-size:16px; letter-spacing:-0.02em; margin-top:2px}
+.metric small{display:block; font-size:10.5px; color:var(--muted); margin-top:1px}
+.bar{height:6px; border-radius:99px; background:#eef1f5; overflow:hidden; margin-top:7px}
+.bar i{display:block; height:100%; border-radius:99px; background:var(--teal)}
+.bar.warn i{background:var(--amber)}
+.bar.danger i{background:var(--red)}
+
+/* indicator list */
+.toolbar{display:flex; gap:7px; flex-wrap:wrap; margin-bottom:10px; align-items:center}
+.toolbar .field{min-width:130px; max-width:180px}
+.chips{display:flex; gap:6px; flex-wrap:wrap}
+.fchip{border:1px solid var(--line2); background:#fff; color:var(--sub); border-radius:999px; padding:6px 11px; font-size:11.5px; font-weight:650}
+.fchip.on{background:var(--navy); color:#fff; border-color:var(--navy)}
+.ind{border:1px solid var(--line); border-radius:14px; background:#fff; padding:13px 15px; margin-bottom:8px; box-shadow:0 1px 2px rgba(16,24,40,.03)}
+.ind.head{background:#fbfcfd}
+.ind-top{display:flex; align-items:flex-start; gap:9px}
+.ind-no{flex:none; width:30px; height:30px; border-radius:9px; background:#f2f4f7; color:#475467; display:grid; place-items:center; font-size:11.5px; font-weight:800; margin-top:1px}
+.ind-main{flex:1; min-width:0}
+.ind-main b{font-size:13.5px; letter-spacing:-0.01em}
+.ind-main .sc{font-size:10.5px; color:#fff; background:var(--teal); border-radius:5px; padding:1px 5px; margin-left:5px; vertical-align:1px; font-weight:700}
+.ind-main p{font-size:11.5px; color:var(--sub); margin-top:3px; line-height:1.5}
+.ind.done-full{border-color:#abefc6; background:#fbfefc}
+.ind.done-part{border-color:#fedf89; background:#fffdf7}
+.ind.done-none{border-color:#fecdca; background:#fffbfa}
+.ind.done-na{opacity:.72}
+.levels{display:flex; gap:5px; flex-wrap:wrap; margin-top:9px}
+.lv{border:1px solid var(--line2); background:#fff; color:var(--sub); border-radius:8px; padding:6px 10px; font-size:11.5px; font-weight:650}
+.lv:hover{border-color:#98a2b3}
+.lv.on-full{background:var(--green); border-color:var(--green); color:#fff}
+.lv.on-part{background:var(--amber); border-color:var(--amber); color:#fff}
+.lv.on-none{background:var(--red); border-color:var(--red); color:#fff}
+.lv.on-na{background:#667085; border-color:#667085; color:#fff}
+.evid{display:flex; gap:6px; flex-wrap:wrap; margin-top:8px}
+.evid label{display:inline-flex; align-items:center; gap:5px; font-size:10.5px; color:var(--muted); background:#f7f9fb; border:1px solid #eaecf0; border-radius:7px; padding:4px 7px; cursor:pointer}
+.evid input{width:13px;height:13px; accent-color:var(--teal); margin:0}
+.evid label.on{background:var(--teal-l); border-color:#a6e0d4; color:var(--teal-d); font-weight:600}
+.area-head{display:flex; align-items:center; gap:9px; margin:18px 0 8px}
+.area-head:first-child{margin-top:0}
+.area-head h3{font-size:13.5px}
+.area-head .ag{margin-left:auto; font-size:11px; color:var(--muted)}
+.area-head .ab{width:90px}
+.pagehead{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:12px}
+.pagehead h2{font-size:19px}
+.pagehead p{font-size:12px; color:var(--muted)}
+
+/* side summary */
+.sum-card{position:static}
+.kv{display:grid; gap:7px}
+.kv-row{display:flex; justify-content:space-between; gap:10px; font-size:12px; padding:5px 0; border-bottom:1px dashed #f0f2f5}
+.kv-row:last-child{border-bottom:0}
+.kv-row span{color:var(--muted)}
+.kv-row b{font-variant-numeric:tabular-nums}
+.weak-item{border:1px solid var(--line); border-left:3px solid var(--amber); border-radius:9px; padding:9px 10px; margin-bottom:6px; background:#fff}
+.weak-item b{font-size:12px; display:block}
+.weak-item span{font-size:10.5px; color:var(--muted)}
+.weak-item.empty{border-left-color:var(--green); color:var(--green); font-size:11.5px}
+
+/* docs */
+.doc-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px; margin-bottom:14px}
+.doc-btn{border:1px solid var(--line); background:#fff; border-radius:12px; padding:11px 12px; text-align:left; transition:.15s}
+.doc-btn b{display:block; font-size:12.5px}
+.doc-btn span{display:block; font-size:10.5px; color:var(--muted); margin-top:2px; line-height:1.4}
+.doc-btn:hover{border-color:#b8c2ce; transform:translateY(-1px)}
+.doc-btn.on{border-color:var(--teal); background:var(--teal-l); box-shadow:0 0 0 2px rgba(15,118,110,.08)}
+.text-box{border:1px solid var(--line2); border-radius:12px; background:#fcfcfd; padding:16px; font-size:12px; line-height:1.7; white-space:pre-wrap; max-height:560px; overflow:auto; font-family:inherit; margin:0}
+.text-box.small{font-size:11.5px; max-height:420px}
+
+/* qa */
+.qa{display:grid; gap:8px}
+.qa-item{border:1px solid var(--line); border-radius:13px; background:#fff; overflow:hidden}
+.qa-item summary{list-style:none; cursor:pointer; padding:13px 15px; display:flex; gap:10px; align-items:flex-start}
+.qa-item summary::-webkit-details-marker{display:none}
+.qa-item summary:hover{background:#fbfcfd}
+.qa-id{flex:none; font-size:10.5px; font-weight:800; color:var(--teal-d); background:var(--teal-l); border-radius:6px; padding:3px 7px; margin-top:1px}
+.qa-q{flex:1; font-size:13px; font-weight:650; line-height:1.5}
+.qa-cat{flex:none; font-size:10px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:2px 7px; margin-top:1px}
+.qa-body{padding:0 15px 15px 15px; border-top:1px solid #f2f4f7}
+.qa-body .row{display:grid; grid-template-columns:64px 1fr; gap:8px; padding:9px 0; border-bottom:1px dashed #f2f4f7; font-size:12px}
+.qa-body .row:last-child{border-bottom:0}
+.qa-body .row span{color:var(--muted); font-size:11px; font-weight:700; padding-top:1px}
+.qa-body .row p{line-height:1.65; color:var(--sub)}
+.qa-body .row p.ans{color:var(--ink)}
+.qa-actions{display:flex; gap:6px; margin-top:8px}
+
+/* modal / toast */
+.modal{position:fixed;inset:0;background:rgba(11,31,42,.62);display:none;place-items:center;z-index:90;padding:18px}
+.modal.show{display:grid}
+.modal .box{background:#fff;border-radius:18px;max-width:460px;width:100%;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.modal h3{font-size:17px;letter-spacing:-0.02em}
+.modal p{font-size:12.5px;color:var(--sub);margin-top:6px;line-height:1.6}
+.modal ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.modal li{font-size:12px;color:var(--sub);display:flex;gap:7px}
+.modal li:before{content:"✓";color:var(--teal);font-weight:900}
+.modal .price-line{margin-top:14px;padding:12px;border-radius:11px;background:var(--teal-l);display:flex;justify-content:space-between;align-items:center;font-size:12.5px}
+.modal .price-line b{font-size:18px;color:var(--teal-d)}
+.modal .btn{width:100%;margin-top:12px}
+#toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,16px); background:var(--navy); color:#fff; font-size:12.5px; padding:10px 16px; border-radius:10px; opacity:0; pointer-events:none; transition:.25s; z-index:95; box-shadow:0 8px 24px rgba(0,0,0,.2); max-width:88vw; text-align:center}
+#toast.show{opacity:1; transform:translate(-50%,0)}
+
+/* footer */
+.site-foot{border-top:1px solid var(--line); background:#fff; padding:22px 0 34px; color:var(--muted); font-size:11.5px}
+.site-foot b{color:var(--sub)}
+.site-foot p{margin-top:4px}
+.site-foot .row{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+
+/* lite */
+.lite-badge{font-size:10.5px;font-weight:800;color:#0f766e;background:#d9f2ec;border:1px solid #a6e0d4;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.lite-banner{background:linear-gradient(135deg,#0b1f2a,#15414f);color:#fff;border-radius:16px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px;box-shadow:var(--shadow)}
+.lite-banner .txt{min-width:220px;flex:1}
+.lite-banner b{display:block;font-size:14px;letter-spacing:-0.02em}
+.lite-banner p{font-size:11.5px;color:#b9c6d4;margin-top:3px}
+.lite-banner .price{font-size:13px;color:#5eead4;font-weight:800}
+.lite-hero{padding:26px 0 22px}
+.lite-hero h1{font-size:clamp(22px,4vw,32px)}
+.locked{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#fff;min-height:190px;display:flex;flex-direction:column;justify-content:center}
+.locked .skeleton{display:grid;gap:7px;padding:14px}
+.locked .skeleton i{display:block;height:11px;border-radius:6px;background:#e8ecf1}
+.locked .skeleton i:nth-child(2){width:78%}
+.locked .skeleton i:nth-child(3){width:64%}
+.locked .skeleton i:nth-child(4){width:86%}
+.lock-overlay{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,.88));padding:12px;text-align:center}
+.lock-overlay .box{background:rgba(11,31,42,.94);color:#fff;border-radius:12px;padding:12px 14px;max-width:320px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.lock-overlay .box b{display:block;font-size:12.5px;margin-bottom:3px}
+.lock-overlay .box span{display:block;font-size:10.5px;color:#b9c6d4;line-height:1.45}
+.lock-overlay .box em{display:inline-block;margin-top:7px;font-style:normal;font-size:10.5px;font-weight:800;color:#0b1f2a;background:#5eead4;border-radius:7px;padding:4px 9px}
+.lock-note{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:7px}
+.lock-note:before{content:"🔒";font-size:11px}
+.lite-list{display:grid;gap:8px}
+.lite-item{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff}
+.lite-item b{font-size:12.5px}
+.lite-item small{color:var(--muted); font-size:10.5px; margin-left:auto}
+.open-badge{display:inline-block; font-size:10px; font-weight:800; color:#fff; background:var(--gold); border-radius:5px; padding:2px 6px; margin-left:6px; vertical-align:2px}
+
+/* print */
+#printReport{display:none}
+.print-only{display:none}
+.mobile-only{display:none}
+@media(max-width:980px){
+  .grid-2,.grid-2.wide{grid-template-columns:1fr}
+  .sum-card{position:static}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{padding:26px 0 22px}
+  .doc-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  body{font-size:14px}
+  .wrap{padding:0 14px}
+  .head-inner{min-height:56px; gap:8px}
+  .brand{gap:8px; min-width:0; flex:1}
+  .logo{width:34px;height:34px;border-radius:10px;font-size:14px}
+  .brand strong{font-size:13px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .brand small{display:none}
+  .save-pill{display:none}
+  .mobile-hide{display:none}
+  .head-actions .btn-sm{padding:8px 10px; font-size:12px}
+  .tabs-wrap{top:56px}
+  .tabs{display:grid; grid-template-columns:1fr 1fr; gap:6px; overflow:visible; padding-top:8px; padding-bottom:8px}
+  .tab{font-size:12px; padding:9px 8px; gap:5px; justify-content:center; border-radius:9px}
+  .tab .n{width:17px;height:17px;font-size:9.5px}
+  main{padding:16px 0 40px}
+  .card-pad{padding:15px}
+  .form-head{padding:15px 15px 10px}
+  .form-body{padding:0 15px 15px}
+  .fields{grid-template-columns:1fr 1fr}
+  .fields.three{grid-template-columns:1fr 1fr}
+  .stats{gap:8px}
+  .stat{padding:11px}
+  .stat strong{font-size:17px}
+  .grade-card{grid-template-columns:1fr; justify-items:center; text-align:center; padding:18px}
+  .grade-copy p{margin-left:auto;margin-right:auto}
+  .metrics{grid-template-columns:1fr 1fr; width:100%}
+  .metrics .metric:last-child{grid-column:1/-1}
+  .cal-item{grid-template-columns:74px 1fr auto}
+  .doc-grid{grid-template-columns:1fr}
+  .mobile-only{display:flex}
+  .qa-body .row{grid-template-columns:1fr; gap:3px}
+  .hero-stats{gap:8px}
+  .hstat{padding:11px 12px}
+  .hstat strong{font-size:16px}
+}
+@media print{
+  @page{size:A4; margin:13mm 12mm}
+  body{background:#fff; font-size:10.5pt}
+  .site-head,.hero,.tabs-wrap,main .panel,.site-foot,#toast,.no-print{display:none!important}
+  #printReport{display:block!important}
+  .print-only{display:block}
+  .pr-h1{font-size:19pt; letter-spacing:-.03em; margin:0 0 4pt}
+  .pr-sub{font-size:9pt; color:#475467; margin-bottom:12pt}
+  .pr-sec{margin-top:13pt; page-break-inside:avoid}
+  .pr-sec h2{font-size:12pt; border-bottom:1.5pt solid #0b1f2a; padding-bottom:3pt; margin-bottom:6pt}
+  .pr-sec h3{font-size:10.5pt; margin:8pt 0 3pt}
+  .pr-sec p,.pr-sec li{font-size:9.5pt; line-height:1.5}
+  .pr-table{width:100%; border-collapse:collapse; font-size:8.8pt}
+  .pr-table th,.pr-table td{border:0.6pt solid #d0d5dd; padding:4pt 5pt; text-align:left; vertical-align:top}
+  .pr-table th{background:#f4f6f8; font-weight:700}
+  .pr-badge{display:inline-block; border:0.8pt solid #0f766e; color:#0a5b55; border-radius:3pt; padding:1pt 5pt; font-size:8.5pt; font-weight:700}
+  .pr-note{font-size:8pt; color:#667085; margin-top:10pt; border-top:0.6pt solid #d0d5dd; padding-top:6pt}
+  .pr-pagebreak{page-break-before:always}
+  .pr-qa{margin:0 0 6pt; page-break-inside:avoid}
+  .pr-qa b{font-size:9.3pt}
+  .pr-qa p{font-size:8.8pt; margin:1pt 0 0}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head no-print">
+  <div class="wrap head-inner">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">요</span>
+      <div>
+        <strong>장기요양 지정갱신 통과팩</strong>
+        <small>기관 유형별 · 무료 체험판</small>
+      </div>
+    </div>
+    <div class="head-actions">
+      <span class="lite-badge">FREE DEMO</span>
+      <button class="btn btn-dark btn-sm" type="button" id="openModal">풀버전 안내</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero lite-hero no-print">
+  <div class="wrap">
+    <div class="eyebrow">2025.12.16. 평가 고시 반영 · 설치 없이 브라우저에서</div>
+    <h1>갱신 D-Day와 위험도,<br><em>무료로 먼저</em> 확인하세요.</h1>
+    <p class="lead">기관 유형과 유효기간만 입력하면 갱신 신청 기한(D-90)과 부적격·감점 위험 신호를 바로 보여드립니다. 지표 5개도 미리 볼 수 있습니다.</p>
+    <div class="hero-chips">
+      <span class="chip"><b>무료</b> D-Day 진단</span>
+      <span class="chip"><b>무료</b> 위험도 판정</span>
+      <span class="chip"><b>무료</b> 지표 5개</span>
+      <span class="chip"><b>잠금</b> 전체 지표</span>
+      <span class="chip"><b>잠금</b> 서류·면접</span>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" style="padding-top:22px">
+
+  <div class="lite-banner no-print">
+    <div class="txt">
+      <b>지금 보시는 화면은 무료 체험판입니다</b>
+      <p>전체 지표 자가점검(26·36·45개) · 서류 9종 초안 · 면접 예상 질문 60문 · 엑셀 백업 · 전략 PDF는 풀버전에 들어 있습니다.</p>
+    </div>
+    <div style="text-align:right">
+      <div class="price">199,000원 <span class="open-badge">크몽 오픈 예정</span></div>
+      <button class="btn btn-primary btn-sm" type="button" id="openModal2" style="margin-top:7px">구성 보기</button>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <aside class="card form-card no-print">
+      <div class="form-head"><div><h2>기관 정보</h2><p>4가지만 입력하면 바로 진단됩니다.</p></div></div>
+      <div class="form-body">
+        <div class="form-sec">
+          <h3>기본</h3>
+          <div class="fields one">
+            <label class="field"><span>기관 유형</span>
+              <div class="input-wrap"><select id="type">
+                <option value="visit" selected>방문요양 (26지표)</option>
+                <option value="day">주야간보호 (36지표)</option>
+                <option value="facility">노인요양시설 (45지표)</option>
+              </select></div>
+            </label>
+          </div>
+          <div class="fields" style="margin-top:10px">
+            <label class="field"><span>유효기간 만료일</span>
+              <div class="input-wrap"><input id="expireDate" type="date" value="2027-03-31"></div>
+            </label>
+            <label class="field"><span>정원(이용인원)</span>
+              <div class="input-wrap"><input id="cap" type="number" min="1" max="300" value="30" inputmode="numeric"><em>명</em></div>
+            </label>
+          </div>
+          <label class="field" style="margin-top:10px"><span>최근 정기평가 등급</span>
+            <div class="input-wrap" style="margin-top:5px"><select id="lastGrade">
+              <option value="">미입력</option>
+              <option value="A">A (90점 이상)</option>
+              <option value="B" selected>B (80점 이상)</option>
+              <option value="C">C (70점 이상)</option>
+              <option value="D">D (60점 이상)</option>
+              <option value="E">E (60점 미만)</option>
+            </select></div>
+          </label>
+        </div>
+        <div class="form-sec">
+          <h3>위험 신호</h3>
+          <label class="check"><input type="checkbox" id="f_disp"><span>최근 5년 행정처분 이력이 있음</span></label>
+          <label class="check"><input type="checkbox" id="f_staff"><span>인력·시설 기준이 빠듯함</span></label>
+          <label class="check"><input type="checkbox" id="f_bill"><span>부당청구 지적 이력이 있음</span></label>
+        </div>
+        <div class="form-actions"><button class="btn btn-primary" type="button" id="btnCalc">무료 진단</button></div>
+        <p class="hint" style="margin-top:8px">입력값은 서버로 전송되지 않습니다. 새로고침하면 사라집니다.</p>
+      </div>
+    </aside>
+
+    <div>
+      <div class="result-head">
+        <div><h2>진단 결과</h2><p>갱신 일정 · 위험 신호 · 지표 미리보기</p></div>
+        <span class="pill">무료</span>
+      </div>
+
+      <div class="stats" style="grid-template-columns:repeat(3,minmax(0,1fr))">
+        <div class="stat teal"><span>유효기간까지</span><strong id="l_dday">-<small>일</small></strong></div>
+        <div class="stat" id="l_lvCard"><span>부적격 위험</span><strong id="l_level">-</strong></div>
+        <div class="stat blue"><span>신청 기한</span><strong id="l_deadline" style="font-size:14px">-</strong></div>
+      </div>
+
+      <div class="card card-pad" style="margin-bottom:14px">
+        <div class="sec-title" style="margin-top:0"><h3>갱신 일정</h3><span class="sub" id="l_calSub">오늘 기준</span></div>
+        <div class="cal" id="l_cal"></div>
+      </div>
+
+      <div class="card card-pad" style="margin-bottom:14px">
+        <div class="sec-title" style="margin-top:0"><h3>위험 신호</h3><span class="sub">무료 공개</span></div>
+        <div class="warn-list" id="l_warn"></div>
+      </div>
+
+      <div class="sec-title"><h3 id="l_indTitle">지표 미리보기</h3><span class="sub">앞 5개만 공개</span></div>
+      <div class="lite-list" id="l_ind"></div>
+
+      <div class="locked" style="margin-top:10px">
+        <div class="skeleton"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="lock-overlay"><div class="box">
+          <b>나머지 <span id="l_rest">21</span>개 지표는 잠금</b>
+          <span>지표별 충족·부분·미흡 체크, 배점 합산, 예상등급(A~E), 취약 지표, 증빙 누락 목록은 풀버전에서 계산합니다.</span>
+          <em>풀버전 199,000원 · 크몽 오픈 예정</em>
+        </div></div>
+      </div>
+
+      <div class="locked" style="margin-top:12px; min-height:170px">
+        <div class="skeleton"><i></i><i></i><i></i><i></i></div>
+        <div class="lock-overlay"><div class="box">
+          <b>서류 초안 · 면접 60문 · 엑셀은 잠금</b>
+          <span>별지 제19호 기반 체크리스트, 일반현황, 사업계획서, 운영규정 50조, 감염·인권·재난 계획, 심사위원회 예상 질문 60문, 엑셀 자가점검표가 풀버전에 포함됩니다.</span>
+          <em>크몽 오픈 예정</em>
+        </div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-pad" style="margin-top:22px">
+    <div class="sec-title" style="margin-top:0"><h3>풀버전 구성</h3><span class="sub">199,000원 · 크몽 오픈 예정</span></div>
+    <table class="simple">
+      <thead><tr><th>구성</th><th>내용</th></tr></thead>
+      <tbody>
+        <tr><td><b>웹앱 1개</b></td><td>통합 진단 · 지표 자가점검 · 서류 9종 자동생성 · 면접 Q&amp;A 60문 (설치 없이 브라우저)</td></tr>
+        <tr><td><b>엑셀 백업</b></td><td>기관정보 · 자가점검 3종(방문요양/주야간/시설) · 인력배치 · 일정 · 서류 체크 · 근거 (수식 포함)</td></tr>
+        <tr><td><b>전략 PDF</b></td><td>갱신 심사 5기준 대응, 지표별 배점 전략, 자주 하는 실수, 별지 제19호 작성법</td></tr>
+        <tr><td><b>산출물 예시</b></td><td>사업계획서·운영규정·면접답변 실제 출력 예시</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="hint" style="margin-top:14px">※ 이 체험판은 진단 기능만 제공하며, 지정·갱신 결과를 보장하지 않습니다. 법령·기준은 개정될 수 있으므로 제출 전 국가법령정보센터와 관할 지자체 안내를 확인하세요.</p>
+</main>
+
+<footer class="site-foot no-print">
+  <div class="wrap">
+    <b>장기요양 지정갱신·정기평가 통과팩 — 무료 체험판</b>
+    <p>기준일 2026-12-09 · 노인장기요양보험법 시행규칙(2025.12.12.) · 평가 고시 제2025-209호(2025.12.16.)</p>
+    <p>입력값은 브라우저 밖으로 전송되지 않습니다.</p>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="box">
+    <h3 id="modalTitle">풀버전 구성</h3>
+    <p>무료 체험판에는 D-Day 진단과 지표 5개만 포함됩니다. 아래 기능은 유료 풀버전에서 사용할 수 있습니다.</p>
+    <ul>
+      <li>방문요양 26 · 주야간보호 36 · 노인요양시설 45 지표 자가점검과 예상등급</li>
+      <li>취약 지표 손실 배점 순 정리 + 증빙 누락 목록</li>
+      <li>별지 제19호 기반 갱신 체크리스트·일반현황·사업계획서·운영규정 50조</li>
+      <li>감염병·노인인권·재난 대응 계획 초안</li>
+      <li>심사위원회 대면심사 예상 질문 60문 + 1분 답변 스크립트</li>
+      <li>엑셀 자가점검표 3종 + 인력배치 계산 + 전략 PDF</li>
+    </ul>
+    <div class="price-line"><span>풀버전</span><b>199,000원</b></div>
+    <p style="font-size:11.5px">현재 <b>크몽 오픈 예정</b>입니다. 공개되면 이 페이지의 안내를 통해 확인하실 수 있습니다.</p>
+    <button class="btn btn-primary" type="button" id="closeModal">확인</button>
+  </div>
+</div>
+
+<script>/* ============================================================================
+   LTC RENEWAL PACK — 기준 데이터
+   근거: 「장기요양기관 평가방법 등에 관한 고시」 보건복지부고시 제2025-209호
+        (2025.12.16. 시행) 별표 1 / 「노인장기요양보험법」·시행규칙(2025.12.12.)
+        / 「노인복지법 시행규칙」 별표 4·별표 9
+   기준일: 2026-12-09
+   ============================================================================ */
+window.LTC = (function () {
+  "use strict";
+
+  var VERSION = "1.0";
+  var BASE_DATE = "2026-12-09";
+  var BASE_LABEL = "2026. 12. 9. 기준";
+
+  /* ---------------------------------------------------------------- 기관유형 */
+  var TYPES = {
+    visit: {
+      key: "visit",
+      name: "방문요양",
+      kind: "재가",
+      count: 26,
+      total: 100,
+      cite: "평가 고시 별표 1 제2호 가목",
+      facilityRule: "시설전용면적 16.5㎡ 이상(연면적 기준), 사무실·통신설비·집기 등 비품",
+      staffRule: "시설장 1명 · 사회복지사 1명(수급자 15명 이상) · 요양보호사 15명 이상(농어촌 5명 이상)",
+      areas: [
+        { key: "op", name: "기관운영", n: 8, score: 25 },
+        { key: "respect", name: "수급자존중", n: 6, score: 20 },
+        { key: "service", name: "서비스 제공", n: 8, score: 39 },
+        { key: "result", name: "서비스 결과", n: 4, score: 16 }
+      ]
+    },
+    day: {
+      key: "day",
+      name: "주야간보호",
+      kind: "재가",
+      count: 36,
+      total: 100,
+      cite: "평가 고시 별표 1 제2호 라목",
+      facilityRule: "시설 연면적 90㎡ 이상(이용정원 6명 이상이면 1명당 6.6㎡ 이상 생활실·침실 추가), 치매전담실 1실당 25명 이하",
+      staffRule: "시설장 1명 · 사회복지사 1명 이상 · 간호(조무)사 또는 물리(작업)치료사 1명 이상 · 요양보호사 이용자 7명당 1명(치매전담실 4명당 1명) · 사무원(25명 이상) · 조리원 1명 · 보조원 1명",
+      areas: [
+        { key: "op", name: "기관운영", n: 14, score: 27 },
+        { key: "respect", name: "수급자존중", n: 5, score: 18 },
+        { key: "service", name: "서비스 제공", n: 9, score: 33 },
+        { key: "result", name: "서비스 결과", n: 8, score: 22 }
+      ]
+    },
+    facility: {
+      key: "facility",
+      name: "노인요양시설",
+      kind: "시설",
+      count: 45,
+      total: 100,
+      cite: "평가 고시 별표 1 제1호 가목",
+      facilityRule: "입소정원 10명 이상, 입소정원 1명당 연면적 23.6㎡ 이상(초과 주차장 면적 제외), 치매전담실 1실당 16명 이하",
+      staffRule: "시설장 1명 · 사무국장(50명 이상) · 사회복지사 1명(100명 초과 시 100명마다 1명 추가) · 의사 또는 계약의사 1명 이상 · 간호(조무)사 입소자 25명당 1명 · 물리(작업)치료사 1명 · 요양보호사 입소자 2.1명당 1명(치매전담실 2명당 1명) · 사무원(50명 이상) · 영양사(1회 급식 50명 이상) · 조리원 입소자 25명당 1명 · 위생원 1명 · 관리인(50명 이상)",
+      areas: [
+        { key: "op", name: "기관운영", n: 12, score: 28 },
+        { key: "respect", name: "수급자존중", n: 11, score: 24 },
+        { key: "service", name: "서비스 제공", n: 11, score: 25 },
+        { key: "result", name: "서비스 결과", n: 11, score: 23 }
+      ]
+    }
+  };
+
+  /* ------------------------------------------------------------ 지표 (방문요양) */
+  var VISIT = [
+    { no: 1, area: "op", name: "운영규정", score: 2, desc: "기관운영에 필요한 운영규정을 충실하게 마련하여 비치합니다.", evid: [] },
+    { no: 2, area: "op", name: "직원 상담관리", score: 4, desc: "직원에 대해 정기적인 상담을 실시합니다.", evid: [] },
+    { no: 3, area: "op", name: "경력직", score: 1, desc: "기관에 2년 이상 근무한 직원의 비율이 높습니다.", evid: [] },
+    { no: 4, area: "op", name: "보수교육", score: 4, desc: "요양보호사가 보수교육에 참여합니다.", evid: [] },
+    { no: 5, area: "op", name: "직원교육", score: 5, desc: "직원이 담당업무를 알고 기관의 운영규정과 급여제공지침 등을 숙지할 수 있도록 노력합니다.", evid: [] },
+    { no: 6, area: "op", name: "직원인권보호", score: 4, desc: "안정적인 급여제공을 위해 직원의 인권을 보호하려고 노력합니다.", evid: [] },
+    { no: 7, area: "op", name: "직원권익향상", score: 4, desc: "직원의 권익향상을 위해 노력합니다.", evid: [] },
+    { no: 8, area: "op", name: "질향상 노력", score: 1, desc: "서비스 질 향상을 위해 노력합니다.", evid: [] },
+
+    { no: 9, area: "respect", name: "건강검진", score: 5, desc: "직원은 정기적으로 건강검진을 실시합니다.", evid: [] },
+    { no: 10, area: "respect", name: "급여제공안내", score: 3, desc: "수급자는 기관으로부터 급여제공 관련 사항에 대해 설명을 듣습니다.", evid: [] },
+    { no: 11, area: "respect", name: "방문상담관리", score: 4, desc: "정기적으로 방문상담을 실시하고 수급자의 상태를 관리합니다.", evid: [] },
+    { no: 12, area: "respect", name: "시간준수", score: 2, desc: "직원은 급여제공 시간을 준수합니다.", evid: [] },
+    { no: 13, area: "respect", name: "정보제공", score: 1, desc: "수급자에게 급여이용과 관련된 정보를 제공합니다.", evid: [] },
+    { no: 14, area: "respect", name: "노인인권보호", score: 5, desc: "노인인권보호를 위해 노력합니다.", evid: [] },
+
+    { no: 15, area: "service", name: "욕구사정", score: 2, desc: "수급자의 욕구사정을 정기적으로 실시합니다.", evid: [] },
+    { no: 16, area: "service", name: "위험도 평가", score: 6, desc: "수급자의 낙상 및 욕창위험도, 인지기능 상태를 정기적으로 평가합니다.", evid: [] },
+    { no: 17, area: "service", name: "급여제공계획 수립 및 제공", score: 6, desc: "수급자의 개별욕구를 반영하여 급여제공계획을 세우고 계획에 따라 급여를 제공합니다.", evid: [] },
+    { no: 18, area: "service", name: "급여제공계획변경", score: 7, desc: "수급자별 급여제공계획 변경 시 보호자에게 안내합니다.", evid: [] },
+    { no: 19, area: "service", name: "직원변경", score: 6, desc: "수급자는 급여제공직원이 바뀌어도 동일한 수준의 급여를 제공받습니다.", evid: [] },
+    { no: 20, area: "service", name: "응급상황대응", score: 5, desc: "응급상황 발생 시 대응방법을 알고 있습니다.", evid: [] },
+    { no: 21, area: "service", name: "수급자 낙상예방", score: 5, desc: "수급자의 낙상을 예방하기 위한 활동을 합니다.", evid: [] },
+    { no: 22, area: "service", name: "수급자 인지돌봄", score: 2, desc: "수급자의 다양한 인지 상황에 대해 알고 있습니다.", evid: [] },
+
+    { no: 23, area: "result", name: "사례관리", score: 5, desc: "사례관리 회의를 정기적으로 실시합니다.", evid: [] },
+    { no: 24, area: "result", name: "급여제공 결과평가", score: 8, desc: "수급자별 급여제공계획에 따른 급여제공 결과를 정기적으로 평가하여 기록합니다.", evid: [] },
+    { no: 25, area: "result", name: "등급현황", score: 1, desc: "기관의 급여를 제공받은 수급자의 등급이 유지·호전되었습니다.", evid: [] },
+    { no: 26, area: "result", name: "제도안내", score: 2, desc: "수급자의 존엄한 삶을 위한 자기 선택권을 존중하기 위해 노력하고 있습니다.", evid: [] }
+  ];
+
+  /* ---------------------------------------------------------- 지표 (주야간보호) */
+  var DAY = [
+    { no: 1, area: "op", name: "운영규정", score: 1, desc: "기관운영에 필요한 운영규정을 충실하게 마련하여 비치합니다.", evid: [] },
+    { no: 2, area: "op", name: "사업계획", score: 1, desc: "체계적인 기관운영을 위해 연도별 사업계획을 수립합니다.", evid: [] },
+    { no: 3, area: "op", name: "인력기준", score: 1, desc: "인력기준을 준수하며 법적 기준보다 추가 배치하여 운영합니다.", evid: [] },
+    { no: 4, area: "op", name: "경력직", score: 1, desc: "기관에 2년 이상 근무한 직원의 비율이 높습니다.", evid: [] },
+    { no: 5, area: "op", name: "보수교육", score: 1, desc: "요양보호사가 보수교육에 참여합니다.", evid: [] },
+    { no: 6, area: "op", name: "직원교육", score: 2, desc: "직원이 담당업무를 알고 기관의 운영규정과 급여제공지침 등을 숙지할 수 있도록 노력합니다.", evid: [] },
+    { no: 7, area: "op", name: "직원인권보호", score: 2, desc: "안정적인 급여제공을 위해 직원의 인권을 보호하려고 노력합니다.", evid: [] },
+    { no: 8, area: "op", name: "직원권익향상", score: 4, desc: "직원의 권익향상을 위해 노력합니다.", evid: [] },
+    { no: 9, area: "op", name: "안전하고 쾌적한 환경조성", score: 2, desc: "수급자가 안전하고 쾌적한 생활을 할 수 있도록 시설환경을 관리합니다.", evid: [] },
+    { no: 10, area: "op", name: "낙상예방 환경조성", score: 4, desc: "수급자의 낙상을 방지하기 위하여 시설환경을 안전하게 관리합니다.", evid: [] },
+    { no: 11, area: "op", name: "재난상황대응", score: 2, desc: "화재, 지진 등 재난 상황에 대비할 수 있도록 훈련을 실시합니다.", evid: [] },
+    { no: 12, area: "op", name: "응급상황대응", score: 3, desc: "응급상황에 대처할 수 있는 체계를 갖추며 수급자 응급상황 발생 시 대응할 수 있습니다.", evid: [] },
+    { no: 13, area: "op", name: "시설안전", score: 2, desc: "소방시설을 갖추고 정기적으로 점검하고 있습니다.", evid: [] },
+    { no: 14, area: "op", name: "질향상 노력", score: 1, desc: "서비스 질 향상을 위해 노력합니다.", evid: [] },
+
+    { no: 15, area: "respect", name: "건강검진", score: 3, desc: "직원은 정기적으로 건강검진을 실시합니다.", evid: [] },
+    { no: 16, area: "respect", name: "감염관리", score: 4, desc: "수급자와 직원의 안전을 위해 감염관리 활동을 실시하며, 감염병 발생 시 필요한 조치를 합니다.", evid: [] },
+    { no: 17, area: "respect", name: "소통노력", score: 4, desc: "수급자(보호자)와 소통하기 위해 노력합니다.", evid: [] },
+    { no: 18, area: "respect", name: "정보제공", score: 1, desc: "수급자에게 급여이용과 관련된 정보를 제공합니다.", evid: [] },
+    { no: 19, area: "respect", name: "노인인권보호", score: 6, desc: "노인인권보호를 위해 노력합니다.", evid: [] },
+
+    { no: 20, area: "service", name: "욕구사정", score: 2, desc: "수급자의 욕구사정을 정기적으로 실시합니다.", evid: [] },
+    { no: 21, area: "service", name: "위험도평가", score: 6, desc: "수급자의 낙상 및 욕창 위험도, 인지기능 상태를 정기적으로 평가합니다.", evid: [] },
+    { no: 22, area: "service", name: "급여제공계획 수립 및 제공", score: 4, desc: "수급자의 개별욕구를 반영하여 급여제공계획을 세우고 계획에 따라 급여를 제공합니다.", evid: [] },
+    { no: 23, area: "service", name: "투약 및 약품관리", score: 2, desc: "의약품을 안전하게 관리하고 정확하게 투약합니다.", evid: [] },
+    { no: 24, area: "service", name: "신체기능 프로그램", score: 4, desc: "정기적으로 신체기능 프로그램을 제공합니다.", evid: [] },
+    { no: 25, area: "service", name: "인지기능 프로그램", score: 4, desc: "정기적으로 인지기능 프로그램을 제공합니다.", evid: [] },
+    { no: 26, area: "service", name: "사회적응 프로그램", score: 4, desc: "정기적으로 사회적응 프로그램을 제공합니다.", evid: [] },
+    { no: 27, area: "service", name: "기능회복훈련", score: 3, desc: "수급자의 일상생활 유지를 위해 개인의 신체 상태를 반영한 기능회복훈련 계획을 수립하고 훈련을 실시합니다.", evid: [] },
+    { no: 28, area: "service", name: "이동서비스수칙", score: 4, desc: "이동서비스 수칙을 마련하여 수급자(보호자)에게 알립니다.", evid: [] },
+
+    { no: 29, area: "result", name: "사례관리", score: 4, desc: "사례관리 회의를 정기적으로 실시합니다.", evid: [] },
+    { no: 30, area: "result", name: "외부기관연계", score: 1, desc: "응급 및 의료적인 조치가 필요한 경우 의료기관에 연계합니다.", evid: [] },
+    { no: 31, area: "result", name: "등급현황", score: 1, desc: "기관의 급여를 제공받은 수급자의 등급이 유지·호전되었습니다.", evid: [] },
+    { no: 32, area: "result", name: "백신 접종률", score: 1, desc: "수급자의 환절기 건강관리를 위해 예방접종을 실시합니다.", evid: [] },
+    { no: 33, area: "result", name: "식사(간식) 제공결과", score: 4, desc: "수급자에게 건강하고 맛있는 식사를 제공하기 위해 노력합니다.", evid: [] },
+    { no: 34, area: "result", name: "급여제공 결과평가", score: 7, desc: "수급자별 급여제공계획에 따른 급여제공결과를 정기적으로 평가하여 기록합니다.", evid: [] },
+    { no: 35, area: "result", name: "제도안내", score: 1, desc: "수급자의 존엄한 삶을 위한 자기 선택권을 존중하기 위해 노력하고 있습니다.", evid: [] },
+    { no: 36, area: "result", name: "급여 만족도", score: 3, desc: "수급자는 본인이 제공받고 있는 급여에 만족합니다.", evid: [] }
+  ];
+
+  /* ------------------------------------------------------- 지표 (노인요양시설) */
+  var FACILITY = [
+    { no: 1, area: "op", name: "운영규정", score: 1, desc: "기관운영에 필요한 운영규정을 충실하게 마련하여 비치합니다.", evid: [] },
+    { no: 2, area: "op", name: "사업계획 및 평가", score: 2, desc: "체계적인 기관운영을 위해 연도별 사업계획을 수립하고 평가 후 차기연도 계획에 반영합니다.", evid: [] },
+    { no: 3, area: "op", name: "운영위원회", score: 3, desc: "운영위원회를 정기적으로 개최하고, 그 결과를 기관운영에 반영합니다.", evid: [] },
+    { no: 4, area: "op", name: "직원교육", score: 2, desc: "직원이 기관의 운영규정과 급여제공지침 등을 숙지할 수 있도록 노력합니다.", evid: [] },
+    { no: 5, area: "op", name: "직원건강관리", score: 4, desc: "직원의 건강관리를 위해 노력하고, 정기검진을 매년 실시합니다.", evid: [] },
+    { no: 6, area: "op", name: "직원권익향상", score: 3, desc: "직원의 권익향상을 위해 노력합니다.", evid: [] },
+    { no: 7, area: "op", name: "직원인권보호", score: 2, desc: "직원의 인권을 보호하기 위해 노력합니다.", evid: [] },
+    { no: 8, area: "op", name: "질향상노력", score: 1, desc: "노인장기요양 제도 발전과 서비스 질을 향상하기 위해 노력합니다.", evid: [] },
+    { no: 9, area: "op", name: "안전하고 쾌적한 환경조성", score: 3, desc: "수급자가 안전하고 쾌적한 환경에서 생활할 수 있도록 시설환경을 관리합니다.", evid: [] },
+    { no: 10, area: "op", name: "낙상예방 환경조성", score: 3, desc: "수급자의 낙상을 방지하기 위해 시설환경을 안전하게 관리합니다.", evid: [] },
+    { no: 11, area: "op", name: "재난상황대응", score: 2, desc: "화재, 지진 등 재난 상황에 대비할 수 있도록 훈련을 실시합니다.", evid: [] },
+    { no: 12, area: "op", name: "시설안전", score: 2, desc: "화재 등 재난 상황에 대비할 수 있도록 시설 설비를 관리합니다.", evid: [] },
+
+    { no: 13, area: "respect", name: "수급자(보호자) 참여강화", score: 3, desc: "기관운영 및 서비스 제공과정에서 수급자와 보호자의 의견이 충분히 반영되도록 노력합니다.", evid: [] },
+    { no: 14, area: "respect", name: "가족 및 지역사회 교류", score: 2, desc: "가족 및 지역사회와 교류를 통해 수급자의 사회관계 증진을 위해 노력합니다.", evid: [] },
+    { no: 15, area: "respect", name: "수급자의 권리", score: 3, desc: "수급자의 존엄성과 개인의 권리를 보장하기 위해 노력합니다.", evid: [] },
+    { no: 16, area: "respect", name: "개별욕구존중", score: 2, desc: "수급자의 개인별 욕구를 급여에 반영할 수 있도록 노력합니다.", evid: [] },
+    { no: 17, area: "respect", name: "야간보호", score: 2, desc: "야간에 수급자의 안전을 위해 노력합니다.", evid: [] },
+    { no: 18, area: "respect", name: "정보제공", score: 1, desc: "수급자에게 급여이용에 대한 정보를 제공하여 급여선택권 보장을 위해 노력합니다.", evid: [] },
+    { no: 19, area: "respect", name: "노인인권보호", score: 3, desc: "수급자 학대를 예방하고, 신체적 제한을 하지 않는 등 노인인권보호를 위해 노력합니다.", evid: [] },
+    { no: 20, area: "respect", name: "생애말기돌봄", score: 2, desc: "수급자의 생애말기 돌봄을 준비하기 위해 노력합니다.", evid: [] },
+
+    { no: 21, area: "respect", name: "응급상황 대응체계", score: 2, desc: "응급상황에 관한 대응체계를 갖추고, 응급상황 발생 시 적절히 대처합니다.", evid: [] },
+    { no: 22, area: "respect", name: "감염관리", score: 2, desc: "수급자와 직원의 안전을 위해 감염관리 활동을 실시하며, 감염병 발생 시 필요한 조치를 합니다.", evid: [] },
+    { no: 23, area: "respect", name: "수급자 건강관리", score: 2, desc: "수급자에 대한 감염병 건강진단을 정기적으로 실시합니다.", evid: [] },
+
+    { no: 24, area: "service", name: "통합적사정", score: 2, desc: "수급자의 건강상태와 개인적 특성 등을 고려한 종합적 욕구사정을 실시합니다.", evid: [] },
+    { no: 25, area: "service", name: "급여제공계획수립 및 제공", score: 2, desc: "종합적인 욕구사정 등을 바탕으로 개별 급여제공계획을 세우고, 급여제공계획에 따라 급여를 제공합니다.", evid: [] },
+    { no: 26, area: "service", name: "구강관리", score: 2, desc: "수급자의 구강청결과 구강건강을 위해 노력합니다.", evid: [] },
+    { no: 27, area: "service", name: "목욕 서비스", score: 2, desc: "수급자가 청결하고 쾌적한 신체 상태를 유지할 수 있도록 목욕 서비스를 제공합니다.", evid: [] },
+    { no: 28, area: "service", name: "배설관리", score: 2, desc: "수급자의 기능 상태에 따라 배설서비스를 제공합니다.", evid: [] },
+    { no: 29, area: "service", name: "욕창예방 및 관리", score: 4, desc: "욕창발생 위험이 있는 수급자를 관리하고 욕창발생 수급자에 대해 적절히 조치합니다.", evid: [] },
+    { no: 30, area: "service", name: "투약 및 약품관리", score: 3, desc: "약품을 안전하게 관리하고, 수급자의 투약 관련 정보를 숙지하여 정확하게 투약합니다.", evid: [] },
+    { no: 31, area: "service", name: "신체기능 프로그램", score: 2, desc: "수급자의 신체 특성을 고려한 서비스 제공을 위해 노력합니다.", evid: [] },
+    { no: 32, area: "service", name: "인지기능 프로그램", score: 2, desc: "치매 등 수급자의 개별 특성을 고려한 서비스 제공을 위해 노력합니다.", evid: [] },
+    { no: 33, area: "service", name: "여가활동 프로그램", score: 2, desc: "수급자의 다양한 여가활동 욕구 충족을 위한 프로그램을 실시합니다.", evid: [] },
+    { no: 34, area: "service", name: "기능회복훈련 계획", score: 2, desc: "수급자의 신체 상태를 반영하여 일상생활 유지에 필요한 기능회복훈련 계획을 수립합니다.", evid: [] },
+
+    { no: 35, area: "result", name: "기능회복훈련", score: 3, desc: "수급자의 잔존능력 유지를 위해 개별 훈련을 실시합니다.", evid: [] },
+    { no: 36, area: "result", name: "관절구축 예방", score: 1, desc: "입소 후 급여를 제공받은 수급자의 관절 구축을 예방합니다.", evid: [] },
+    { no: 37, area: "result", name: "급여제공결과평가", score: 2, desc: "급여제공에 대한 결과를 정기적으로 평가하고 기록합니다.", evid: [] },
+    { no: 38, area: "result", name: "사례관리", score: 2, desc: "수급자에 대한 체계적인 사례관리를 실시합니다.", evid: [] },
+    { no: 39, area: "result", name: "간호 및 의료서비스", score: 2, desc: "수급자에게 적정한 간호 및 의료서비스 제공을 위해 노력합니다.", evid: [] },
+    { no: 40, area: "result", name: "체중관리", score: 2, desc: "수급자의 체중을 주기적으로 파악하여, 건강을 관리합니다.", evid: [] },
+    { no: 41, area: "result", name: "백신 접종률", score: 1, desc: "수급자의 환절기 건강관리를 위해 예방접종을 실시합니다.", evid: [] },
+    { no: 42, area: "result", name: "욕창 회복관리", score: 2, desc: "수급자의 피부를 관리하여 욕창이 회복되도록 노력합니다.", evid: [] },
+    { no: 43, area: "result", name: "장기근속 현황", score: 1, desc: "안정적으로 장기요양 서비스를 제공하는 장기근속 직원이 많습니다.", evid: [] },
+    { no: 44, area: "result", name: "식사(간식) 제공결과", score: 4, desc: "수급자의 욕구를 반영한 식사를 제공하기 위해 노력합니다.", evid: [] },
+    { no: 45, area: "result", name: "서비스 만족도조사(유선)", score: 3, desc: "보호자는 기관에서 제공하는 서비스에 만족합니다.", evid: [] }
+  ];
+
+  var INDICATORS = { visit: VISIT, day: DAY, facility: FACILITY };
+
+  /* ------------------------------------------------------------ 갱신 심사 기준 */
+  var REVIEW_CRITERIA = [
+    { key: "disposition", label: "행정처분 내용", law: "시행규칙 제24조①1", desc: "기관장·대표자·종사자가 노인장기요양보험법 제37조·제37조의5, 사회복지사업법·노인복지법 등에 따라 받은 행정처분", weight: 30 },
+    { key: "standard", label: "시설·인력 기준", law: "시행규칙 제24조①2", desc: "시행규칙 제23조②의 시설 및 인력 기준(재가: 노인복지법 시행규칙 별표 9 / 시설: 별표 4)", weight: 25 },
+    { key: "eval", label: "평가 결과", law: "시행규칙 제24조①3", desc: "시행규칙 제38조①에 따른 해당 기관의 장기요양기관 평가 결과(최근 정기평가 등급)", weight: 25 },
+    { key: "history", label: "급여 제공 이력", law: "시행규칙 제24조①4", desc: "급여 제공 실적·중단·부당청구 등 이력", weight: 15 },
+    { key: "local", label: "지자체 추가 기준", law: "시행규칙 제24조①5", desc: "지자체장이 심사에 필요하다고 정하는 사항(지역 수요, 자체점검표 등)", weight: 5 }
+  ];
+
+  /* ---------------------------------------------------------------- 위험 신호 */
+  var RISK_RULES = [
+    { key: "cancel3y", label: "지정취소 후 3년 미경과", level: "critical", point: 40, note: "지정취소 후 3년이 지나지 않은 자(법인은 대표자 포함)는 다시 지정받을 수 없습니다(법 제37조⑧)." },
+    { key: "suspend", label: "업무정지 기간 중", level: "critical", point: 40, note: "업무정지명령을 받고 기간이 지나지 않으면 지정받을 수 없습니다(법 제37조⑧2호)." },
+    { key: "disqual", label: "결격사유 해당", level: "critical", point: 40, note: "법 제32조의2 결격사유에 해당하면 지정이 취소됩니다(법 제37조①2의2)." },
+    { key: "fake", label: "거짓·부정한 방법으로 지정", level: "critical", point: 40, note: "거짓·부정한 방법으로 지정받은 경우 지정이 반드시 취소됩니다(법 제37조①1)." },
+    { key: "abuse", label: "노인학대 행정처분", level: "critical", point: 35, note: "노인학대 관련 처분은 평가등급이 최하위로 조정되고 갱신 심사에서도 중대 사유입니다." },
+    { key: "billing2", label: "부당청구 2차 이상", level: "critical", point: 35, note: "부당청구 2차 위반은 지정취소 기준입니다(시행규칙 별표 2)." },
+    { key: "billing1", label: "부당청구 1차(업무정지)", level: "high", point: 22, note: "부당청구 1차는 업무정지이며, 31일 이상이면 평가등급 2단계 하향 대상입니다." },
+    { key: "dispose", label: "최근 5년 행정처분 이력", level: "high", point: 20, note: "행정처분 내용은 갱신 심사의 첫 번째 고려사항입니다(시행규칙 제24조①1). 처분 종류(시정명령·업무정지·부당청구 등)와 이행 여부에 따라 위험이 크게 달라지므로, 풀버전에서 종류별로 입력해 정확한 위험도와 제출할 이행 증빙을 확인하세요." },
+    { key: "standardFail", label: "시설·인력 기준 미달", level: "high", point: 24, note: "지정기준 부적합은 경고 → 7일 → 15일 → 지정취소 순으로 처분됩니다(별표 2)." },
+    { key: "staff21", label: "요양보호사 2.1:1 미충족(시설)", level: "high", point: 18, note: "2026.12.31까지 2.1명당 1명을 충족해야 합니다(노인복지법 시행규칙 부칙 제2조). 미충족 시 수가·감액에 영향을 줍니다." },
+    { key: "evalDE", label: "최근 평가 D·E등급", level: "high", point: 18, note: "평가 결과는 갱신 심사 고려사항입니다(시행규칙 제24조①3). D·E는 대면심사·현장심사로 이어지기 쉽습니다." },
+    { key: "late", label: "갱신 신청 기한(D-90) 경과", level: "high", point: 20, note: "유효기간이 끝나기 90일 전까지 신청해야 합니다(법 제32조의4①). 기한을 넘기면 관할과 즉시 상의해야 합니다." },
+    { key: "records", label: "급여제공 기록 누락", level: "mid", point: 10, note: "평가 결과평가·기록 지표(방문요양 24번 8점, 주야간 34번 7점)의 핵심 증빙입니다." },
+    { key: "rights", label: "인권 지표 취약(5점 미만)", level: "mid", point: 10, note: "시설급여 평가에서 노인인권보호(3점)+직원인권보호(2점) 합산이 5점 미만이면 가산금 지급 제외 대상이 될 수 있습니다(2025년도 시설급여 평가 추진계획)." },
+    { key: "capacity", label: "정원 대비 인력 여유 없음", level: "mid", point: 8, note: "결원·휴직 시 기준 미달로 이어질 수 있습니다. 대체 인력 계획을 문서로 남기세요." }
+  ];
+
+  /* ------------------------------------------------------------- 일정 마일스톤 */
+  var MILESTONES = [
+    { d: -180, key: "open", label: "갱신 신청 접수 시작", note: "유효기간 만료 180일 전부터 신청할 수 있습니다(보건복지부 2025.4.29. 보도자료).", kind: "law" },
+    { d: -150, key: "prep", label: "자체점검 1차 완료", note: "지표별 증빙을 모아 취약 항목을 먼저 보완합니다.", kind: "plan" },
+    { d: -120, key: "docs", label: "일반현황·사업계획서·운영규정 초안", note: "갱신은 일반현황 서류 1부가 기본이지만, 지자체가 추가자료를 요구할 수 있습니다(법 제32조의4②).", kind: "plan" },
+    { d: -90, key: "deadline", label: "갱신 신청 법정 마감", note: "유효기간 끝나기 90일 전까지 신청(법 제32조의4①).", kind: "law" },
+    { d: -60, key: "onsite", label: "현장심사·대면심사 대비", note: "추가자료 요구·현장심사가 있을 수 있습니다(법 제32조의4②). 면접 Q&A로 대비합니다.", kind: "plan" },
+    { d: -30, key: "final", label: "최종 점검·서류 사본 정리", note: "제출본과 동일한 사본을 보관하고, 심사위원회 일정을 확인합니다.", kind: "plan" },
+    { d: -7, key: "confirm", label: "심사 결과·보완 요구 확인", note: "심사가 유효기간 내에 끝나지 않아도 결정 전까지 지정은 유효합니다(법 제32조의4③).", kind: "law" },
+    { d: 0, key: "expire", label: "기존 지정 유효기간 만료", note: "갱신 결정이 나기 전까지는 종전 지정이 유효한 것으로 봅니다(법 제32조의4③).", kind: "law" }
+  ];
+
+  /* ---------------------------------------------------------------- 등급 구간 */
+  var GRADES = [
+    { g: "A", min: 90, label: "최우수", color: "#067647", bg: "#DCFAE6" },
+    { g: "B", min: 80, label: "우수", color: "#0B7A6B", bg: "#E6F4F1" },
+    { g: "C", min: 70, label: "양호", color: "#B54708", bg: "#FEF0C7" },
+    { g: "D", min: 60, label: "보통", color: "#B42318", bg: "#FEE4E2" },
+    { g: "E", min: 0, label: "미흡", color: "#912018", bg: "#FEE4E2" }
+  ];
+
+  /* ------------------------------------------------------------ 별지 19호 서류 */
+  var FORM19 = {
+    title: "장기요양기관 지정(지정갱신)신청서",
+    law: "노인장기요양보험법 시행규칙 별지 제19호서식(2025.12.12. 개정)",
+    period: "처리기간 30일",
+    fee: "수수료 없음",
+    newDocs: [
+      "일반현황·인력현황 및 시설현황을 적은 서류 각 1부(서식 제2쪽~제6쪽 양식)",
+      "사업자등록증 또는 고유번호증 사본 1부(행정정보 공동이용 확인 시 생략)",
+      "사업계획서 및 운영규정 각 1부"
+    ],
+    renewDocs: [
+      "일반현황을 적은 서류 1부(서식 제2쪽 양식)"
+    ],
+    fields: [
+      "① 신청인(대표자) 성명", "② 주민등록번호", "③ 주소", "④ 전화번호",
+      "⑤ 신청사항(신규지정 / 지정갱신)", "⑥ 기관명", "⑦ 법인등록번호", "⑧ 법인명",
+      "⑨ 고유번호(사업자등록번호)", "⑩ 설립형태", "⑪ 기관유형(급여종류 및 형태)", "⑫ 소재지·전화·팩스·전자우편"
+    ],
+    pledge: "공단 장기요양기관회원 가입 및 급여 내용·시설·인력 현황 게시, 게시 정보가 사실과 다를 경우 공단이 확인·수정하는 데 동의"
+  };
+
+  /* ------------------------------------------------------------- 갱신 체크리스트 */
+  var CHECKLIST = [];
+
+  /* ------------------------------------------------------------------ 근거 표 */
+  var SOURCES = [
+    { k: "지정 유효기간 6년", v: "노인장기요양보험법 제32조의3", d: "지정을 받은 날부터 6년" },
+    { k: "갱신 신청 기한", v: "같은 법 제32조의4①", d: "유효기간이 끝나기 90일 전까지 신청" },
+    { k: "갱신 신청 기간(운영)", v: "보건복지부 보도자료 2025.4.29.", d: "유효기간 만료 180일 전부터 90일 전까지, 2025.12. 기준 약 16,944개소 대상" },
+    { k: "추가자료·현장심사", v: "법 제32조의4②", d: "갱신 심사에 필요하면 추가자료 제출 요구·현장심사 가능" },
+    { k: "심사 미완료 시 효력", v: "법 제32조의4③", d: "심사 결정이 이루어질 때까지 지정이 유효한 것으로 봄" },
+    { k: "갱신 심사 고려사항", v: "시행규칙 제24조①", d: "행정처분 내용·시설인력 기준·평가 결과·급여 제공 이력·지자체 추가 기준" },
+    { k: "갱신 절차 준용", v: "시행규칙 제24조③", d: "절차·방법은 제23조를 준용('지정'→'지정 갱신')" },
+    { k: "신청 서류", v: "시행규칙 제23조①", d: "별지 제19호서식 + 일반현황·인력현황·시설현황 각 1부, 사업자등록증 사본, 사업계획서·운영규정 각 1부" },
+    { k: "지정심사위원회", v: "시행규칙 제23조③", d: "관계 공무원 1명 + 노인복지·장기요양 전문가 4명 이내(성별 고려), 구성·운영은 지자체장이 정함" },
+    { k: "평가 주기", v: "평가 고시(제2025-209호) 제4조①", d: "장기요양급여 종류별로 3년마다 정기평가" },
+    { k: "평가지표", v: "평가 고시 별표 1", d: "방문요양 26개/100점, 주야간보호 36개/100점, 노인요양시설 45개/100점" },
+    { k: "평가 등급", v: "2025년도 시설급여 정기평가 추진계획(공단)", d: "A 90점 이상 / B 80점 이상 / C 70점 이상 / D 60점 이상 / E 60점 미만" },
+    { k: "가산금", v: "평가 고시 제9조", d: "상위 10% & 최고등급 공단부담금 2%, 10~20% & 최고등급 1%, 품질개선 가산금(2025.12.16. 신설)" },
+    { k: "행정처분 기준", v: "시행규칙 별표 2", d: "지정기준 부적합 경고→7일→15일→지정취소, 부당청구 1차 업무정지·2차 지정취소" },
+    { k: "재지정 제한", v: "법 제37조⑧", d: "지정취소 후 3년이 지나지 않은 자(법인은 대표자 포함)는 지정 불가" },
+    { k: "처분 효과 승계", v: "법 제37조의4", d: "양수인·합병법인·같은 장소 운영자에게 3년간 승계" },
+    { k: "재가 시설·인력", v: "노인복지법 시행규칙 별표 9", d: "방문요양 전용면적 16.5㎡ 이상, 주야간보호 90㎡ 이상(6명 이상 1인당 6.6㎡ 추가), 요양보호사 7명당 1명" },
+    { k: "시설 시설·인력", v: "노인복지법 시행규칙 별표 4", d: "1인당 연면적 23.6㎡ 이상, 요양보호사 입소자 2.1명당 1명(2025.1.1. 시행)" },
+    { k: "2.1:1 경과조치", v: "노인복지법 시행규칙 부칙(보건복지부령 제1082호) 제2조", d: "2025.1.1. 당시 운영 중인 시설은 2026.12.31.까지 충족" }
+  ];
+
+  return {
+    VERSION: VERSION, BASE_DATE: BASE_DATE, BASE_LABEL: BASE_LABEL,
+    TYPES: TYPES, INDICATORS: INDICATORS,
+    REVIEW_CRITERIA: REVIEW_CRITERIA, RISK_RULES: RISK_RULES,
+    MILESTONES: MILESTONES, GRADES: GRADES, FORM19: FORM19,
+    CHECKLIST: CHECKLIST, SOURCES: SOURCES
+  };
+})();
+
+/* ============================================================================
+   LTC RENEWAL PACK — 서식·면접 문항 데이터
+   모든 문항은 평가 고시 별표 1 지표와 시행규칙 제24조의 심사 고려사항에서
+   도출한 '예상 질문'입니다. 실제 기출문제가 아니며, 답변은 기관이 자기 자료로
+   바꿔 쓰는 표준 구조입니다.
+   ============================================================================ */
+window.LTC_DOCS = (function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------ 면접 Q&A
+     cat: 심사전반 / 인력·노무 / 급여제공 / 권리·인권 / 안전·감염·재난 / 재무·회계 / 평가·개선 / 지역·운영
+  --------------------------------------------------------------------------- */
+  var QA = [];
+
+  /* ------------------------------------------------------------- 운영규정 조문 */
+  var RULES = [];
+
+  /* ------------------------------------------------------------ 사업계획서 항목 */
+  var PLAN = [];
+
+  /* ------------------------------------------------------- 부속 서식(문서 골격) */
+  var INFECTION = [];
+
+  var RIGHTS = [];
+
+  var DISASTER = [];
+
+  var STAFF_FORM = [];
+
+  return { QA: QA, RULES: RULES, PLAN: PLAN, INFECTION: INFECTION, RIGHTS: RIGHTS, DISASTER: DISASTER, STAFF_FORM: STAFF_FORM };
+})();
+</script>
+<script>/* ============================================================================
+   LTC RENEWAL PACK — 계산 엔진 (DOM 비의존, quickjs/브라우저 공용)
+   ============================================================================ */
+window.LTC_ENGINE = (function () {
+  "use strict";
+  var L = window.LTC;
+  var D = window.LTC_DOCS;
+
+  /* ------------------------------------------------------------------ 날짜 */
+  function parseDate(s) {
+    if (!s) return null;
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(s).trim());
+    if (!m) return null;
+    var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]));
+    if (isNaN(d.getTime())) return null;
+    return d;
+  }
+  function fmtDate(d) {
+    if (!d) return "";
+    return d.getUTCFullYear() + "-" + pad(d.getUTCMonth() + 1) + "-" + pad(d.getUTCDate());
+  }
+  function fmtDot(d) {
+    if (!d) return "";
+    return d.getUTCFullYear() + "." + pad(d.getUTCMonth() + 1) + "." + pad(d.getUTCDate());
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function addDays(d, n) {
+    var x = new Date(d.getTime());
+    x.setUTCDate(x.getUTCDate() + n);
+    return x;
+  }
+  function daysBetween(a, b) {
+    return Math.round((b.getTime() - a.getTime()) / 86400000);
+  }
+  function todayUTC() {
+    var n = new Date();
+    return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()));
+  }
+  function fmtWon(n) {
+    if (n === null || n === undefined || isNaN(n)) return "-";
+    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원";
+  }
+
+  /* ------------------------------------------------------------------ D-day */
+  function schedule(info, today) {
+    var exp = parseDate(info.expireDate);
+    if (!exp) return null;
+    var base = today || todayUTC();
+    var out = { expire: exp, dday: daysBetween(base, exp), items: [], phase: "", phaseLabel: "", color: "" };
+    L.MILESTONES.forEach(function (m) {
+      var date = addDays(exp, m.d);
+      var dd = daysBetween(base, date);
+      var state = dd < 0 ? "past" : (dd <= 30 ? "soon" : "future");
+      out.items.push({ key: m.key, label: m.label, note: m.note, kind: m.kind, date: date, dday: dd, state: state });
+    });
+    var d = out.dday;
+    if (d < 0) { out.phase = "expired"; out.phaseLabel = "유효기간 만료"; out.color = "#B42318"; }
+    else if (d <= 30) { out.phase = "critical"; out.phaseLabel = "최종 점검 구간"; out.color = "#B42318"; }
+    else if (d <= 90) { out.phase = "deadline"; out.phaseLabel = "법정 신청 마감 임박"; out.color = "#B54708"; }
+    else if (d <= 180) { out.phase = "window"; out.phaseLabel = "신청 가능 구간"; out.color = "#0B7A6B"; }
+    else { out.phase = "early"; out.phaseLabel = "준비 기간"; out.color = "#475467"; }
+    return out;
+  }
+
+  /* ---------------------------------------------------------------- 인력 계산 */
+  var JOB_LABEL = {
+    jang: "시설장", sw: "사회복지사", nurse: "간호사", aide: "간호조무사", pt: "물리(작업)치료사",
+    care: "요양보호사", cook: "조리원", office: "사무원", driver: "보조원(운전사)",
+    director: "사무국장", doc: "의사·계약의사", diet: "영양사", san: "위생원", manager: "관리인"
+  };
+
+  function workforce(type, n, opt) {
+    opt = opt || {};
+    var rural = !!opt.rural;
+    var rows = [];
+    function add(job, need, basis) { rows.push({ job: job, label: JOB_LABEL[job] || job, need: need, basis: basis }); }
+
+    if (type === "visit") {
+      add("jang", 1, "시설장 1명(상근)");
+      add("sw", n >= 15 ? 1 : 0, "수급자 15명 이상이면 1명");
+      add("care", rural ? 5 : 15, (rural ? "농어촌 5명" : "15명") + " 이상(최소 인원, 비율 아님)");
+    } else if (type === "day") {
+      add("jang", 1, "시설장 1명(상근)");
+      if (n >= 10) {
+        add("sw", 1, "이용자 10명 이상 1명 이상");
+        add("nurse", 1, "간호사·간호조무사·물리(작업)치료사 중 1명 이상(아래 3직종 합산으로 판정)");
+        add("care", Math.max(1, Math.ceil(n / 7)), "이용자 7명당 1명(올림)");
+        add("office", n >= 25 ? 1 : 0, "이용자 25명 이상 1명");
+        add("cook", 1, "조리원 1명(위탁 시 면제 가능)");
+        add("driver", 1, "보조원(운전사) 1명");
+      } else {
+        add("nurse", 1, "이용자 10명 미만: 간호사·간호조무사 중 1명 이상");
+        add("cook", 1, "조리원 1명(위탁 시 면제 가능)");
+      }
+    } else if (type === "facility") {
+      add("jang", 1, "시설의 장 1명");
+      if (n >= 30) {
+        add("director", n >= 50 ? 1 : 0, "입소자 50명 이상 1명(사무국장)");
+        add("sw", 1 + Math.ceil(Math.max(0, n - 100) / 100), "1명 + 100명 초과 시 100명마다 1명");
+        add("doc", 1, "의사 또는 계약의사 1명 이상(협약 시 면제 가능)");
+        add("nurse", Math.max(1, Math.round(n / 25)), "입소자 25명당 1명(반올림)");
+        add("pt", 1 + Math.ceil(Math.max(0, n - 100) / 100), "1명 + 100명 초과 시 100명마다 1명");
+        add("care", Math.max(1, Math.round(n / 2.1)), "입소자 2.1명당 1명(반올림)");
+        add("office", n >= 50 ? 1 : 0, "입소자 50명 이상 1명");
+        add("diet", opt.meal50 ? 1 : 0, "1회 급식인원 50명 이상 1명(위탁 시 면제 가능)");
+        add("cook", Math.max(1, Math.round(n / 25)), "입소자 25명당 1명(반올림)");
+        add("san", 1 + Math.ceil(Math.max(0, n - 100) / 100), "1명 + 100명 초과 시 100명마다 1명(세탁 위탁 시 면제 가능)");
+        add("manager", n >= 50 ? 1 : 0, "입소자 50명 이상 1명");
+      } else {
+        add("sw", 1, "사무국장·사회복지사 칸 합산 1명(아래 합산 판정)");
+        add("doc", 1, "의사 또는 계약의사 1명");
+        add("nurse", 1, "간호사 또는 간호조무사 1명");
+        add("care", Math.max(1, Math.round(n / 2.1)), "입소자 2.1명당 1명(반올림)");
+        add("cook", 1, "조리원 1명");
+      }
+    }
+    return rows;
+  }
+
+  /* 주야간보호 간호·물리 합산 판정용 그룹 */
+  function workforceGroups(type) {
+    if (type === "day") return [{ jobs: ["nurse", "aide", "pt"], label: "간호사·간호조무사·물리(작업)치료사 중 1명 이상" }];
+    if (type === "facility") return [];
+    return [];
+  }
+
+  function checkStaff(type, n, staff, opt) {
+    var rows = workforce(type, n, opt);
+    var groups = workforceGroups(type);
+    var out = { rows: [], missing: [], ok: true, totalNeed: 0, totalHave: 0 };
+    rows.forEach(function (r) {
+      var have = Number(staff[r.job] || 0);
+      var pass = have >= r.need;
+      out.rows.push({ job: r.job, label: r.label, need: r.need, have: have, pass: pass, basis: r.basis, group: false });
+      out.totalNeed += r.need; out.totalHave += have;
+      if (!pass && r.need > 0) { out.missing.push(r.label + " " + r.need + "명 필요 / " + have + "명"); out.ok = false; }
+    });
+    // 합산 판정: 주야간(간호·간호조무·물리) / 시설(간호·간호조무)
+    if (type === "day" && n >= 10) {
+      var sum = Number(staff.nurse || 0) + Number(staff.aide || 0) + Number(staff.pt || 0);
+      var idx = null;
+      out.rows.forEach(function (r, i) { if (r.job === "nurse") idx = i; });
+      if (idx !== null) {
+        out.rows[idx].have = sum;
+        out.rows[idx].pass = sum >= 1;
+        out.rows[idx].label = "간호(조무)사·물리(작업)치료사 합산";
+      }
+      out.missing = out.missing.filter(function (x) { return x.indexOf("간호사 ") !== 0; });
+      out.ok = out.rows.every(function (r) { return r.pass || r.need === 0; });
+      if (sum < 1) out.missing.push("간호사·간호조무사·물리(작업)치료사 중 1명 이상 필요");
+    }
+    if (type === "facility") {
+      var idx2 = null;
+      out.rows.forEach(function (r, i) { if (r.job === "nurse") idx2 = i; });
+      if (idx2 !== null) {
+        var sum2 = Number(staff.nurse || 0) + Number(staff.aide || 0);
+        var need2 = out.rows[idx2].need;
+        out.rows[idx2].have = sum2;
+        out.rows[idx2].pass = sum2 >= need2;
+        out.rows[idx2].label = "간호사·간호조무사";
+        out.rows[idx2].basis = "입소자 25명당 1명(간호사·간호조무사 합산)";
+        out.missing = out.missing.filter(function (x) { return x.indexOf("간호사 ") !== 0; });
+        out.ok = out.rows.every(function (r) { return r.pass || r.need === 0; });
+        if (sum2 < need2) out.missing.push("간호사·간호조무사 " + need2 + "명 필요 / " + sum2 + "명");
+      }
+    }
+    return out;
+  }
+
+  /* ------------------------------------------------------------- 시설 면적 판정 */
+  function areaCheck(type, n, area, livingArea) {
+    var out = { rules: [], ok: true };
+    area = Number(area || 0);
+    if (type === "visit") {
+      out.rules.push({ label: "시설전용면적 16.5㎡ 이상", need: 16.5, have: area, pass: area >= 16.5, unit: "㎡" });
+    } else if (type === "day") {
+      out.rules.push({ label: "시설 연면적 90㎡ 이상", need: 90, have: area, pass: area >= 90, unit: "㎡" });
+      if (n >= 6) {
+        var need2 = Math.round(n * 6.6 * 10) / 10;
+        var have2 = livingArea === "" || livingArea === null || livingArea === undefined ? null : Number(livingArea);
+        out.rules.push({
+          label: "생활실·침실 " + n + "명 × 6.6㎡ = " + need2 + "㎡ 이상",
+          need: need2, have: have2, pass: have2 === null ? null : have2 >= need2, unit: "㎡"
+        });
+      }
+    } else {
+      var need3 = Math.round(n * 23.6 * 10) / 10;
+      out.rules.push({ label: "입소정원 " + n + "명 × 23.6㎡ = " + need3 + "㎡ 이상", need: need3, have: area, pass: area >= need3, unit: "㎡" });
+    }
+    out.ok = out.rules.every(function (r) { return r.pass !== false; });
+    out.unknown = out.rules.some(function (r) { return r.pass === null; });
+    return out;
+  }
+
+  /* ------------------------------------------------------------------ 채점 */
+  function score(type, answers) {
+    var list = L.INDICATORS[type] || [];
+    var res = {
+      areas: {}, total: 0, got: 0, max: 0, totalAll: 0, maxAll: 0, grade: null, gradeLabel: "",
+      weak: [], missingEvid: [], answered: 0, count: list.length, na: 0
+    };
+    L.TYPES[type].areas.forEach(function (a) { res.areas[a.key] = { name: a.name, got: 0, max: 0, maxTotal: a.score, n: a.n }; });
+    list.forEach(function (ind) {
+      var st = answers[ind.no] || {};
+      var lv = st.level; // "full" | "part" | "none" | "na"
+      var a = res.areas[ind.area];
+      if (lv === "na") { res.na++; return; }
+      res.maxAll += ind.score;
+      if (!lv) return;
+      a.max += ind.score;
+      res.max += ind.score;
+      var got = lv === "full" ? ind.score : (lv === "part" ? ind.score / 2 : 0);
+      a.got += got;
+      res.got += got;
+      res.answered++;
+      if (lv === "none" || lv === "part") {
+        res.weak.push({ no: ind.no, name: ind.name, score: ind.score, lost: ind.score - got, level: lv, area: a.name });
+      }
+      if (!lv || lv === "full" || lv === "part") {
+        // 증빙 체크가 비어 있으면 누락 목록에
+        if (!st.evid || st.evid.length === 0) {
+          res.missingEvid.push({ no: ind.no, name: ind.name, evid: ind.evid });
+        }
+      }
+    });
+    res.total = res.max > 0 ? (res.got / res.max) * 100 : 0;
+    res.totalAll = res.maxAll > 0 ? (res.got / res.maxAll) * 100 : 0;
+    var g = L.GRADES.find(function (x) { return res.total >= x.min; }) || L.GRADES[L.GRADES.length - 1];
+    res.grade = g.g; res.gradeLabel = g.label; res.gradeColor = g.color; res.gradeBg = g.bg;
+    res.weak.sort(function (a, b) { return b.lost - a.lost; });
+    res.weak = res.weak.slice(0, 8);
+    return res;
+  }
+
+  /* --------------------------------------------------------------- 위험 진단 */
+  function risk(info, sch, staffChk, areaChk) {
+    var hits = [];
+    function hit(key) {
+      for (var i = 0; i < L.RISK_RULES.length; i++) if (L.RISK_RULES[i].key === key) return L.RISK_RULES[i];
+      return null;
+    }
+    var flags = info.flags || {};
+    Object.keys(flags).forEach(function (k) {
+      if (flags[k]) { var r = hit(k); if (r) hits.push(r); }
+    });
+    if (staffChk && !staffChk.ok) { var r1 = hit("standardFail"); if (r1 && hits.indexOf(r1) < 0) hits.push(r1); }
+    if (areaChk && areaChk.ok === false) { var r2 = hit("standardFail"); if (r2 && hits.indexOf(r2) < 0) hits.push(r2); }
+    if (info.type === "facility" && staffChk) {
+      var needCare = Math.max(1, Math.round(Number(info.cap || 0) / 2.1));
+      if (Number((info.staff || {}).care || 0) < needCare) { var r3 = hit("staff21"); if (r3) hits.push(r3); }
+    }
+    if (info.lastGrade === "D" || info.lastGrade === "E") { var r4 = hit("evalDE"); if (r4) hits.push(r4); }
+    if (!flags.applied) {
+      if (sch && sch.dday < 90 && sch.dday >= 0) { var r5 = hit("late"); if (r5) hits.push(r5); }
+      if (sch && sch.dday < 0) { var r5b = hit("late"); if (r5b) hits.push(r5b); }
+    }
+    var pts = 0; hits.forEach(function (h) { pts += h.point; });
+    var critical = hits.some(function (h) { return h.level === "critical"; });
+    var level, label, color;
+    if (critical || pts >= 50) { level = "critical"; label = "중대 위험"; color = "#912018"; }
+    else if (pts >= 25) { level = "high"; label = "고위험"; color = "#B42318"; }
+    else if (pts >= 10) { level = "mid"; label = "주의"; color = "#B54708"; }
+    else { level = "low"; label = "안정"; color = "#067647"; }
+    return { hits: hits, points: pts, level: level, label: label, color: color };
+  }
+
+  /* ------------------------------------------------------- 심사 기준별 준비도 */
+  function criteria(info, sch, staffChk, areaChk, sc) {
+    return L.REVIEW_CRITERIA.map(function (c) {
+      var st = "ok", note = "";
+      if (c.key === "disposition") {
+        var bad = (info.flags || {});
+        if (bad.fake || bad.cancel3y || bad.suspend || bad.disqual) { st = "bad"; note = "지정 자체에 영향을 주는 사유가 있습니다."; }
+        else if (bad.billing2 || bad.abuse) { st = "bad"; note = "중대 처분 이력이 있습니다."; }
+        else if (bad.billing1) { st = "warn"; note = "1차 처분 이력 — 이행 증빙이 필요합니다."; }
+        else note = "최근 5년 처분 이력 없음으로 입력되었습니다.";
+      } else if (c.key === "standard") {
+        if (!staffChk.ok || areaChk.ok === false) { st = "bad"; note = "인력·시설 기준 미달 항목이 있습니다."; }
+        else if (areaChk.unknown) { st = "warn"; note = "생활실·침실 면적을 확인해야 합니다."; }
+        else note = "인력·시설 기준 계산 결과 충족입니다.";
+      } else if (c.key === "eval") {
+        if (info.lastGrade === "E" || info.lastGrade === "D") { st = "bad"; note = "최근 평가 " + info.lastGrade + "등급 — 대면심사 대비가 필요합니다."; }
+        else if (info.lastGrade === "C") { st = "warn"; note = "C등급 — 취약 지표 증빙을 보강하세요."; }
+        else if (!info.lastGrade) { st = "warn"; note = "최근 평가등급이 입력되지 않았습니다."; }
+        else note = "최근 평가 " + info.lastGrade + "등급으로 입력되었습니다.";
+      } else if (c.key === "history") {
+        if (info.flags && info.flags.records) { st = "warn"; note = "급여제공 기록 누락 신호가 있습니다."; }
+        else note = "청구·제공 이력 특이사항 없음으로 입력되었습니다.";
+      } else {
+        note = "지자체 자체점검표·추가서류는 접수 전 관할에 확인하세요.";
+      }
+      return { key: c.key, label: c.label, law: c.law, desc: c.desc, state: st, note: note };
+    });
+  }
+
+  /* --------------------------------------------------------------- 서류 생성 */
+  function fill(t, info) {
+    var types = typeNames(info.typeList || [info.type]);
+    var gov = info.gov || "관할 시·군·구";
+    return String(t)
+      .replace(/\{org\}/g, info.org || "○○○센터")
+      .replace(/\{rep\}/g, info.rep || "○○○")
+      .replace(/\{region\}/g, info.region || "○○시 ○○구")
+      .replace(/\{addr\}/g, info.addr || "○○로 ○○")
+      .replace(/\{tel\}/g, info.tel || "○○○-○○○-○○○○")
+      .replace(/\{gov\}/g, gov)
+      .replace(/\{types\}/g, types)
+      .replace(/\{cap\}/g, info.cap || "○○")
+      .replace(/\{designDate\}/g, info.designDate || "○○○○-○○-○○")
+      .replace(/\{expireDate\}/g, info.expireDate || "○○○○-○○-○○")
+      .replace(/\{area\}/g, info.area || "○○")
+      .replace(/\{own\}/g, info.own || "○○")
+      .replace(/\{byl\}/g, info.type === "facility" ? "4" : "9");
+  }
+  function typeNames(list) {
+    return list.map(function (k) { return (L.TYPES[k] || {}).name || k; }).join("·");
+  }
+
+  function docGeneral(info, staffChk) {
+    var L1 = [];
+    L1.push("일 반 현 황");
+    L1.push("");
+    L1.push("① 기관명: " + (info.org || "○○○"));
+    L1.push("② 장기요양기관기호: " + (info.orgCode || "○○○○○"));
+    L1.push("③ 설치신고일: " + (info.reportDate || "○○○○-○○-○○") + " / 지정일: " + (info.designDate || "○○○○-○○-○○"));
+    L1.push("④ 입소(이용) 정원: " + (info.cap || "○○") + "명 / 급여 종류 및 형태: " + typeNames(info.typeList || [info.type]));
+    L1.push("⑤ 직원현황");
+    L1.push("   총원 " + (staffChk ? staffChk.totalHave : "○○") + "명");
+    L1.push("   시설의 장(관리책임자): " + ((info.staff || {}).jang || 0) + "명");
+    var order = ["sw", "doc", "nurse", "aide", "pt", "care", "cook", "office", "driver", "director", "diet", "san", "manager"];
+    order.forEach(function (k) {
+      var v = Number((info.staff || {})[k] || 0);
+      if (v > 0) L1.push("   " + JOB_LABEL[k] + ": " + v + "명");
+    });
+    L1.push("⑥ 기관규모: 대지면적 ○○㎡ / 건물면적 " + (info.area || "○○") + "㎡ / 소유형태: " + (info.own || "○○"));
+    L1.push("⑦ 홈페이지 주소: " + (info.homepage || "해당 없음"));
+    L1.push("");
+    L1.push("※ 갱신 신청 시 이 일반현황 서류 1부가 기본입니다. 지자체가 인력·시설현황을 요구하면");
+    L1.push("   별지 제19호서식 제3쪽~제6쪽 양식으로 함께 제출합니다.");
+    return L1.join("\n");
+  }
+
+  function docPlan(info) {
+    var out = [];
+    out.push("사 업 계 획 서");
+    out.push(info.org || "○○○");
+    out.push("(" + typeNames(info.typeList || [info.type]) + " · " + (info.expireDate ? info.expireDate.slice(0, 4) : "○○○○") + "년 갱신)");
+    out.push("");
+    out.push("※ 이 문서는 초안입니다. ○○로 표시된 부분과 통계 수치는 기관의 실제 자료로 채우세요.");
+    out.push("※ 확인하지 못한 수치는 추정해서 쓰지 말고 비워 두었다가 관할 자료로 채우십시오.");
+    out.push("");
+    D.PLAN.forEach(function (p) {
+      out.push("[" + p.n + "] " + p.t);
+      out.push(fill(p.body, info));
+      out.push("");
+    });
+    return out.join("\n");
+  }
+
+  function docRules(info) {
+    var out = [];
+    out.push("운 영 규 정");
+    out.push(info.org || "○○○");
+    out.push("");
+    out.push("※ 이 규정은 표준안입니다. 기관의 실제 조직·급여 종류에 맞게 수정하고, 개정 이력을 남기세요.");
+    out.push("");
+    var ch = "";
+    D.RULES.forEach(function (r) {
+      if (r.ch !== ch) { ch = r.ch; out.push(""); out.push("[" + ch + "]"); }
+      out.push(r.no);
+      out.push(fill(r.body, info));
+      out.push("");
+    });
+    return out.join("\n");
+  }
+
+  function docSection(list, info, title, note) {
+    var out = [];
+    out.push(title);
+    out.push(info.org || "○○○");
+    out.push("");
+    if (note) { out.push("※ " + note); out.push(""); }
+    list.forEach(function (x) {
+      out.push(x.h);
+      out.push(fill(x.t, info));
+      out.push("");
+    });
+    return out.join("\n");
+  }
+
+  function docChecklist(info, sch) {
+    var out = [];
+    out.push("지정갱신 신청 체크리스트");
+    out.push(info.org || "○○○");
+    out.push("유효기간 만료일: " + (info.expireDate || "○○○○-○○-○○") + (sch ? " (D" + (sch.dday >= 0 ? "-" + sch.dday : "+" + (-sch.dday)) + ")" : ""));
+    out.push("");
+    out.push("[별지 제19호서식 기준 제출 서류]");
+    out.push("· 신청서: 장기요양기관 지정(지정갱신)신청서 1부");
+    out.push("· 갱신: 일반현황 서류 1부");
+    out.push("· (지자체 요구 시) 인력현황·시설현황 각 1부");
+    out.push("· 사업자등록증 또는 고유번호증 사본 1부(행정정보 공동이용 시 생략)");
+    out.push("· 사업계획서 및 운영규정 각 1부");
+    out.push("· 처리기간 30일 / 수수료 없음");
+    out.push("");
+    L.CHECKLIST.forEach(function (g) {
+      out.push("[" + g.g + "]");
+      g.items.forEach(function (t) { out.push("  □ " + t); });
+      out.push("");
+    });
+    return out.join("\n");
+  }
+
+  function docEval(type, sc, info) {
+    var out = [];
+    out.push("자가점검 결과표 (참고용)");
+    out.push(info.org || "○○○");
+    out.push("기관유형: " + (L.TYPES[type] || {}).name + " · 지표 " + (L.TYPES[type] || {}).count + "개 / 100점");
+    out.push("");
+    out.push("점수: " + sc.total.toFixed(1) + " / 100  (예상 " + sc.grade + "등급 · " + sc.gradeLabel + ")");
+    out.push("※ 이 점수는 자체점검 결과이며 공단 평가 결과가 아닙니다.");
+    out.push("");
+    L.TYPES[type].areas.forEach(function (a) {
+      var r = sc.areas[a.key];
+      out.push("· " + a.name + ": " + r.got.toFixed(1) + " / " + r.max + "점");
+    });
+    out.push("");
+    out.push("[취약 지표]");
+    if (!sc.weak.length) out.push("  없음");
+    sc.weak.forEach(function (w) {
+      out.push("  - " + w.no + "번 " + w.name + " (" + w.level === "part" ? "부분" : "미흡" + ", 배점 " + w.score + ", 손실 " + w.lost.toFixed(1) + ")");
+    });
+    out.push("");
+    out.push("[증빙 미확인 지표]");
+    if (!sc.missingEvid.length) out.push("  없음");
+    sc.missingEvid.forEach(function (m) { out.push("  - " + m.no + "번 " + m.name + ": " + m.evid.join(", ")); });
+    return out.join("\n");
+  }
+
+  function docQA(cat) {
+    var out = [];
+    out.push("심사위원회 대면심사 예상 질문 · 1분 답변 스크립트");
+    out.push("※ 아래 문항은 평가지표와 갱신 심사 기준에서 도출한 예상 질문입니다. 실제 기출이 아닙니다.");
+    out.push("※ ○○ 부분은 기관의 실제 수치·자료로 바꾸어 말하십시오.");
+    out.push("");
+    var cur = "";
+    D.QA.forEach(function (q) {
+      if (cat && cat !== "all" && q.cat !== cat) return;
+      if (q.cat !== cur) { cur = q.cat; out.push(""); out.push("[" + cur + "]"); }
+      out.push("");
+      out.push("Q" + q.id + ". " + q.q);
+      out.push("  근거: " + q.basis);
+      out.push("  답변: " + q.answer);
+      out.push("  제시자료: " + q.evid.join(" / "));
+    });
+    return out.join("\n");
+  }
+
+  /* --------------------------------------------------------------- JSON 백업 */
+  function exportJSON(state) {
+    return JSON.stringify({
+      app: "LTC_RENEWAL_PACK", version: L.VERSION, savedAt: new Date().toISOString(),
+      info: state.info, answers: state.answers
+    }, null, 2);
+  }
+  function importJSON(text) {
+    var o = JSON.parse(text);
+    if (!o || o.app !== "LTC_RENEWAL_PACK") throw new Error("이 앱의 백업 파일이 아닙니다.");
+    return { info: o.info || {}, answers: o.answers || {} };
+  }
+
+  return {
+    parseDate: parseDate, fmtDate: fmtDate, fmtDot: fmtDot, addDays: addDays, daysBetween: daysBetween,
+    todayUTC: todayUTC, fmtWon: fmtWon,
+    schedule: schedule, workforce: workforce, checkStaff: checkStaff, areaCheck: areaCheck,
+    score: score, risk: risk, criteria: criteria,
+    docGeneral: docGeneral, docPlan: docPlan, docRules: docRules, docSection: docSection,
+    docChecklist: docChecklist, docEval: docEval, docQA: docQA,
+    exportJSON: exportJSON, importJSON: importJSON,
+    JOB_LABEL: JOB_LABEL, fill: fill, typeNames: typeNames
+  };
+})();
+</script>
+<script>/* ============================================================================
+   LTC RENEWAL PACK — Lite(무료 체험판) UI
+   ============================================================================ */
+(function () {
+  "use strict";
+  var L = window.LTC, E = window.LTC_ENGINE;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function num(id, d) { var el = $(id); var v = el ? parseFloat(el.value) : NaN; return isNaN(v) ? d : v; }
+  function str(id) { var el = $(id); return el ? el.value : ""; }
+  function chk(id) { var el = $(id); return !!(el && el.checked); }
+
+  function readInfo() {
+    var type = str("type") || "visit";
+    var flags = {
+      billing1: chk("f_bill"), billing2: false, abuse: false,
+      standardFail: chk("f_staff"), records: false, rights: false, capacity: false,
+      dispose: chk("f_disp"),
+      cancel3y: false, suspend: false, disqual: false, fake: false
+    };
+    return {
+      type: type, cap: num("cap", 0), expireDate: str("expireDate"), lastGrade: str("lastGrade"),
+      staff: {}, flags: flags, area: 0, livingArea: ""
+    };
+  }
+
+  function render() {
+    var info = readInfo();
+    var meta = L.TYPES[info.type];
+    var sch = E.schedule(info, E.todayUTC());
+
+    if (sch) {
+      $("l_dday").innerHTML = "D" + (sch.dday >= 0 ? "-" + sch.dday : "+" + (-sch.dday)) + "<small>일</small>";
+      $("l_dday").parentNode.className = "stat " + (sch.dday <= 30 ? "red" : sch.dday <= 90 ? "amber" : "teal");
+      $("l_calSub").textContent = "만료 " + E.fmtDot(sch.expire) + " · " + sch.phaseLabel;
+      var keyItems = sch.items.filter(function (it) { return ["open", "deadline", "onsite", "expire"].indexOf(it.key) >= 0; });
+      $("l_cal").innerHTML = keyItems.map(function (it) {
+        return '<div class="cal-item ' + it.state + ' ' + (it.kind === "law" ? "law" : "") + '">' +
+          '<div class="cal-date">' + E.fmtDot(it.date) + '</div>' +
+          '<div class="cal-main"><b>' + esc(it.label) + '</b><span>' + esc(it.note) + '</span></div>' +
+          '<div class="cal-dday">D' + (it.dday >= 0 ? "-" + it.dday : "+" + (-it.dday)) + '</div></div>';
+      }).join("");
+      var dl = sch.items.filter(function (it) { return it.key === "deadline"; })[0];
+      $("l_deadline").textContent = dl ? E.fmtDot(dl.date) + " 까지" : "-";
+    } else {
+      $("l_dday").innerHTML = "-";
+      $("l_cal").innerHTML = '<p class="hint">유효기간 만료일을 입력하세요.</p>';
+      $("l_deadline").textContent = "-";
+    }
+
+    // 위험도 (체험판은 핵심 신호만)
+    var rk = E.risk(info, sch, null, null);
+    $("l_level").textContent = rk.label;
+    $("l_level").style.color = rk.color;
+    $("l_lvCard").className = "stat " + (rk.level === "low" ? "green" : rk.level === "mid" ? "amber" : "red");
+
+    var wh = "";
+    if (!rk.hits.length) {
+      wh = '<div class="warn good">입력하신 범위에서는 중대한 위험 신호가 보이지 않습니다. 다만 실제 처분 이력과 인력·시설 기준은 관할에서 다시 확인하세요.</div>';
+    } else {
+      rk.hits.forEach(function (h) { wh += '<div class="warn">' + esc(h.label) + " — " + esc(h.note) + "</div>"; });
+    }
+    if (sch && sch.dday < 90 && sch.dday >= 0) {
+      wh += '<div class="warn">갱신 신청 법정 기한(유효기간 90일 전)이 지났거나 임박했습니다. 관할 시·군·구에 즉시 상의하세요.</div>';
+    }
+    wh += '<div class="warn info">풀버전에서는 인력배치·면적 기준을 자동 계산해 미달 항목까지 표시합니다.</div>';
+    $("l_warn").innerHTML = wh;
+
+    // 지표 5개
+    var list = L.INDICATORS[info.type].slice(0, 5);
+    $("l_indTitle").textContent = meta.name + " " + meta.count + "지표 미리보기";
+    $("l_rest").textContent = meta.count - 5;
+    $("l_ind").innerHTML = list.map(function (x) {
+      return '<div class="lite-item"><b>' + x.no + ". " + esc(x.name) + '</b><small>' + x.score + "점</small></div>";
+    }).join("");
+  }
+
+  function initModal() {
+    var m = $("modal");
+    function open() { m.classList.add("show"); }
+    function close() { m.classList.remove("show"); }
+    $("openModal").addEventListener("click", open);
+    $("openModal2").addEventListener("click", open);
+    $("closeModal").addEventListener("click", close);
+    m.addEventListener("click", function (e) { if (e.target === m) close(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    initModal();
+    render();
+    var els = document.querySelectorAll("#type, #expireDate, #cap, #lastGrade, #f_disp, #f_staff, #f_bill");
+    Array.prototype.forEach.call(els, function (el) {
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
+    });
+    $("btnCalc").addEventListener("click", render);
+  });
+})();
+</script>
+</body>
+</html>

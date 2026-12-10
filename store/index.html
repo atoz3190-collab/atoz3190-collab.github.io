@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NIA CREW &amp; NIA OFFICE 공식 스토어 — 굿즈 62종 · 이모티콘 · 실무 파일</title>
+<meta name="description" content="지은·서아·나린의 굿즈 62종(마플샵), 이모티콘(네이버 OGQ·LINE), 유튜브 쇼츠, 그리고 자영업자·기관 실무자를 위한 크몽 디지털 파일 13종과 무료 체험판 7종까지 — NIA CREW G1과 NIA OFFICE의 공식 판매처를 한 페이지에.">
+<meta name="theme-color" content="#0a0b12">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://atoz3190-collab.github.io/store/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NIA CREW G1 &amp; NIA OFFICE">
+<meta property="og:title" content="NIA CREW &amp; NIA OFFICE 공식 스토어">
+<meta property="og:description" content="굿즈 62종 · 이모티콘 · 실무 파일. 공식 판매처를 한 페이지에 모았습니다.">
+<meta property="og:image" content="https://atoz3190-collab.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://atoz3190-collab.github.io/store/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NIA CREW &amp; NIA OFFICE 공식 스토어">
+<meta name="twitter:description" content="굿즈 62종 · 이모티콘 · 실무 파일. 공식 판매처를 한 페이지에 모았습니다.">
+<meta name="twitter:image" content="https://atoz3190-collab.github.io/img/og.jpg">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b12'/%3E%3Cpath d='M18 46V18l28 28V18' fill='none' stroke='%23ff6fae' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<style>
+  :root{
+    --ink:#07080e;
+    --panel:rgba(255,255,255,.045);
+    --panel-2:rgba(255,255,255,.08);
+    --line:rgba(255,255,255,.09);
+    --line-2:rgba(255,255,255,.17);
+    --text:#f2f3f8;
+    --muted:#a7acc2;
+    --dim:#8b90a6;
+    --blue:#5b8cff;
+    --pink:#ff6fae;
+    --violet:#a97bff;
+    --mint:#3ddbc0;
+    --gold:#ffd166;
+    --grad:linear-gradient(100deg,var(--blue),var(--violet) 48%,var(--pink));
+    --r-lg:26px;
+    --r-md:20px;
+    --r-sm:14px;
+    --wrap:1120px;
+    --tb:62px;
+    --font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans","Yu Gothic","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;font-family:var(--font);color:var(--text);background:var(--ink);
+    line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  body::before{
+    content:"";position:fixed;inset:0;z-index:-1;
+    background:
+      radial-gradient(58rem 38rem at 8% -10%, rgba(91,140,255,.20), transparent 60%),
+      radial-gradient(50rem 36rem at 96% 4%, rgba(255,111,174,.16), transparent 62%),
+      radial-gradient(46rem 38rem at 50% 110%, rgba(169,123,255,.14), transparent 60%),
+      var(--ink);
+  }
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit;text-decoration:none}
+  .wrap{width:100%;max-width:var(--wrap);margin-inline:auto;padding-inline:20px}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--pink);outline-offset:3px;border-radius:10px}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:50;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    background:linear-gradient(180deg,rgba(7,8,14,.9),rgba(7,8,14,.6) 70%,rgba(7,8,14,0));
+    border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+  .topbar.stuck{border-bottom-color:var(--line);background:rgba(7,8,14,.88)}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:var(--tb)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.02em;font-size:.94rem;flex:none}
+  .brand-mark{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--grad);
+    color:#0a0b12;font-weight:900;font-size:.95rem;box-shadow:0 4px 14px rgba(255,111,174,.28)}
+  .brand small{color:var(--muted);font-weight:600;letter-spacing:.14em;font-size:.6rem}
+  .topnav{display:flex;gap:4px;align-items:center}
+  .topnav a{padding:7px 12px;border-radius:999px;font-size:.8rem;font-weight:700;color:var(--muted);transition:.18s;white-space:nowrap}
+  .topnav a:hover{color:var(--text);background:rgba(255,255,255,.07)}
+  .btn-mini{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-size:.78rem;
+    font-weight:800;border:1px solid var(--line-2);background:rgba(255,255,255,.05);flex:none;transition:.18s}
+  .btn-mini:hover{background:rgba(255,255,255,.1)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:34px 0 8px}
+  .hero-grid{display:grid;gap:26px;align-items:center}
+  .hero-art{display:none}
+  .eyebrow{margin:0 0 12px;font-size:.66rem;font-weight:800;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--pink);display:flex;align-items:center;gap:8px}
+  .eyebrow::before{content:"";width:22px;height:1px;background:currentColor;opacity:.75}
+  h1{margin:0;font-size:clamp(1.95rem,8.6vw,3.5rem);line-height:1.06;font-weight:900;letter-spacing:-.035em;word-break:keep-all;text-wrap:balance}
+  h1 .amp{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;font-weight:900}
+  h1 .sub{display:block;margin-top:10px;font-size:clamp(.95rem,4vw,1.15rem);font-weight:800;letter-spacing:.16em;color:var(--muted)}
+  .tagline{margin:16px 0 0;font-size:clamp(.94rem,3.8vw,1.06rem);color:#dfe2ee;max-width:40rem}
+  .stats{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+  .stats a{display:inline-flex;align-items:baseline;gap:7px;padding:9px 15px;border-radius:999px;
+    border:1px solid var(--line);background:rgba(255,255,255,.045);font-size:.8rem;font-weight:700;transition:.18s}
+  .stats a:hover{border-color:var(--line-2);background:rgba(255,255,255,.085);transform:translateY(-1px)}
+  .stats b{font-size:.98rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 22px;border-radius:999px;
+    font-weight:800;font-size:.9rem;border:1px solid var(--line-2);transition:transform .18s,box-shadow .18s,background .18s}
+  .btn-primary{background:var(--grad);color:#0a0b12;border-color:transparent;box-shadow:0 10px 30px rgba(169,123,255,.28)}
+  .btn-ghost{background:rgba(255,255,255,.05);color:var(--text)}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary:hover{box-shadow:0 14px 36px rgba(255,111,174,.36)}
+  .btn-ghost:hover{background:rgba(255,255,255,.1)}
+  .btn .ico{font-size:1rem;line-height:1}
+  .trust{margin:18px 0 0;font-size:.74rem;color:var(--dim);display:flex;align-items:flex-start;gap:7px;max-width:38rem}
+  .trust i{font-style:normal;color:var(--mint)}
+
+  /* ---------- quick jump ---------- */
+  .quicknav{position:sticky;top:var(--tb);z-index:40;margin-top:26px;
+    background:rgba(7,8,14,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .quicknav .row{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+  .quicknav .row::-webkit-scrollbar{display:none}
+  .quicknav a{flex:none;padding:7px 14px;border-radius:999px;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);font-size:.78rem;font-weight:800;color:#dfe2ee;transition:.18s}
+  .quicknav a:hover{background:rgba(255,255,255,.09);border-color:var(--line-2)}
+
+  /* ---------- sections ---------- */
+  section{scroll-margin-top:calc(var(--tb) + 66px)}
+  .section{padding:46px 0 0}
+  .sec-head{margin-bottom:18px}
+  .kicker{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+    font-size:.62rem;font-weight:900;letter-spacing:.1em;margin-bottom:10px}
+  .kicker.live{color:#04120c;background:var(--mint)}
+  .kicker.soon{color:#231a00;background:var(--gold)}
+  .kicker.soft{color:#dfe2ee;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+  .sec-head h2{margin:0;font-size:clamp(1.3rem,5.4vw,1.7rem);font-weight:900;letter-spacing:-.025em;word-break:keep-all}
+  .sec-head p.note{margin:8px 0 0;color:var(--muted);font-size:.85rem;max-width:44rem}
+  .subhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 12px;
+    scroll-margin-top:calc(var(--tb) + 70px)}
+  .subhead h3{margin:0;font-size:1rem;font-weight:900;letter-spacing:-.02em}
+  .subhead span{font-size:.74rem;color:var(--dim)}
+
+  /* ---------- product cards ---------- */
+  .goods-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .pcard{position:relative;display:flex;flex-direction:column;border-radius:var(--r-md);overflow:hidden;
+    border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));
+    transition:transform .2s,border-color .2s,box-shadow .2s}
+  .pcard:hover{transform:translateY(-3px);border-color:var(--line-2);box-shadow:0 16px 34px -18px rgba(0,0,0,.9)}
+  .pcard .shot{position:relative;aspect-ratio:1/1;background:#f6f6f6;overflow:hidden}
+  .pcard .shot img{width:100%;height:100%;object-fit:contain;transition:transform .4s}
+  .pcard:hover .shot img{transform:scale(1.03)}
+  .pcard .flag{position:absolute;top:9px;left:9px;z-index:2;padding:3px 8px;border-radius:7px;
+    font-size:.6rem;font-weight:900;letter-spacing:.06em;color:#0a0b12;background:var(--grad);
+    box-shadow:0 4px 14px rgba(0,0,0,.35)}
+  .pcard .flag.gold{background:var(--gold)}
+  .pcard .flag.mint{background:var(--mint)}
+  .pcard-body{padding:12px 13px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .pcard .brandline{font-size:.6rem;font-weight:800;letter-spacing:.12em;color:var(--dim)}
+  .pcard h3{margin:0;font-size:.86rem;font-weight:800;letter-spacing:-.01em;line-height:1.34;word-break:keep-all}
+  .pcard .desc{margin:2px 0 0;font-size:.72rem;color:var(--muted);line-height:1.5;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .pcard .price{margin-top:auto;padding-top:8px;display:flex;align-items:baseline;gap:6px}
+  .pcard .price b{font-size:1.02rem;font-weight:900;letter-spacing:-.02em}
+  .pcard .price em{font-style:normal;font-size:.68rem;color:var(--dim)}
+  .pcard .arrow{position:absolute;right:10px;bottom:12px;font-size:.8rem;color:var(--dim);opacity:0;transition:.2s}
+  .pcard:hover .arrow{opacity:1}
+
+  /* wide CTA */
+  .cta-bar{position:relative;display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap;
+    margin-top:14px;padding:18px 20px;border-radius:var(--r-md);border:1px solid rgba(255,255,255,.14);
+    background:linear-gradient(120deg,rgba(91,140,255,.16),rgba(169,123,255,.13) 50%,rgba(255,111,174,.16))}
+  .cta-bar .t{min-width:0}
+  .cta-bar strong{display:block;font-size:.98rem;font-weight:900;letter-spacing:-.02em}
+  .cta-bar span{display:block;color:#d6d9e8;font-size:.78rem;margin-top:3px}
+  .cta-bar .btn{flex:none}
+
+  /* horizontal strip */
+  .strip{display:grid;grid-auto-flow:column;grid-auto-columns:150px;gap:11px;overflow-x:auto;
+    overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:2px 2px 12px;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none}
+  .strip::-webkit-scrollbar{display:none}
+  .strip a{scroll-snap-align:start;min-width:0;display:flex;flex-direction:column;gap:7px}
+  .strip .shot{aspect-ratio:1/1;border-radius:16px;overflow:hidden;background:#f6f6f6;border:1px solid rgba(255,255,255,.14)}
+  .strip img{width:100%;height:100%;object-fit:contain;transition:transform .35s}
+  .strip a:hover img{transform:scale(1.04)}
+  .strip b{display:block;font-size:.74rem;font-weight:800;letter-spacing:-.01em;line-height:1.32;word-break:keep-all}
+  .strip em{display:block;font-style:normal;font-size:.68rem;color:var(--muted);margin-top:1px}
+
+  /* ---------- digital (kmong) ---------- */
+  .dig-grid{display:grid;gap:12px}
+  .dcard{display:flex;gap:14px;padding:16px;border-radius:var(--r-md);border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02))}
+  .dcard .icon{flex:none;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:1.35rem;
+    background:linear-gradient(145deg,rgba(255,209,102,.22),rgba(255,209,102,.05));border:1px solid rgba(255,209,102,.28)}
+  .dcard .icon.pink{background:linear-gradient(145deg,rgba(255,111,174,.22),rgba(255,111,174,.05));border-color:rgba(255,154,198,.28)}
+  .dcard .body{min-width:0}
+  .dcard .meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+  .dcard .status{flex:none;font-size:.58rem;font-weight:900;letter-spacing:.09em;color:#231a00;
+    background:var(--gold);padding:2px 7px;border-radius:6px}
+  .dcard .price{font-size:.82rem;font-weight:900;color:#ffd166;letter-spacing:-.01em}
+  .dcard .state{font-size:.6rem;font-weight:800;letter-spacing:.03em;color:#9aa0b8}
+  .dcard .state.trial-flag{color:#7ee2b8}
+  .dcard h3{margin:0;font-size:.95rem;font-weight:900;letter-spacing:-.02em;line-height:1.4;word-break:keep-all}
+  .dcard p{margin:6px 0 0;font-size:.78rem;color:var(--muted);line-height:1.55}
+  .dcard ul{margin:8px 0 0;padding:0 0 0 2px;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+  .dcard li{font-size:.68rem;font-weight:700;color:#dfe2ee;padding:3px 8px;border-radius:7px;
+    border:1px solid var(--line);background:rgba(255,255,255,.04)}
+  .dcard .trial{display:inline-flex;align-items:center;gap:6px;margin-top:11px;padding:9px 15px;border-radius:999px;
+    background:var(--grad);color:#0a0b12;font-size:.78rem;font-weight:900;letter-spacing:-.01em;
+    transition:transform .18s,box-shadow .18s;box-shadow:0 8px 22px rgba(169,123,255,.22)}
+  .dcard .trial:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(255,111,174,.3)}
+  .dcard .trial-note{display:block;margin-top:7px;font-size:.68rem;color:var(--dim);line-height:1.5}
+  .note-line{margin:12px 0 0;font-size:.74rem;color:var(--dim);line-height:1.6}
+
+  /* ---------- channels ---------- */
+  .chan-grid{display:grid;gap:12px}
+  .ccard{display:flex;align-items:center;gap:14px;padding:14px;border-radius:var(--r-md);border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));transition:.18s}
+  .ccard:hover{transform:translateY(-2px);border-color:var(--line-2);background:rgba(255,255,255,.075)}
+  .ccard .thumb{position:relative;flex:none;width:64px;height:64px;border-radius:14px;overflow:hidden;background:#0f1120;
+    border:1px solid var(--line)}
+  .ccard .thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+  .ccard .thumb.ogq{background:#e9fbf1}
+  .ccard .thumb.ogq img{object-fit:contain;padding:4px}
+  .ccard .body{min-width:0;flex:1}
+  .ccard .tagline{display:inline-block;font-size:.56rem;font-weight:900;letter-spacing:.1em;padding:2px 7px;
+    border-radius:6px;margin-bottom:5px;color:#0a0b12}
+  .ccard .tagline.ogq{background:#03c75a}
+  .ccard .tagline.line{background:#06c755}
+  .ccard .tagline.yt{background:#ff0033;color:#fff}
+  .ccard h3{margin:0;font-size:.92rem;font-weight:900;letter-spacing:-.015em;word-break:keep-all}
+  .ccard p{margin:3px 0 0;font-size:.73rem;color:var(--muted);line-height:1.5}
+  .ccard .go{flex:none;font-size:1rem;color:var(--dim)}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:56px;padding:26px 0 110px;border-top:1px solid var(--line)}
+  .foot-in{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:flex-start}
+  .foot-brand{font-weight:900;letter-spacing:-.01em;margin:0}
+  .foot-brand span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .ai-note{margin:6px 0 0;color:#8b90a6;font-size:.7rem;line-height:1.6;max-width:34rem}
+  .foot-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+  .foot-link{font-size:.72rem;font-weight:700;color:#8b90a6;border-bottom:1px solid rgba(139,144,166,.4);
+    padding-bottom:1px;transition:.2s}
+  .foot-link:hover{color:var(--text);border-bottom-color:var(--line-2)}
+  .copy{margin:2px 0 0;color:#6f7488;font-size:.7rem}
+
+  /* ---------- mobile bottom bar ---------- */
+  .bottombar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(9,10,17,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);
+    transform:translateY(110%);transition:transform .28s ease}
+  .bottombar.show{transform:none}
+  .bottombar a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 10px;border-radius:14px;
+    font-size:.84rem;font-weight:900;letter-spacing:-.01em}
+  .bottombar .b1{background:var(--grad);color:#0a0b12}
+  .bottombar .b2{border:1px solid var(--line-2);background:rgba(255,255,255,.05);color:var(--text)}
+
+  .reveal{opacity:0;transform:translateY(14px)}
+  .reveal.in{opacity:1;transform:none;transition:opacity .6s ease,transform .6s cubic-bezier(.22,.9,.3,1)}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:719px){
+    .goods-grid > .pcard:first-child{grid-column:1 / -1;flex-direction:row;align-items:stretch}
+    .goods-grid > .pcard:first-child .shot{width:44%;flex:none;aspect-ratio:auto;min-height:150px}
+    .goods-grid > .pcard:first-child .pcard-body{justify-content:center}
+    .goods-grid > .pcard:first-child .desc{-webkit-line-clamp:3}
+  }
+  @media (max-width:760px){
+    .topnav{display:none}
+  }
+  @media (max-width:520px){
+    .brand small{display:none}
+    .brand{font-size:.9rem}
+    .hero{padding-top:26px}
+    .bottombar{display:flex}
+    footer{padding-bottom:96px}
+    .cta-bar{padding:16px}
+    .cta-bar .btn{width:100%}
+    .dcard{gap:12px;padding:14px}
+    .dcard .icon{width:46px;height:46px;border-radius:13px;font-size:1.2rem}
+    .strip{grid-auto-columns:132px}
+  }
+  @media (min-width:560px){
+    .dig-grid{grid-template-columns:1fr 1fr}
+    .chan-grid{grid-template-columns:1fr}
+  }
+  @media (min-width:720px){
+    .wrap{padding-inline:28px}
+    .goods-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .section{padding:62px 0 0}
+    .pcard h3{font-size:.9rem}
+    .pcard .desc{font-size:.75rem}
+  }
+  @media (min-width:960px){
+    :root{--tb:70px}
+    .wrap{padding-inline:32px}
+    .hero{padding:56px 0 6px}
+    .hero-grid{grid-template-columns:1.06fr .94fr;gap:48px}
+    .hero-art{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:10px;height:clamp(320px,46vh,410px)}
+    .hero-art figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.13);background:#f6f6f6;
+      box-shadow:0 18px 40px -22px rgba(0,0,0,.9)}
+    .hero-art img{width:100%;height:100%;object-fit:contain}
+    .goods-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+    .dig-grid{grid-template-columns:1fr 1fr;gap:16px}
+    .chan-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .ccard{flex-direction:column;align-items:flex-start}
+    .ccard .thumb{width:100%;height:120px;border-radius:16px}
+    .ccard .go{display:none}
+    footer{padding-bottom:40px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebPage","@id":"https://atoz3190-collab.github.io/store/#webpage",
+  "url":"https://atoz3190-collab.github.io/store/",
+  "name":"NIA CREW & NIA OFFICE 공식 스토어",
+  "description":"마플샵 굿즈 62종, 네이버 OGQ·LINE 이모티콘, 유튜브 쇼츠, 크몽 디지털 파일 13종과 무료 체험판 7종을 한 페이지에 모은 공식 스토어.",
+  "inLanguage":"ko","isPartOf":{"@id":"https://atoz3190-collab.github.io/#website"}},
+ {"@type":"ItemList","name":"추천 굿즈 TOP 5","numberOfItems":5,
+  "itemListElement":[
+   {"@type":"ListItem","position":1,"item":{"@type":"Product","name":"NIA CREW 겨울 3자매 극세사 담요","image":"https://atoz3190-collab.github.io/img/store/blanket.webp","url":"https://marpple.shop/kr/niacrew/products/26122417","brand":{"@type":"Brand","name":"NIA CREW G1"},"offers":{"@type":"Offer","price":"18900","priceCurrency":"KRW","availability":"https://schema.org/InStock","url":"https://marpple.shop/kr/niacrew/products/26122417"}}},
+   {"@type":"ListItem","position":2,"item":{"@type":"Product","name":"NIA CREW 3자매 카페 머그컵","image":"https://atoz3190-collab.github.io/img/store/mug.webp","url":"https://marpple.shop/kr/niacrew/products/26122342","brand":{"@type":"Brand","name":"NIA CREW G1"},"offers":{"@type":"Offer","price":"15000","priceCurrency":"KRW","availability":"https://schema.org/InStock","url":"https://marpple.shop/kr/niacrew/products/26122342"}}},
+   {"@type":"ListItem","position":3,"item":{"@type":"Product","name":"NIA CREW 부산 야경 3자매 게이밍 장패드","image":"https://atoz3190-collab.github.io/img/store/pad.webp","url":"https://marpple.shop/kr/niacrew/products/26122395","brand":{"@type":"Brand","name":"NIA CREW G1"},"offers":{"@type":"Offer","price":"26000","priceCurrency":"KRW","availability":"https://schema.org/InStock","url":"https://marpple.shop/kr/niacrew/products/26122395"}}},
+   {"@type":"ListItem","position":4,"item":{"@type":"Product","name":"NIA CREW SD 조각 스티커 (리무버블)","image":"https://atoz3190-collab.github.io/img/store/sticker.webp","url":"https://marpple.shop/kr/niacrew/products/26122309","brand":{"@type":"Brand","name":"NIA CREW G1"},"offers":{"@type":"Offer","price":"3600","priceCurrency":"KRW","availability":"https://schema.org/InStock","url":"https://marpple.shop/kr/niacrew/products/26122309"}}},
+   {"@type":"ListItem","position":5,"item":{"@type":"Product","name":"NIA CREW G1 대박 행운 오마모리 부적 키링","image":"https://atoz3190-collab.github.io/img/store/omamori.webp","url":"https://marpple.shop/kr/niacrew/products/26132601","brand":{"@type":"Brand","name":"NIA CREW G1"},"offers":{"@type":"Offer","price":"6400","priceCurrency":"KRW","availability":"https://schema.org/InStock","url":"https://marpple.shop/kr/niacrew/products/26132601"}}}
+  ]}
+]}
+</script>
+</head>
+<body>
+
+<header class="topbar" id="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="../" aria-label="NIA CREW G1 허브 홈">
+      <span class="brand-mark" aria-hidden="true">N</span>
+      <span>NIA CREW G1<br><small>OFFICIAL STORE</small></span>
+    </a>
+    <nav class="topnav" aria-label="스토어 섹션">
+      <a href="#goods">굿즈</a>
+      <a href="#digital">디지털 파일</a>
+      <a href="#channels">이모티콘</a>
+    </nav>
+    <a class="btn-mini" href="../"><span aria-hidden="true">←</span> 허브 홈</a>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero" aria-labelledby="store-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+      <p class="eyebrow">Official Store · 2026</p>
+      <h1 id="store-title">NIA CREW <span class="amp">&amp;</span> NIA OFFICE
+        <span class="sub">공식 스토어</span>
+      </h1>
+      <p class="tagline">지은 · 서아 · 나린 세 자매의 굿즈와 이모티콘, 그리고 사장님의 계산을 도와주는 실무 파일까지. 흩어져 있던 공식 판매처를 한 페이지에 모았습니다.</p>
+
+      <ul class="stats">
+        <li><a href="#goods"><b>62</b> 마플샵 굿즈</a></li>
+        <li><a href="#digital"><b>13</b> 크몽 디지털 파일</a></li>
+        <li><a href="#channels"><b>11</b> 이모티콘 세트</a></li>
+      </ul>
+
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://marpple.shop/kr/niacrew" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true">🛍</span> 굿즈 62종 구경하기 <span aria-hidden="true">→</span>
+        </a>
+        <a class="btn btn-ghost" href="#digital"><span class="ico" aria-hidden="true">💼</span> 디지털 파일 보기</a>
+      </div>
+
+      <p class="trust"><i aria-hidden="true">✓</i> NIA CREW G1 · NIA OFFICE의 공식 판매처는 이 페이지에 연결된 곳뿐입니다.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <figure><img src="../img/store/blanket.webp?v=2" width="600" height="600" alt=""></figure>
+        <figure><img src="../img/store/pad.webp?v=2" width="600" height="600" loading="lazy" decoding="async" alt=""></figure>
+        <figure><img src="../img/store/mug.webp?v=2" width="600" height="600" loading="lazy" decoding="async" alt=""></figure>
+        <figure><img src="../img/store/omamori.webp?v=2" width="600" height="600" loading="lazy" decoding="async" alt=""></figure>
+      </div>
+    </div>
+  </section>
+
+  <nav class="quicknav" aria-label="빠른 이동">
+    <div class="wrap row">
+      <a href="#goods">마플샵 굿즈</a>
+      <a href="#top5">추천 TOP 5</a>
+      <a href="#new">새로 나온 굿즈</a>
+      <a href="#digital">크몽 디지털 파일</a>
+      <a href="#channels">OGQ · LINE · 유튜브</a>
+    </div>
+  </nav>
+
+  <!-- ============ 1. MARPPLE ============ -->
+  <section class="section" id="goods" aria-labelledby="goods-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker live"><span aria-hidden="true">●</span> OPEN · 판매 중</span>
+        <h2 id="goods-h">🛍️ 마플샵 공식 굿즈 샵</h2>
+        <p class="note">담요부터 키링까지 <b>2026년 12월 기준 62종</b>. 모두 주문 후 하나씩 제작하는 상품이라, 결제하고 약 1~2주면 문 앞에 도착합니다. 배송비는 3,000원입니다.</p>
+      </div>
+
+      <div class="subhead reveal" id="top5">
+        <h3>지금 많이 보는 TOP 5</h3>
+        <span>가격은 마플샵 기준</span>
+      </div>
+
+      <div class="goods-grid">
+
+        <a class="pcard reveal" href="https://marpple.shop/kr/niacrew/products/26122417" target="_blank" rel="noopener" aria-label="겨울 3자매 극세사 담요 18,900원 — 마플샵에서 보기">
+          <div class="shot"><span class="flag gold">겨울 추천</span>
+            <img src="../img/store/blanket.webp?v=2" width="640" height="320" loading="lazy" decoding="async"
+                 alt="NIA CREW 겨울 3자매 극세사 담요 — 세 자매가 소파에 모여 있는 제품 이미지"></div>
+          <div class="pcard-body">
+            <span class="brandline">NIA CREW G1</span>
+            <h3>겨울 3자매 극세사 담요</h3>
+            <span class="desc">포근한 극세사에 세 자매의 겨울 장면을 담았습니다. 소파와 침대 위에 두기 좋은 무릎 담요.</span>
+            <div class="price"><b>18,900원</b></div>
+          </div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="pcard reveal" href="https://marpple.shop/kr/niacrew/products/26122342" target="_blank" rel="noopener" aria-label="3자매 카페 머그컵 15,000원 — 마플샵에서 보기">
+          <div class="shot"><span class="flag">매일 쓰는</span>
+            <img src="../img/store/mug.webp?v=2" width="640" height="320" loading="lazy" decoding="async"
+                 alt="NIA CREW 3자매 카페 머그컵 — 세 자매가 그려진 흰 머그컵 제품 이미지"></div>
+          <div class="pcard-body">
+            <span class="brandline">NIA CREW G1</span>
+            <h3>3자매 카페 머그컵</h3>
+            <span class="desc">따뜻한 음료가 어울리는 카페 머그컵. 책상 위에 두면 하루가 조금 더 다정해집니다.</span>
+            <div class="price"><b>15,000원</b></div>
+          </div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="pcard reveal" href="https://marpple.shop/kr/niacrew/products/26122395" target="_blank" rel="noopener" aria-label="부산 야경 3자매 게이밍 장패드 26,000원 — 마플샵에서 보기">
+          <div class="shot">
+            <img src="../img/store/pad.webp?v=2" width="640" height="320" loading="lazy" decoding="async"
+                 alt="NIA CREW 부산 야경 3자매 게이밍 장패드 — 네온 야경을 배경으로 한 장패드 제품 이미지"></div>
+          <div class="pcard-body">
+            <span class="brandline">NIA CREW G1</span>
+            <h3>부산 야경 3자매 게이밍 장패드</h3>
+            <span class="desc">부산의 네온 야경을 배경으로 세 자매가 나란히 섰습니다. 키보드와 마우스를 올리면 책상이 바로 야경이 됩니다.</span>
+            <div class="price"><b>26,000원</b></div>
+          </div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="pcard reveal" href="https://marpple.shop/kr/niacrew/products/26122309" target="_blank" rel="noopener" aria-label="SD 조각 스티커 지은·서아·나린 각 3,600원 — 마플샵에서 보기">
+          <div class="shot"><span class="flag mint">3,600원 입문</span>
+            <img src="../img/store/sticker.webp?v=2" width="640" height="320" loading="lazy" decoding="async"
+                 alt="NIA CREW SD 조각 스티커 — 세 자매 SD 캐릭터 리무버블 스티커 제품 이미지"></div>
+          <div class="pcard-body">
+            <span class="brandline">NIA CREW G1</span>
+            <h3>SD 조각 스티커 <span style="font-weight:700;color:var(--muted)">지은 · 서아 · 나린</span></h3>
+            <span class="desc">떼었다 붙였다 하는 리무버블 조각 스티커. 세 캐릭터 각 3,600원, 노트북과 다이어리에 한 장씩.</span>
+            <div class="price"><b>3,600원</b><em>캐릭터별</em></div>
+          </div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="pcard reveal" href="https://marpple.shop/kr/niacrew/products/26132601" target="_blank" rel="noopener" aria-label="대박 행운 오마모리 부적 키링 6,400원 — 마플샵에서 보기">
+          <div class="shot"><span class="flag">새해 행운</span>
+            <img src="../img/store/omamori.webp?v=2" width="640" height="320" loading="lazy" decoding="async"
+                 alt="NIA CREW G1 대박 행운 오마모리 부적 키링 — 부적 모양 아크릴 키링 제품 이미지"></div>
+          <div class="pcard-body">
+            <span class="brandline">NIA CREW G1</span>
+            <h3>대박 행운 오마모리 부적 키링</h3>
+            <span class="desc">대박과 행운을 비는 부적 모양 아크릴 키링. 가방이나 파우치에 달아두면 새해 복을 먼저 챙기는 셈입니다.</span>
+            <div class="price"><b>6,400원</b></div>
+          </div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+
+      <div class="cta-bar reveal">
+        <div class="t">
+          <strong>아직 57종이 더 있습니다</strong>
+          <span>아크릴 스탠드 · 폰케이스 · 에코백 · 후드티 · 무드등 · 발매트까지</span>
+        </div>
+        <a class="btn btn-primary" href="https://marpple.shop/kr/niacrew" target="_blank" rel="noopener">
+          마플샵 전체 62종 보기 <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <div class="subhead reveal" id="new">
+        <h3>새로 나온 굿즈</h3>
+        <span>옆으로 넘겨 보세요</span>
+      </div>
+
+      <div class="strip reveal">
+        <a href="https://marpple.shop/kr/niacrew/products/26132893" target="_blank" rel="noopener">
+          <div class="shot"><img src="../img/store/nfc-keyring.webp?v=2" width="640" height="320" loading="lazy" decoding="async" alt="네온 스테이지 NFC 미니 키링 제품 이미지"></div>
+          <div><b>네온 스테이지 NFC 미니 키링</b><em>12,400원</em></div>
+        </a>
+        <a href="https://marpple.shop/kr/niacrew/products/26132855" target="_blank" rel="noopener">
+          <div class="shot"><img src="../img/store/laptop-pouch.webp?v=2" width="640" height="320" loading="lazy" decoding="async" alt="네온 스테이지 대형 노트북 파우치 제품 이미지"></div>
+          <div><b>네온 스테이지 노트북 파우치</b><em>29,000원</em></div>
+        </a>
+        <a href="https://marpple.shop/kr/niacrew/products/26132815" target="_blank" rel="noopener">
+          <div class="shot"><img src="../img/store/canvas-frame.webp?v=2" width="640" height="320" loading="lazy" decoding="async" alt="광안대교 밤바다 캔버스 액자 제품 이미지"></div>
+          <div><b>광안대교 밤바다 캔버스 액자</b><em>34,300원</em></div>
+        </a>
+        <a href="https://marpple.shop/kr/niacrew/products/26122424" target="_blank" rel="noopener">
+          <div class="shot"><img src="../img/store/ecobag.webp?v=2" width="640" height="320" loading="lazy" decoding="async" alt="3자매 투톤 툰 캔버스 에코백 제품 이미지"></div>
+          <div><b>3자매 투톤 툰 에코백</b><em>13,500원</em></div>
+        </a>
+        <a href="https://marpple.shop/kr/niacrew/products/26122362" target="_blank" rel="noopener">
+          <div class="shot"><img src="../img/store/smarttok.webp?v=2" width="640" height="320" loading="lazy" decoding="async" alt="지은 SD 에폭시 원형 스마트톡 제품 이미지"></div>
+          <div><b>SD 에폭시 원형 스마트톡</b><em>10,000원</em></div>
+        </a>
+        <a href="https://marpple.shop/kr/niacrew/products/26122347" target="_blank" rel="noopener">
+          <div class="shot"><img src="../img/store/soju-glass.webp?v=2" width="640" height="320" loading="lazy" decoding="async" alt="지은 카페 SD 내열 소주잔 제품 이미지"></div>
+          <div><b>카페 SD 내열 소주잔</b><em>6,700원</em></div>
+        </a>
+      </div>
+
+      <p class="note-line reveal">가격과 재고는 마플샵 기준이며 바뀔 수 있습니다. 배송·교환 문의는 마플샵 고객센터(1566-5496)로 연락하시면 됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ 2. KMONG ============ -->
+  <section class="section" id="digital" aria-labelledby="digital-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker soon">13종 · 크몽 심사 13종</span>
+        <h2 id="digital-h">💼 크몽 · 자영업 실무 디지털 파일</h2>
+        <p class="note">NIA OFFICE가 만드는 계산 도구입니다. 배달 가게의 마진, 폐업 정산, 상가 권리금, 상속 3개월, 산재·유상보험, 주거 지원금, 못 받은 돈, 장기요양 지정갱신, 국공립어린이집 위탁심사, 정부지원사업 사업계획서 배점 역산, 셀러 제재 복구, 노인요양시설 설립·지정까지 — 숫자와 기한으로 답이 나오는 일을 파일 하나로 끝내는 것이 목표입니다. <b>1~13호 모두 크몽 심사 중</b>입니다. 그중 <b>7호~13호는 무료 체험판으로 먼저 써볼 수 있습니다.</b></p>
+      </div>
+
+      <div class="dig-grid">
+
+        <article class="dcard reveal">
+          <span class="icon" aria-hidden="true">🧮</span>
+          <div class="body">
+            <div class="meta"><span class="status">1호</span><b class="price">19,000원</b><span class="state">크몽 심사 중</span></div>
+            <h3>배달앱 채널별 마진 · 메뉴 원가 자동계산 엑셀</h3>
+            <p>배민 · 쿠팡이츠 · 요기요의 수수료와 배달비, 포장비를 넣으면 채널별 실마진과 메뉴 원가가 한 번에 계산됩니다.</p>
+            <ul>
+              <li>채널별 실마진</li>
+              <li>메뉴 원가</li>
+              <li>배달비 반영</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dcard reveal">
+          <span class="icon pink" aria-hidden="true">📅</span>
+          <div class="body">
+            <div class="meta"><span class="status">2호</span><b class="price">29,000원</b><span class="state">크몽 심사 중</span></div>
+            <h3>소상공인 폐업 정산 · 지원금 회수 캘린더</h3>
+            <p>폐업일만 넣으면 부가세 신고, 4대보험 상실, 점포철거비 지원, 희망리턴패키지 마감일이 D-day로 정리됩니다.</p>
+            <ul>
+              <li>D-day 일정</li>
+              <li>철거비 지원</li>
+              <li>회수액 계산</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dcard reveal">
+          <span class="icon" aria-hidden="true">🏬</span>
+          <div class="body">
+            <div class="meta"><span class="status">3호</span><b class="price">29,000원</b><span class="state">크몽 심사 중</span></div>
+            <h3>상가임대차 환산보증금 · 권리금 방어 자동계산 엑셀</h3>
+            <p>환산보증금과 5% 상한, 권리금 회수 기회, 관리비 내역 청구권, 갱신 D-Day를 계약 전에 한 파일에서 점검합니다.</p>
+            <ul>
+              <li>환산보증금</li>
+              <li>갱신 D-Day</li>
+              <li>권리금 방어</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dcard reveal">
+          <span class="icon pink" aria-hidden="true">📜</span>
+          <div class="body">
+            <div class="meta"><span class="status">4호</span><b class="price">24,000원</b><span class="state">크몽 심사 중</span></div>
+            <h3>상속포기 · 한정승인 3개월 기한 자동계산 세트</h3>
+            <p>사망일을 넣으면 3개월 기한과 D-day가 계산되고, 상속포기·한정승인 판단 기준과 제출 서류 목록까지 정리됩니다.</p>
+            <ul>
+              <li>90일 기한</li>
+              <li>판단 체크</li>
+              <li>서류 목록</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dcard reveal">
+          <span class="icon" aria-hidden="true">🩺</span>
+          <div class="body">
+            <div class="meta"><span class="status">5호</span><b class="price">29,000원</b><span class="state">크몽 심사 중</span></div>
+            <h3>산재 · 휴업급여 신청-계산 엑셀 세트 (배달·택배 특례)</h3>
+            <p>산재 신청부터 휴업급여 계산까지, 배달·대리·택배 노무제공자 특례를 포함해 한 파일에서 순서대로 정리합니다.</p>
+            <ul>
+              <li>휴업급여 계산</li>
+              <li>노무제공자 특례</li>
+              <li>신청 서류</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dcard reveal">
+          <span class="icon pink" aria-hidden="true">🛵</span>
+          <div class="body">
+            <div class="meta"><span class="status">6호</span><b class="price">29,000원</b><span class="state">크몽 심사 중</span></div>
+            <h3>초보 배달라이더 유상보험 · 사고처리 세트</h3>
+            <p>유상운송보험 의무화, 공제조합·운전자보험 비교, 사고 후 72시간 대응과 치료급수 판단까지 한 번에 담았습니다.</p>
+            <ul>
+              <li>유상운송보험</li>
+              <li>72시간 대응</li>
+              <li>보험 비교</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="dcard reveal">
+          <span class="icon" aria-hidden="true">🏠</span>
+          <div class="body">
+            <div class="meta"><span class="status">7호</span><b class="price">25,000원</b><span class="state trial-flag">무료 체험판</span></div>
+            <h3>청년·1인가구 주거 지원금 · 전월세 계약 안전 올인원</h3>
+            <p>소득·자산·보증금을 넣으면 받을 수 있는 주거 지원금과 전세대출 한도가 나오고, 계약할 집의 위험등급과 HUG 보증한도, 방어 특약까지 한 화면에 정리됩니다.</p>
+            <ul>
+              <li>지원금 30초 매칭</li>
+              <li>계약 위험 A~D</li>
+              <li>방어 특약 12종</li>
+            </ul>
+            <a class="trial" href="demo/housing-allinone.html">▶ 무료 체험판 30초 써보기</a>
+            <span class="trial-note">설치 없이 브라우저에서 바로 · 입력값은 저장·전송되지 않습니다</span>
+          </div>
+        </article>
+
+        <article class="dcard reveal">
+          <span class="icon pink" aria-hidden="true">💸</span>
+          <div class="body">
+            <div class="meta"><span class="status">8호</span><b class="price">19,000원</b><span class="state trial-flag">무료 체험판</span></div>
+            <h3>내 돈 찾기 — 임금체불·전세보증금 지연이자 + 서류 자동완성</h3>
+            <p>밀린 임금과 보증금 지연이자를 계산하고, 내용증명·지급명령·진정서를 30초에 자동완성합니다. 인지대·송달료와 진행 순서까지 같이 나옵니다.</p>
+            <ul>
+              <li>지연이자 계산</li>
+              <li>내용증명 자동완성</li>
+              <li>지급명령·인지대</li>
+            </ul>
+            <a class="trial" href="demo/find-my-money.html">▶ 무료 체험판 30초 써보기</a>
+            <span class="trial-note">설치 없이 브라우저에서 바로 · 입력값은 저장·전송되지 않습니다</span>
+          </div>
+        </article>
+
+        <article class="dcard reveal">
+          <span class="icon" aria-hidden="true">🏥</span>
+          <div class="body">
+            <div class="meta"><span class="status">9호</span><b class="price">199,000원</b><span class="state trial-flag">무료 체험판 · 심사 제출 진행 중</span></div>
+            <h3>장기요양기관 지정갱신 · 정기평가 통과팩</h3>
+            <p>유효기간과 처분·평가 이력을 넣으면 갱신 D-Day와 부적격 위험을 먼저 보여주고, 방문요양 26 · 주야간보호 36 · 노인요양시설 45 지표 자가점검과 별지 제19호서식 서류 초안, 심사위원회 예상 질문 60문까지 만듭니다.</p>
+            <ul>
+              <li>갱신 D-Day 진단</li>
+              <li>지표 26·36·45</li>
+              <li>서류 9종·면접 60문</li>
+            </ul>
+            <a class="trial" href="demo/ltc-renewal.html">▶ 무료 체험판 30초 써보기</a>
+            <span class="trial-note">설치 없이 브라우저에서 바로 · 입력값은 저장·전송되지 않습니다</span>
+          </div>
+        </article>
+
+        <article class="dcard reveal">
+          <span class="icon" aria-hidden="true">🏫</span>
+          <div class="body">
+            <div class="meta"><span class="status">10호</span><b class="price">199,000원</b><span class="state trial-flag">무료 체험판 · 심사 제출 진행 중</span></div>
+            <h3>국공립어린이집 위탁심사 배점 역산 대비팩</h3>
+            <p>심사 유형·정원·원장 경력·순자산을 넣으면 별표 8의2 표준 배점 100점에서 내 점수가 어디서 깎이는지와 위험 신호 3개를 먼저 보여줍니다. 신규 10 · 재위탁 12 세부항목 자가점검, 목표 점수까지의 배점 역산, 운영계획서 5대 영역 초안, 예산·인력 점검, 소견발표 5분 대본과 예상질문 60문까지 만듭니다.</p>
+            <ul>
+              <li>배점 역산 시뮬레이터</li>
+              <li>세부항목 10·12</li>
+              <li>소견발표 5분·60문</li>
+            </ul>
+            <a class="trial" href="demo/daycare-consignment.html">▶ 무료 체험판 1면 써보기</a>
+            <span class="trial-note">설치 없이 브라우저에서 바로 · 입력값은 저장·전송되지 않습니다</span>
+          </div>
+        </article>
+
+        <article class="dcard reveal">
+          <span class="icon" aria-hidden="true">🎯</span>
+          <div class="body">
+            <div class="meta"><span class="status">11호</span><b class="price">99,000원</b><span class="state trial-flag">무료 체험판 · 심사 제출 진행 중</span></div>
+            <h3>정부지원사업 PSST 배점역산 팩 (사업계획서)</h3>
+            <p>지원사업과 업종을 고르면 2026년 공고 5종의 과락선·가점·항목별 배점 배분표를 먼저 보여주고, 배점 비중대로 12,000자 분량을 나눠 PSST 초안을 만듭니다. 공고문에 없는 숫자는 &lsquo;역산 가중치(추정)&rsquo;으로 표시하고, 사업비·자부담(현금/현물) 계산과 발표 예상질문 50문까지 한 파일에서 끝냅니다.</p>
+            <ul>
+              <li>배점 역산·분량 배분</li>
+              <li>업종 4종 PSST 초안</li>
+              <li>사업비·자부담·50문</li>
+            </ul>
+            <a class="trial" href="demo/gov-grant.html">▶ 무료 체험판 1면 써보기</a>
+            <span class="trial-note">설치 없이 브라우저에서 바로 · 입력값은 저장·전송되지 않습니다</span>
+          </div>
+        </article>
+
+        <article class="dcard reveal">
+          <span class="icon pink" aria-hidden="true">🛡️</span>
+          <div class="body">
+            <div class="meta"><span class="status">12호</span><b class="price">99,000원</b><span class="state trial-flag">무료 체험판 · 심사 제출 진행 중</span></div>
+            <h3>셀러 제재 복구 · 재심 실행팩 (쿠팡/스마트스토어/11번가)</h3>
+            <p>판매중지·계정정지·지식재산권 신고를 받았을 때 쓰는 문서 도구입니다. 제재 메일을 붙여넣으면 유형과 남은 기한, 필요한 증빙을 먼저 읽어 주고, 소명서 5블록과 개선계획서 4항목, 반려 14종 역산과 2·3차 재심 요약까지 만듭니다.</p>
+            <ul>
+              <li>소명서 5블록 초안</li>
+              <li>반려 14종 역산</li>
+              <li>증빙 19종 체크</li>
+            </ul>
+            <a class="trial" href="demo/seller-appeal.html">▶ 무료 체험판 1면 써보기</a>
+            <span class="trial-note">설치 없이 브라우저에서 바로 · 입력값은 저장·전송되지 않습니다</span>
+          </div>
+        </article>
+
+        <article class="dcard reveal">
+          <span class="icon" aria-hidden="true">🧓</span>
+          <div class="body">
+            <div class="meta"><span class="status">13호</span><b class="price">149,000원</b><span class="state trial-flag">무료 체험판 · 심사 제출 진행 중</span></div>
+            <h3>노인요양시설 설립 · 지정 원스톱팩 (정원·면적 → 지정심사 40문)</h3>
+            <p>시설 유형과 정원·면적을 넣으면 별표 4·9 기준으로 필요한 연면적과 직종별 인력을 먼저 계산합니다. 설치신고서·사업계획서 8항목·운영규정 33조문 초안과 지정심사 예상질문 40문, 6년 갱신 일정까지 한 파일에서 끝냅니다.</p>
+            <ul>
+              <li>정원·면적 ㎡ 계산</li>
+              <li>설치신고 서류 초안</li>
+              <li>지정심사 40문</li>
+            </ul>
+            <a class="trial" href="demo/elderly-care-setup.html">▶ 무료 체험판 1면 써보기</a>
+            <span class="trial-note">설치 없이 브라우저에서 바로 · 입력값은 저장·전송되지 않습니다</span>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="cta-bar reveal">
+        <div class="t">
+          <strong>크몽 @NIAOFFICE</strong>
+          <span>1~13호 모두 크몽 심사 제출을 마쳤습니다. 승인되는 대로 이 카드가 실제 구매 링크로 바뀝니다.</span>
+        </div>
+        <a class="btn btn-ghost" href="https://kmong.com/@NIAOFFICE" target="_blank" rel="noopener">
+          크몽 샵 보기 <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <p class="note-line reveal">판매 중이 아닌 상품을 판매 중으로 표시하지 않습니다. 가격은 크몽 등록가이며, 승인 전에는 구매 링크가 열리지 않습니다. 무료 체험판은 심사와 관계없이 지금 바로 쓸 수 있습니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ 3. CHANNELS ============ -->
+  <section class="section" id="channels" aria-labelledby="channels-h">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="kicker soft">STICKERS &amp; CHANNEL</span>
+        <h2 id="channels-h">💬 이모티콘 &amp; 채널</h2>
+        <p class="note">세 자매를 가장 자주 만나는 방법. 메신저 스티커와 영상으로 바로 만나보세요.</p>
+      </div>
+
+      <div class="chan-grid">
+
+        <a class="ccard reveal" href="https://ogqmarket.naver.com/creators/%EC%97%B4%EC%A0%95%EC%A0%81%EC%9D%B8%EC%98%AC%EB%B9%BC%EB%AF%B882428" target="_blank" rel="noopener">
+          <span class="thumb ogq"><img src="../img/store/ogq-narin.png" width="240" height="240" loading="lazy" decoding="async" alt="네이버 OGQ 나린나린 스티커 미리보기"></span>
+          <div class="body">
+            <span class="tagline ogq">NAVER OGQ</span>
+            <h3>네이버 OGQ 마켓</h3>
+            <p>지은 · 서아 · 나린 스티커 3종과 방송 배경까지.</p>
+          </div>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="ccard reveal" href="https://store.line.me/stickershop/author/6849713/ko" target="_blank" rel="noopener">
+          <span class="thumb"><img src="../img/cover-38438836.png" width="240" height="240" loading="lazy" decoding="async" alt="LINE 스티커 나린 코믹 무빙 커버"></span>
+          <div class="body">
+            <span class="tagline line">LINE STORE</span>
+            <h3>LINE 스티커 8세트</h3>
+            <p>무빙 · 한복 · SD까지, 지금 바로 내려받아 쓰는 24종 세트.</p>
+          </div>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="ccard reveal" href="https://www.youtube.com/@niacrewg1" target="_blank" rel="noopener">
+          <span class="thumb"><img src="../img/shorts/pv-ep1.webp" width="720" height="720" loading="lazy" decoding="async" alt="NIA CREW G1 유튜브 쇼츠 PV 티저 장면"></span>
+          <div class="body">
+            <span class="tagline yt">YOUTUBE</span>
+            <h3>@niacrewg1 쇼츠</h3>
+            <p>15초 무빙과 PV 티저. 소리 없이 봐도 캐릭터가 먼저 보입니다.</p>
+          </div>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+
+      </div>
+
+      <div class="cta-bar reveal">
+        <div class="t">
+          <strong>캐릭터 도감과 웹툰도 있습니다</strong>
+          <span>지은 · 서아 · 나린의 프로필과 웹툰, 생활 계산기까지 허브에서.</span>
+        </div>
+        <a class="btn btn-ghost" href="../">NIA CREW 허브로 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <p class="foot-brand">NIA CREW G1 <span>&amp;</span> NIA OFFICE</p>
+      <p class="ai-note">이 페이지의 캐릭터 이미지와 상품 이미지는 AI 기술을 활용해 제작되었습니다. 공식 판매처는 마플샵 · 크몽 · 네이버 OGQ · LINE 스토어뿐입니다.</p>
+    </div>
+    <div class="foot-right">
+      <a class="foot-link" href="../">허브 홈</a>
+      <a class="foot-link" href="../tarot/">타로·운세</a>
+      <a class="foot-link" href="../portfolio/">포트폴리오</a>
+      <p class="copy">© 2026 NIA CREW G1 &amp; NIA OFFICE</p>
+    </div>
+  </div>
+</footer>
+
+<div class="bottombar" role="navigation" aria-label="빠른 구매 이동">
+  <a class="b1" href="https://marpple.shop/kr/niacrew" target="_blank" rel="noopener"><span aria-hidden="true">🛍</span> 굿즈 62종</a>
+  <a class="b2" href="#digital"><span aria-hidden="true">💼</span> 디지털 파일</a>
+</div>
+
+<script>
+(function () {
+  var tb = document.getElementById('topbar');
+  var onScroll = function () {
+    if (window.scrollY > 8) tb.classList.add('stuck'); else tb.classList.remove('stuck');
+    var bar = document.querySelector('.bottombar');
+    if (bar) { if (window.scrollY > 620) bar.classList.add('show'); else bar.classList.remove('show'); }
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  var items = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) {
+    for (var i = 0; i < items.length; i++) items[i].classList.add('in');
+    return;
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+  for (var j = 0; j < items.length; j++) io.observe(items[j]);
+})();
+</script>
+</body>
+</html>

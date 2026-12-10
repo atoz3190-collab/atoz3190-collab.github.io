@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1f2a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0b12'/%3E%3Cpath d='M18 46V18l28 28V18' fill='none' stroke='%23ff6fae' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>무료 체험판 · 셀러 제재 유형·기한 진단</title>
+<meta name="description" content="제재 메일을 붙여넣으면 쿠팡·스마트스토어·11번가 제재 유형과 남은 기한, 다음 단계를 1면에서 확인하는 무료 진단. 소명서·개선계획서·재심·증빙 전체는 유료판.">
+<style>/* 셀러 제재 복구·재심 실행팩 — 단일 파일 오프라인 UI */
+:root {
+  --navy: #0b1f2a;
+  --navy2: #12303e;
+  --teal: #0f766e;
+  --teal-d: #0b5b55;
+  --teal-l: #e7f4f1;
+  --gold: #b58a1b;
+  --ink: #101828;
+  --sub: #475467;
+  --muted: #667085;
+  --line: #d7dce3;
+  --bg: #f4f6f8;
+  --card: #fff;
+  --red: #b42318;
+  --red-l: #fef3f2;
+  --amber: #b54708;
+  --amber-l: #fef6e7;
+  --green: #067647;
+  --green-l: #e9f7ef;
+  --blue: #175cd3;
+  --blue-l: #eff6ff;
+  --r: 12px;
+  --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 6px 18px rgba(16, 24, 40, .05);
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+  font-size: 14px; line-height: 1.62; letter-spacing: -.01em;
+}
+a { color: var(--teal); }
+h1, h2, h3, h4 { margin: 0; line-height: 1.35; letter-spacing: -.02em; }
+p { margin: 0 0 8px; }
+ul, ol { margin: 6px 0; padding-left: 18px; }
+li { margin: 3px 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+
+/* ── header ── */
+.site-head { background: var(--navy); color: #fff; position: sticky; top: 0; z-index: 40; box-shadow: 0 2px 10px rgba(11, 31, 42, .18); }
+.head-inner { display: flex; align-items: center; gap: 12px; height: 60px; }
+.brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.logo {
+  width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #14b8a6, #0f766e);
+  display: grid; place-items: center; font-weight: 800; font-size: 14px; color: #062e2a; flex: none;
+}
+.brand strong { display: block; font-size: 14.5px; font-weight: 700; white-space: nowrap; }
+.brand small { display: block; font-size: 11.5px; color: #9fd6ce; white-space: nowrap; }
+.head-actions { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.save-pill { font-size: 11.5px; color: #c8d6e0; border: 1px solid rgba(255,255,255,.22); padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+.save-pill.on { color: #9ff5e2; border-color: rgba(94,234,212,.5); }
+
+/* ── tabs ── */
+.tabs { background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 60px; z-index: 30; overflow-x: auto; }
+.tabs-inner { display: flex; gap: 2px; min-width: max-content; padding: 0 8px; }
+.tab {
+  border: 0; background: none; padding: 12px 13px 11px; font-size: 13.5px; color: var(--sub);
+  border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; font-weight: 600;
+}
+.tab small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 400; }
+.tab:hover { color: var(--ink); }
+.tab.on { color: var(--teal-d); border-bottom-color: var(--teal); }
+
+.main { padding: 18px 0 60px; }
+.page { display: none; }
+.page.on { display: block; }
+
+/* ── layout ── */
+.grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 14px; align-items: start; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; box-shadow: var(--shadow); }
+.card + .card { margin-top: 12px; }
+.card-h { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
+.card-h h2 { font-size: 15px; font-weight: 700; }
+.card-h .hint { margin-left: auto; font-size: 11.5px; color: var(--muted); }
+.mt8 { margin-top: 8px; } .mt12 { margin-top: 12px; } .mt16 { margin-top: 16px; }
+.muted { color: var(--muted); } .tiny { font-size: 11.8px; }
+.small { font-size: 12.5px; }
+.b { font-weight: 700; }
+
+/* ── form ── */
+.field { display: block; margin-bottom: 9px; }
+.field > span { display: block; font-size: 12px; color: var(--sub); font-weight: 600; margin-bottom: 4px; }
+.field input, .field select, .field textarea {
+  width: 100%; border: 1px solid var(--line); border-radius: 9px; padding: 9px 10px; background: #fff;
+  font-size: 13.5px; transition: border-color .15s, box-shadow .15s;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgba(15, 118, 110, .12);
+}
+.field textarea { min-height: 120px; resize: vertical; line-height: 1.6; }
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.field-row3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.hintline { font-size: 11.5px; color: var(--muted); margin: 5px 0 8px; }
+
+.btn {
+  border: 1px solid var(--line); background: #fff; border-radius: 9px; padding: 9px 14px;
+  font-size: 13px; font-weight: 600; cursor: pointer; color: var(--ink); transition: .15s;
+}
+.btn:hover { border-color: #b9c1cc; background: #fbfcfd; }
+.btn-primary { background: var(--teal); border-color: var(--teal); color: #fff; }
+.btn-primary:hover { background: var(--teal-d); border-color: var(--teal-d); }
+.btn-dark { background: var(--navy); border-color: var(--navy); color: #fff; }
+.btn-dark:hover { background: var(--navy2); }
+.btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ── checks ── */
+.checks { display: grid; gap: 6px; }
+.chk {
+  display: flex; gap: 8px; align-items: flex-start; border: 1px solid var(--line); border-radius: 9px;
+  padding: 8px 10px; cursor: pointer; background: #fff; font-size: 13px;
+}
+.chk input { margin: 3px 0 0; accent-color: var(--teal); flex: none; }
+.chk small { display: block; color: var(--muted); font-size: 11.3px; line-height: 1.45; }
+.chk.on { border-color: var(--teal); background: var(--teal-l); }
+.chk:hover { border-color: #b9c1cc; }
+
+/* ── tags / badges ── */
+.tag { display: inline-block; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 6px; background: #eef2f6; color: var(--sub); }
+.tag-cp { background: #fff1e6; color: #b54708; }
+.tag-ss { background: #e8f7ee; color: #067647; }
+.tag-mk { background: #fdeef4; color: #a11246; }
+.tag-hi { background: var(--red-l); color: var(--red); }
+.tag-mid { background: var(--amber-l); color: var(--amber); }
+.tag-low { background: var(--green-l); color: var(--green); }
+.tag-info { background: var(--blue-l); color: var(--blue); }
+.tag-est { background: #f4f0ff; color: #5b21b6; }
+
+/* ── notes ── */
+.note { border-left: 3px solid var(--line); padding: 8px 10px; background: #fbfcfd; border-radius: 0 8px 8px 0; font-size: 12.8px; margin: 8px 0; }
+.note b { font-weight: 700; }
+.note.warn { border-color: var(--amber); background: var(--amber-l); }
+.note.bad { border-color: var(--red); background: var(--red-l); }
+.note.good { border-color: var(--green); background: var(--green-l); }
+.note.info { border-color: var(--blue); background: var(--blue-l); }
+
+/* ── KPI ── */
+.kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.kpi > div { background: #fafbfc; border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; }
+.kpi b { display: block; font-size: 19px; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; }
+.kpi span { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+.kpi .good b { color: var(--green); } .kpi .warn b { color: var(--amber); } .kpi .bad b { color: var(--red); }
+.kpi .mid b { color: var(--teal-d); }
+
+/* ── table ── */
+table.t { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+table.t th, table.t td { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: left; vertical-align: top; }
+table.t th { background: #f7f9fa; font-size: 11.5px; color: var(--sub); font-weight: 700; white-space: nowrap; }
+table.t td.n, table.t th.n { text-align: right; }
+table.t tr:last-child td { border-bottom: 0; }
+table.t td.c { text-align: center; }
+
+/* ── document output ── */
+.doc { border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.doc-head { background: #f7f9fa; border-bottom: 1px solid var(--line); padding: 10px 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.doc-head h3 { font-size: 13.5px; font-weight: 700; }
+.doc-head .meta { margin-left: auto; font-size: 11.5px; color: var(--muted); }
+.doc-body { padding: 12px; }
+pre.out {
+  margin: 0; white-space: pre-wrap; word-break: break-word; font-family: inherit; font-size: 13px;
+  line-height: 1.72; background: #fcfdfd; border: 1px dashed var(--line); border-radius: 8px; padding: 12px;
+  max-height: 460px; overflow: auto;
+}
+pre.out.tall { max-height: 640px; }
+.block { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+.block-h { display: flex; align-items: center; gap: 8px; padding: 8px 11px; background: #f7f9fa; border-bottom: 1px solid var(--line); }
+.block-h strong { font-size: 12.8px; }
+.block-h .btn { margin-left: auto; }
+.block-b { padding: 10px 11px; white-space: pre-wrap; font-size: 12.8px; line-height: 1.7; }
+
+/* ── lock ── */
+.lock-note { display: flex; gap: 10px; align-items: center; background: #fbfcfd; border: 1px dashed var(--line); border-radius: 10px; padding: 10px 12px; font-size: 12.5px; color: var(--sub); }
+
+/* ── misc ── */
+.rowline { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 10px; font-size: 12px; cursor: pointer; }
+.chip.on { border-color: var(--teal); background: var(--teal-l); color: var(--teal-d); font-weight: 700; }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg button { flex: 1 1 auto; }
+.footer { border-top: 1px solid var(--line); background: #fff; padding: 18px 0 26px; margin-top: 20px; }
+.footer p { font-size: 11.5px; color: var(--muted); margin: 0 0 4px; }
+.list-num { counter-reset: n; list-style: none; padding-left: 0; }
+.list-num li { counter-increment: n; position: relative; padding-left: 24px; margin: 7px 0; font-size: 13px; }
+.list-num li::before {
+  content: counter(n); position: absolute; left: 0; top: 1px; width: 17px; height: 17px; border-radius: 50%;
+  background: var(--teal-l); color: var(--teal-d); font-size: 10.5px; font-weight: 800; display: grid; place-items: center;
+}
+.stepbox { border: 1px solid var(--line); border-radius: 10px; padding: 10px; background: #fff; }
+.stepbox b { font-size: 12.5px; }
+.stepbox p { font-size: 12px; color: var(--sub); margin: 3px 0 0; }
+.stepbox.now { border-color: var(--teal); background: var(--teal-l); }
+.hr { height: 1px; background: var(--line); margin: 12px 0; border: 0; }
+.kv { display: grid; grid-template-columns: 92px 1fr; gap: 4px 10px; font-size: 12.5px; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; }
+.code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: #f6f7f9; border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; }
+.top-hero { background: linear-gradient(150deg, #12303e, #0b1f2a 70%); color: #fff; padding: 20px 0 18px; }
+.top-hero h1 { font-size: 20px; font-weight: 800; }
+.top-hero p { color: #c3d0dd; font-size: 12.8px; margin: 6px 0 0; }
+.top-hero .tag { background: rgba(94,234,212,.16); color: #9ff5e2; }
+
+@media (max-width: 900px) {
+  .grid2 { grid-template-columns: 1fr; }
+  .grid3 { grid-template-columns: 1fr; }
+  .kpi { grid-template-columns: repeat(2, 1fr); }
+  .field-row3 { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  .head-inner { height: 54px; }
+  .brand small { display: none; }
+  .save-pill { display: none; }
+  .tabs { top: 54px; }
+  .tab { padding: 10px 10px 9px; font-size: 12.5px; }
+  .tab small { display: none; }
+  .main { padding-top: 12px; }
+  .card { padding: 12px; border-radius: 11px; }
+  .kpi b { font-size: 16.5px; }
+  .kpi span { font-size: 10.2px; }
+  .field-row, .field-row3 { grid-template-columns: 1fr; }
+  pre.out { font-size: 12.2px; }
+}
+@media print {
+  .site-head, .tabs, .no-print, .btn, .footer { display: none !important; }
+  body { background: #fff; }
+  .card { box-shadow: none; border: 0; padding: 0; }
+  pre.out { max-height: none; border: 0; }
+  .page { display: block !important; }
+}
+</style>
+<style>/* public copy: keep the locked-feature rows readable on phones */
+.rowitem { padding: 6px 0; border-bottom: 1px dashed #e5e9ee; line-height: 1.55; }
+.rowitem:last-child { border-bottom: 0; padding-bottom: 0; }
+@media (max-width: 900px) { .lock-note { gap: 8px; } }
+</style>
+</head>
+<body class="lite-body">
+
+<header class="site-head no-print">
+  <div class="wrap head-inner">
+    <div class="brand">
+      <div class="logo">복</div>
+      <div>
+        <strong>셀러 제재 복구·재심 실행팩</strong>
+        <small>무료 체험판 · 1면 진단</small>
+      </div>
+    </div>
+    <div class="head-actions">
+      <span class="save-pill">2026년 12월 기준</span>
+    </div>
+  </div>
+</header>
+
+<section class="top-hero">
+  <div class="wrap">
+    <h1>제재 메일, <span style="color:#5eead4">지금 어느 단계인지</span>부터 확인하세요</h1>
+    <p>메일을 붙여넣으면 제재 유형과 남은 기한, 지금 해야 할 첫 단계를 보여드립니다. <b style="color:#fff">무료 체험판은 이 1면만</b> 열립니다.</p>
+  </div>
+</section>
+
+<main class="main" style="padding-top:14px">
+  <div class="wrap">
+    <div class="grid2">
+      <div class="card">
+        <div class="card-h"><h2>1. 플랫폼과 메일</h2><span class="hint">자동 추정</span></div>
+        <label class="field"><span>플랫폼</span><select id="lPlatform"></select></label>
+        <label class="field"><span>제재 통지 메일 원문</span>
+          <textarea id="lMail" style="min-height:150px" placeholder="메일 제목과 본문을 붙여넣으세요. 위반 사유·위반 내역·기한이 들어 있으면 정확도가 올라갑니다."></textarea>
+        </label>
+        <div class="field-row">
+          <label class="field"><span>통지 받은 날</span><input type="date" id="lNotify"></label>
+          <label class="field"><span>오늘</span><input type="date" id="lToday"></label>
+        </div>
+        <p class="hintline">입력한 내용은 브라우저에만 남습니다. 서버로 보내지 않습니다.</p>
+        <button class="btn btn-primary" type="button" id="lRun" style="width:100%">유형·기한 진단</button>
+        <button class="btn mt8" type="button" id="lSample" style="width:100%">예시 메일로 해보기</button>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-h"><h2>진단 결과</h2><span class="hint" id="lTag"></span></div>
+          <div class="kpi" id="lKpi"></div>
+          <div class="mt12" id="lNotes"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>지금 할 첫 단계</h2><span class="hint" id="lStepHint">플랫폼 절차</span></div>
+          <div id="lSteps"></div>
+        </div>
+        <div class="card">
+          <div class="card-h"><h2>이 유형에서 확인할 것</h2><span class="hint">일부만 표시</span></div>
+          <div id="lBrief"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card mt12" style="border-style:dashed">
+      <div class="lock-note" style="border:0;background:none;padding:0">
+        <span style="font-size:20px">🔒</span>
+        <div><b>여기까지가 무료 체험판입니다.</b> 유료판(99,000원)에서 아래가 열립니다.</div>
+      </div>
+      <div class="grid2 mt12">
+        <div>
+          <div class="rowitem small">🔒 <b>소명서 5블록</b> — 사실관계·증빙·조치·재발방지·검토 요청, 제재 유형 17종별 문장</div>
+          <div class="rowitem small">🔒 <b>개선계획서</b> — 쿠팡 양식 4항목, 건별 원인 표</div>
+          <div class="rowitem small">🔒 <b>반려 사유 14종 역산</b> — 반려 문구를 넣으면 부족 항목과 다시 쓸 블록</div>
+        </div>
+        <div>
+          <div class="rowitem small">🔒 <b>재심 요약·독촉 문구</b> — 2차·3차·장기 미해결 트랙</div>
+          <div class="rowitem small">🔒 <b>증빙 19종 체크리스트</b> — 항목별 확인 포인트 + 공급사 요청 문구</div>
+          <div class="rowitem small">🔒 <b>예방 스캔·월간 점검</b> + 엑셀 10시트 + 실전 가이드 PDF</div>
+        </div>
+      </div>
+      <p class="tiny muted mt12">이 체험판에는 유료판의 소명서 문장·증빙 목록·재심 문구가 들어 있지 않습니다. 미리보기용 일부만 화면에 표시됩니다.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p><b>셀러 제재 복구·재심 실행팩 v1.0</b> · 무료 체험판 · NIAOFFICE · 기준일 2026년 12월</p>
+    <p>플랫폼 심사 결과는 플랫폼이 결정합니다. 본 도구는 제재 사유 진단과 소명 문서 작성을 돕는 문서 도구이며 해제를 보장하지 않습니다.</p>
+  </div>
+</footer>
+
+<script>/* 무료 체험판 데이터 — 1면 진단에 필요한 최소 정보만. 유료판 본문·증빙 목록·재심 문구는 없습니다. */
+window.SAL = (function () {
+  "use strict";
+  var PLATFORMS = [
+    { key: "coupang", name: "쿠팡", tool: "윙(WING)", s1: "통지 메일에 적힌 위반 사유·내역·판매 재개 방법을 그대로 옮겨 적습니다.", s2: "메일 원문에 답장으로 소명 의사를 보내면 담당부서가 서류 목록과 개선계획서 양식을 보냅니다." },
+    { key: "smartstore", name: "스마트스토어", tool: "스마트스토어센터", s1: "권리침해 신고인지, 판매관리 페널티인지, 고의적 부당행위인지 먼저 구분합니다.", s2: "권리침해 신고는 소명 요청일부터 3일 안에 소명합니다." },
+    { key: "mk", name: "11번가·G마켓/옥션", tool: "셀러센터·ESM", s1: "판매중지·노출대기·노출제한 중 어느 것인지 확인합니다.", s2: "11번가는 조치 전 의견 청취에서 3영업일 안에 소명합니다." }
+  ];
+
+  var TYPES = [
+    { key: "cp_suspend", p: "coupang", name: "판매중지·계정정지", days: 30, sev: 4, kw: ["상품판매중지", "계정정지", "개선계획서"], short: "윙 로그인은 되지만 상품 등록과 판매가 막힌 상태", ev: 6 },
+    { key: "cp_permanent", p: "coupang", name: "영구정지·이용 영구 제한", days: 0, sev: 5, kw: ["영구정지", "이용 제한", "재가입"], short: "재가입과 신규 판매자 등록까지 막힌 상태", ev: 6 },
+    { key: "cp_exposure", p: "coupang", name: "노출중지·검색 제외", days: 7, sev: 2, kw: ["노출중지", "노출 제한", "검색 제외"], short: "계정은 살아 있고 특정 상품만 노출이 막힌 상태", ev: 5 },
+    { key: "cp_payout_hold", p: "coupang", name: "정산 지급보류", days: 7, sev: 4, kw: ["지급보류", "정산 보류", "정산금"], short: "판매는 되는데 정산금 지급이 멈춘 상태", ev: 5 },
+    { key: "ip_trademark", p: "any", name: "상표권 침해 신고", days: 3, sev: 4, kw: ["상표권", "상표", "브랜드"], short: "브랜드명·로고·상표를 문제 삼아 신고된 상태", ev: 6 },
+    { key: "ip_copyright", p: "any", name: "저작권 침해 신고(이미지·문구)", days: 3, sev: 3, kw: ["저작권", "이미지 도용", "사진 도용"], short: "상세페이지 사진·문구를 도용했다는 신고를 받은 상태", ev: 5 },
+    { key: "counterfeit", p: "any", name: "가품·정품 의심", days: 3, sev: 5, kw: ["가품", "위조", "정품인증"], short: "위조상품으로 의심받아 판매가 중지된 상태", ev: 6 },
+    { key: "review_manip", p: "any", name: "리뷰 조작·구매평 이벤트", days: 7, sev: 3, kw: ["리뷰", "구매평", "대가성"], short: "대가성 후기·조작으로 지적받은 상태", ev: 4 },
+    { key: "ship_metric", p: "any", name: "배송 지표 미달·가송장", days: 7, sev: 2, kw: ["발송지연", "가송장", "품절"], short: "발송 지연·품절 취소·허위 송장으로 제한된 상태", ev: 4 },
+    { key: "linked_account", p: "any", name: "연관계정·중복 계정", days: 7, sev: 4, kw: ["연관계정", "중복 계정", "동일 사업자"], short: "같은 사업자로 판단되어 계정이 제한된 상태", ev: 4 },
+    { key: "safety_cert", p: "any", name: "KC·안전인증 미표시", days: 7, sev: 3, kw: ["KC", "안전인증", "시험성적서"], short: "인증 표시가 없다는 지적으로 노출이 막힌 상태", ev: 4 },
+    { key: "label_ad", p: "any", name: "표시·광고 위반", days: 7, sev: 3, kw: ["표시광고", "최저가", "효능"], short: "최저가·효능·원산지 문구로 지적된 상태", ev: 4 },
+    { key: "restricted_item", p: "any", name: "판매 제한·금지 품목", days: 7, sev: 4, kw: ["판매금지", "판매불가", "매매부적합"], short: "통신판매가 제한된 품목으로 판매가 중지된 상태", ev: 4 },
+    { key: "ss_penalty", p: "smartstore", name: "판매관리 페널티(주의·경고)", days: 7, sev: 2, kw: ["판매관리", "페널티", "경고"], short: "발송 지연·품절 취소가 쌓여 단계 제재를 받은 상태", ev: 4 },
+    { key: "ss_restrict", p: "smartstore", name: "스마트스토어 이용제한·정산 제한", days: 3, sev: 5, kw: ["이용제한", "정산 제한", "재발방지 확약서"], short: "판매 활동과 정산이 함께 막힌 상태", ev: 4 },
+    { key: "mk_notice", p: "mk", name: "11번가·G마켓/옥션 판매중지·노출제한", days: 3, sev: 3, kw: ["11번가", "G마켓", "노출대기"], short: "셀러센터 의견 청취·노출대기 단계에서 막힌 상태", ev: 6 },
+    { key: "generic", p: "any", name: "기타·복합 사유", days: 7, sev: 3, kw: ["위반", "제재", "판매 제한"], short: "안내된 사유가 하나로 묶이지 않는 상태", ev: 5 }
+  ];
+
+  return { PLATFORMS: PLATFORMS, TYPES: TYPES };
+})();
+
+/* 무료 체험판 엔진 — 유형 추정과 기한 계산만 */
+window.SALE = (function () {
+  "use strict";
+  var D = window.SAL;
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function norm(v) {
+    if (!v) return null;
+    var m = String(v).match(/(\d{4})\D{0,2}(\d{1,2})\D{0,2}(\d{1,2})/);
+    if (m) return { y: +m[1], m: +m[2], d: +m[3] };
+    m = String(v).match(/^(\d{1,2})\D{0,2}(\d{1,2})$/);
+    if (m) return { y: 2026, m: +m[1], d: +m[2] };
+    return null;
+  }
+  function iso(v) { var d = norm(v); return d ? d.y + "-" + pad(d.m) + "-" + pad(d.d) : ""; }
+  function fmt(v) { var d = norm(v); return d ? d.y + "년 " + d.m + "월 " + d.d + "일" : "(미입력)"; }
+  function toDay(v) { var d = norm(v); return d ? Date.UTC(d.y, d.m - 1, d.d) / 86400000 : null; }
+  function dday(a, b) { var x = toDay(a), y = toDay(b); return (x === null || y === null) ? null : x - y; }
+  function todayDefault() { var n = new Date(); return n.getFullYear() + "-" + pad(n.getMonth() + 1) + "-" + pad(n.getDate()); }
+  function platform(key) {
+    for (var i = 0; i < D.PLATFORMS.length; i++) if (D.PLATFORMS[i].key === key) return D.PLATFORMS[i];
+    return D.PLATFORMS[0];
+  }
+  function type(key) {
+    for (var i = 0; i < D.TYPES.length; i++) if (D.TYPES[i].key === key) return D.TYPES[i];
+    return D.TYPES[D.TYPES.length - 1];
+  }
+
+  function parse(text) {
+    var src = String(text || ""), low = src.toLowerCase();
+    var out = { platform: null, types: [], deadline: null, len: src.length };
+    var hints = { coupang: ["쿠팡", "윙", "wing"], smartstore: ["스마트스토어", "네이버", "판매자센터"], mk: ["11번가", "g마켓", "옥션", "esm", "셀러센터"] };
+    var best = null, bn = 0;
+    Object.keys(hints).forEach(function (p) {
+      var n = 0;
+      hints[p].forEach(function (w) { if (low.indexOf(w) >= 0) n += 1; });
+      if (n > bn) { bn = n; best = p; }
+    });
+    out.platform = best;
+    var scored = D.TYPES.map(function (t) {
+      var n = 0;
+      t.kw.forEach(function (k) { if (low.indexOf(k.toLowerCase()) >= 0) n += 1; });
+      if (best && t.p === best) n += 2;
+      return { key: t.key, name: t.name, score: n, sev: t.sev };
+    }).filter(function (r) { return r.score > 0; });
+    scored.sort(function (a, b) { return b.score === a.score ? b.sev - a.sev : b.score - a.score; });
+    out.types = scored.slice(0, 3);
+    var lines = src.split(/[\n\r]+/);
+    for (var i = 0; i < lines.length; i++) {
+      if (/(까지|이내|기한)/.test(lines[i])) {
+        var d = lines[i].match(/\d{4}\s*[년.\-\/]\s*\d{1,2}\s*[월.\-\/]\s*\d{1,2}/) || lines[i].match(/\d{1,2}\s*월\s*\d{1,2}\s*일/);
+        if (d) { out.deadline = iso(d[0]); break; }
+      }
+    }
+    return out;
+  }
+
+  function deadlineOf(typeKey, platformKey, parsed) {
+    var t = type(typeKey), days = t.days;
+    if (platformKey === "smartstore" && /^ip_|counterfeit/.test(t.key)) days = 3;
+    if (platformKey === "mk" && /^ip_|counterfeit|mk_notice/.test(t.key)) days = 3;
+    return { days: days, date: (parsed && parsed.deadline) || "", source: (parsed && parsed.deadline) ? "메일" : "유형 기준" };
+  }
+  function sevLabel(s) { return ["", "낮음", "보통", "주의", "높음", "매우 높음"][s] || "보통"; }
+
+  return { parse: parse, deadlineOf: deadlineOf, dday: dday, fmt: fmt, iso: iso, todayDefault: todayDefault,
+           platform: platform, type: type, sevLabel: sevLabel };
+})();
+
+/* 무료 체험판 화면 — 1면 진단만 동작 */
+(function () {
+  "use strict";
+  var D = window.SAL, E = window.SALE;
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) {
+    return String(s === undefined || s === null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  var SAMPLE = [
+    "[쿠팡] 상품판매중지 및 계정정지 안내_업체ID ○○상사",
+    "",
+    "· 위반 사유: 상품 정책 반복 위반",
+    "· 상세 사유: 약관 제14조 제1항 위반",
+    "· 위반 내역: 지식재산권 상표권 침해 2건 (상품번호 1234567890)",
+    "· 제재 일자: 2026년 12월 28일 24:00까지",
+    "· 판매 재개 방법: 본 메일에 소명 의사 회신 > 개선계획서 서류 목록 수신 > 개선계획서 소명 재회신"
+  ].join("\n");
+
+  var state = { platform: "coupang", type: "cp_suspend", today: E.todayDefault(), mail: "" };
+
+  function fill() {
+    $("lPlatform").innerHTML = D.PLATFORMS.map(function (p) {
+      return '<option value="' + p.key + '">' + esc(p.name) + "</option>";
+    }).join("");
+    $("lPlatform").value = state.platform;
+    $("lToday").value = state.today;
+  }
+
+  function run(applyMailPlatform) {
+    var p = E.parse($("lMail").value);
+    var plat = state.platform;
+    if (applyMailPlatform && p.platform) { plat = p.platform; $("lPlatform").value = plat; state.platform = plat; }
+    var list = D.TYPES.filter(function (t) { return t.p === plat || t.p === "any"; });
+    var best = null;
+    p.types.forEach(function (x) {
+      if (!best) list.forEach(function (t) { if (t.key === x.key) best = t; });
+    });
+    if (!best) best = null;
+    var typeKey = best ? best.key : (list[0] ? list[0].key : "generic");
+    state.type = typeKey;
+    var t = E.type(typeKey), pl = E.platform(plat);
+    var dl = E.deadlineOf(typeKey, plat, p);
+    var deadlineDate = dl.date;
+    var dd = deadlineDate ? E.dday(deadlineDate, $("lToday").value || state.today) : null;
+
+    $("lTag").innerHTML = '<span class="tag">' + esc(pl.name) + "</span>";
+    $("lKpi").innerHTML =
+      '<div class="mid" style="grid-column:span 2"><b style="font-size:15px">' + esc(t.name) + "</b><span>추정 유형 · 위험도 " + E.sevLabel(t.sev) + "</span></div>" +
+      '<div class="' + (dd === null ? "warn" : dd <= 1 ? "bad" : dd <= 3 ? "warn" : "good") + '"><b>' + (dd === null ? "D-" + dl.days + " 기준" : dd === 0 ? "오늘" : dd > 0 ? "D-" + dd : "D+" + Math.abs(dd)) + "</b><span>남은 기한</span></div>" +
+      '<div><b>' + t.ev + "종</b><span>필요 증빙</span></div>";
+
+    var notes = [];
+    notes.push('<div class="note">' + esc(t.short) + "</div>");
+    if (p.types.length > 1) {
+      notes.push('<div class="note info">다른 후보: ' + esc(p.types.slice(1).map(function (x) { return E.type(x.key).name; }).join(", ")) + "</div>");
+    }
+    if (deadlineDate) notes.push('<div class="note warn">메일에서 읽은 기한: <b>' + esc(E.fmt(deadlineDate)) + "</b> · " + esc(dl.source) + "</div>");
+    else notes.push('<div class="note warn">메일에서 기한을 찾지 못했습니다. 유형 기준 <b>' + dl.days + "일</b>로 계산했습니다. 메일 본문의 '제재 일자'를 확인하세요.</div>");
+    notes.push('<div class="note info">이 화면은 유형과 기한만 보여줍니다. 무엇이 부족한지, 어떻게 쓸지는 유료판에서 진단합니다.</div>');
+    $("lNotes").innerHTML = notes.join("");
+
+    $("lStepHint").textContent = pl.name + " 절차";
+    $("lSteps").innerHTML =
+      '<div class="stepbox now"><b>1. ' + esc(pl.tool) + "에서 사유 확인</b><p>" + esc(pl.s1) + "</p></div>" +
+      '<div class="stepbox now mt8"><b>2. 기한 안에 소명</b><p>' + esc(pl.s2) + "</p></div>" +
+      '<div class="stepbox mt8" style="opacity:.62"><b>3. 증빙·문서 제출</b><p>제출할 서류와 문장 구성은 유료판에서 유형별로 나옵니다(잠금).</p></div>';
+
+    $("lBrief").innerHTML = '<ul class="small">' +
+      "<li>이 유형에서 필요한 증빙은 <b>" + t.ev + "종</b>입니다. 항목과 확인 포인트는 유료판 증빙 탭에 있습니다.</li>" +
+      "<li>소명서는 사실관계·증빙·조치·재발방지·검토 요청 5블록으로 씁니다. 초안 생성은 유료판입니다.</li>" +
+      "<li>반려가 왔다면 반려 문구를 넣어 부족 항목을 역산합니다. 이 기능도 유료판입니다.</li>" +
+      "</ul>";
+  }
+
+  function init() {
+    fill();
+    $("lRun").addEventListener("click", function () { run(true); });
+    $("lSample").addEventListener("click", function () { $("lMail").value = SAMPLE; run(true); });
+    $("lPlatform").addEventListener("change", function () { state.platform = $("lPlatform").value; run(false); });
+    $("lToday").addEventListener("change", function () { state.today = $("lToday").value; run(false); });
+    run(false);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+  window.__LITE__ = { state: state, run: run };
+})();
+</script>
+</body>
+</html>
