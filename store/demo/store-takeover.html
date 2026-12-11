@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>가게 인수 회수기간 계산기 — 권리금 몇 개월에 돌아오나</title>
+<style>
+:root{--ink:#0E1A2B;--sub:#5A6B82;--mute:#8795A8;--brass:#A66A1F;--brass-l:#FBF1DF;--brass-b:#E8D2AC;--green:#12715C;--green-l:#E7F4EF;--red:#B3261E;--line:#E4DECF;--paper:#FBF9F4}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Noto Sans CJK KR",sans-serif;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.65;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px 64px}
+header{background:var(--ink);color:#fff;padding:22px 0 0}
+.hd{max-width:880px;margin:0 auto;padding:0 20px 20px;display:flex;align-items:center;gap:11px}
+.mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(140deg,#C99243,#8E5516);display:grid;place-items:center;font-weight:700;color:#241503}
+.hd b{font-size:15px}
+.hd span{display:block;font-size:10.5px;letter-spacing:.1em;color:#9FB0C6}
+.hero{padding:30px 0 8px}
+.kick{font-size:11px;letter-spacing:.16em;color:var(--brass);font-weight:700;margin-bottom:6px}
+h1{font-size:25px;line-height:1.3;letter-spacing:-.03em}
+h1 em{font-style:normal;color:var(--brass)}
+.hero p{color:var(--sub);font-size:13.5px;margin-top:8px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 2px rgba(16,26,43,.05),0 8px 24px rgba(16,26,43,.05);margin-top:20px;overflow:hidden}
+.ch{display:flex;align-items:center;gap:9px;padding:14px 18px;border-bottom:1px solid #EFEADF}
+.ch h2{font-size:14px}
+.ch .hint{margin-left:auto;font-size:11px;color:var(--mute)}
+.cb{padding:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.f label{display:block;font-size:11.5px;color:var(--sub);margin-bottom:4px;font-weight:500}
+.f input{width:100%;background:#FFFDF4;border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit;font-size:14px;font-variant-numeric:tabular-nums}
+.f input:focus{outline:0;border-color:var(--brass);background:#fff;box-shadow:0 0 0 3px rgba(166,106,31,.1)}
+.out{margin-top:18px;border-top:1px solid #EFEADF;padding-top:18px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.o{background:var(--brass-l);border:1px solid var(--brass-b);border-radius:11px;padding:14px}
+.o .k{font-size:11px;color:var(--brass);font-weight:700}
+.o .v{font-size:20px;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.o .s{font-size:10.5px;color:var(--sub);margin-top:2px}
+.o.g{background:var(--green-l);border-color:#CFE7DD}.o.g .k{color:var(--green)}
+.note{font-size:12px;color:var(--sub);background:#FCFAF4;border:1px dashed var(--line);border-radius:10px;padding:12px 14px;margin-top:16px}
+.note b{color:var(--ink)}
+.full{margin-top:26px;border-top:1px solid var(--line);padding-top:18px;font-size:11.5px;color:var(--mute);line-height:1.75}
+.full b{color:var(--ink)}
+.bad{color:var(--red)!important}
+@media (max-width:640px){.grid,.out{grid-template-columns:1fr}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header><div class="hd"><div class="mark">실</div><div><b>가게 인수 회수기간 계산기</b><span>TAKEOVER PAYBACK · 체험판</span></div></div></header>
+<div class="wrap">
+  <section class="hero">
+    <div class="kick">권리금, 몇 달이면 돌아오나</div>
+    <h1>장사가 잘 된다는 말 대신 <em>숫자</em>로 확인하세요</h1>
+    <p>월매출과 비용, 권리금만 넣으면 인수 후 월 순이익과 투자 회수기간이 바로 나옵니다. 설치 없이 브라우저에서 계산하며, 입력값은 어디로도 전송되지 않습니다.</p>
+  </section>
+
+  <div class="card">
+    <div class="ch"><h2>가게 숫자 넣기</h2><span class="hint">월 기준 · 부가세 포함</span></div>
+    <div class="cb">
+      <div class="grid">
+        <div class="f"><label>월매출</label><input id="rev" inputmode="numeric" value="30000000"></div>
+        <div class="f"><label>재료비율 (%)</label><input id="cogs" inputmode="decimal" value="33"></div>
+        <div class="f"><label>인건비(월)</label><input id="labor" inputmode="numeric" value="4500000"></div>
+        <div class="f"><label>임대료·관리비(월)</label><input id="rent" inputmode="numeric" value="2100000"></div>
+        <div class="f"><label>공과금·광고 등 기타(월)</label><input id="etc" inputmode="numeric" value="950000"></div>
+        <div class="f"><label>카드·배달 수수료율 (%)</label><input id="fee" inputmode="decimal" value="4.5"></div>
+        <div class="f"><label>권리금</label><input id="premium" inputmode="numeric" value="30000000"></div>
+        <div class="f"><label>보증금</label><input id="deposit" inputmode="numeric" value="20000000"></div>
+      </div>
+      <div class="out">
+        <div class="o"><div class="k">월 순이익</div><div class="v" id="o-net">-</div><div class="s">매출 − 재료비 − 수수료 − 고정비</div></div>
+        <div class="o"><div class="k">회수기간</div><div class="v" id="o-pay">-</div><div class="s">권리금 기준 · 보증금 제외</div></div>
+        <div class="o g"><div class="k">연 환산 수익률</div><div class="v" id="o-roi">-</div><div class="s">월 순이익 × 12 ÷ 권리금</div></div>
+      </div>
+      <div class="note" id="msg"><b>계산 기준</b> 세금·4대보험은 포함하지 않았습니다. 정식판에서는 세금·보증금·시설 인수·중개보수까지 넣고, 매출이 10% 줄었을 때의 회수기간도 함께 계산합니다.</div>
+    </div>
+  </div>
+
+  <p class="full">
+    <b>이 계산기가 하지 않는 것</b> — 이 화면은 권리금 회수기간 한 가지만 계산합니다. 양도인이 부르는 매출이 진짜인지 확인하는 3중 대조(과세표준증명·POS·카드·배달앱 정산), 숨은 리스·채무 정산, 인허가 지위승계와 행정처분 승계 점검, 계약 특약 문구는 정식판에 들어 있습니다. 계산 결과는 가정값에 따른 참고치이며, 인수 여부를 판정하지 않습니다.
+  </p>
+</div>
+<script>
+(function(){
+  function n(v){var x=Number(String(v).replace(/[,\s]/g,""));return isFinite(x)?x:0;}
+  function w(v){return Math.round(v).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");}
+  function mon(m){if(!isFinite(m)||m<=0)return "회수 불가";var y=Math.floor(m/12),r=Math.round(m%12);return (y>0?y+"년 ":"")+r+"개월";}
+  function calc(){
+    var rev=n(document.getElementById("rev").value);
+    var cogs=n(document.getElementById("cogs").value)/100;
+    var fee=n(document.getElementById("fee").value)/100;
+    var labor=n(document.getElementById("labor").value);
+    var rent=n(document.getElementById("rent").value);
+    var etc=n(document.getElementById("etc").value);
+    var premium=n(document.getElementById("premium").value);
+    var net=rev-(rev*cogs)-(rev*fee)-labor-rent-etc;
+    var pay=net>0?premium/net:Infinity;
+    var roi=premium>0?net*12/premium*100:0;
+    document.getElementById("o-net").textContent=w(net)+"원";
+    document.getElementById("o-net").className="v"+(net<=0?" bad":"");
+    document.getElementById("o-pay").textContent=mon(pay);
+    document.getElementById("o-roi").textContent=(isFinite(roi)?roi.toFixed(1):"-")+"%";
+  }
+  document.querySelectorAll("input").forEach(function(el){el.addEventListener("input",calc);});
+  calc();
+})();
+</script>
+</body>
+</html>

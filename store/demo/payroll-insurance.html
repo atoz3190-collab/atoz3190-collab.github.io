@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4대보험·실수령액 간편 계산기 (2026)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;
+  background:#0e1729;color:#0e1729;line-height:1.6;word-break:keep-all;min-height:100vh;
+  display:flex;align-items:center;justify-content:center;padding:24px 16px;
+  background-image:radial-gradient(120% 90% at 50% -10%,#1b2a45 0%,#0e1729 55%,#0a111e 100%)}
+.card{width:100%;max-width:460px;background:#fbfaf6;border-radius:20px;overflow:hidden;
+  box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.top{padding:26px 26px 0;display:flex;align-items:center;gap:11px}
+.mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(140deg,#5b8cf5,#1e43a0);
+  color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+.top h1{font-size:15px;letter-spacing:-.02em;line-height:1.3}
+.top h1 span{display:block;font-size:11px;font-weight:500;color:#6b7488;margin-top:1px}
+.body{padding:20px 26px 26px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12px;font-weight:700;color:#3b4557;margin-bottom:5px}
+.field label small{font-weight:500;color:#6b7488;margin-left:4px}
+.inp{display:flex;align-items:center;border:1px solid #ded9cc;border-radius:10px;background:#fff}
+.inp:focus-within{border-color:#2f5fd0;box-shadow:0 0 0 3px rgba(47,95,208,.12)}
+.inp input,.inp select{border:0;outline:0;font:inherit;font-size:15px;padding:11px 13px;width:100%;
+  background:none;font-variant-numeric:tabular-nums}
+.inp .unit{padding-right:13px;font-size:12px;color:#6b7488}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.result{background:#0e1729;color:#fff;border-radius:14px;padding:17px 19px;margin:16px 0 12px}
+.result .lab{font-size:11.5px;color:#9fb0c9}
+.result .big{font-size:27px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.result .big small{font-size:13px;font-weight:600;color:#9fb0c9;margin-left:2px}
+.rows{border-top:1px dashed #ded9cc;padding-top:9px;margin-top:2px}
+.rw{display:flex;justify-content:space-between;font-size:12.5px;padding:5px 0;color:#3b4557}
+.rw b{font-variant-numeric:tabular-nums;color:#0e1729}
+.tot{border-top:1px solid #ded9cc;margin-top:5px;padding-top:8px;font-weight:800}
+.foot{font-size:10.5px;color:#6b7488;line-height:1.65;margin-top:12px}
+.cta{margin-top:16px;border-top:1px solid #ded9cc;padding-top:14px}
+.cta p{font-size:11.5px;color:#3b4557;line-height:1.6}
+.cta p b{color:#1e43a0}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="top">
+    <div class="mark">NIA</div>
+    <h1>4대보험·실수령액 간편 계산기<span>2026년 요율 · 설치 없이 바로</span></h1>
+  </div>
+  <div class="body">
+    <div class="field">
+      <label>급여 형태</label>
+      <div class="inp"><select id="type">
+        <option value="monthly">월급제 — 월급으로 계산</option>
+        <option value="hourly">시급제 — 시급으로 계산</option>
+      </select></div>
+    </div>
+    <div class="field" id="mWrap">
+      <label>월급 <small>세전</small></label>
+      <div class="inp"><input id="monthly" type="number" inputmode="numeric" value="3000000" step="10000"><span class="unit">원</span></div>
+    </div>
+    <div class="field" id="hWrap" hidden>
+      <label>시급</label>
+      <div class="inp"><input id="hourly" type="number" inputmode="numeric" value="10500" step="100"><span class="unit">원</span></div>
+      <div class="field" style="margin:10px 0 0">
+        <label>주 소정근로시간 <small>주휴 별도</small></label>
+        <div class="inp"><input id="week" type="number" inputmode="numeric" value="40" step="1"><span class="unit">시간</span></div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="field">
+        <label>부양가족 <small>본인 제외</small></label>
+        <div class="inp"><input id="depend" type="number" inputmode="numeric" value="1" min="0" max="10"><span class="unit">명</span></div>
+      </div>
+      <div class="field">
+        <label>식대 <small>비과세 20만</small></label>
+        <div class="inp"><input id="meal" type="number" inputmode="numeric" value="200000" step="10000"><span class="unit">원</span></div>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="lab">예상 실수령액</div>
+      <div class="big" id="net">0<small>원</small></div>
+    </div>
+
+    <div class="rows">
+      <div class="rw"><span>과세 대상</span><b id="taxable">0원</b></div>
+      <div class="rw"><span>국민연금 (4.75%)</span><b id="np">0원</b></div>
+      <div class="rw"><span>건강보험 (3.595%)</span><b id="hi">0원</b></div>
+      <div class="rw"><span>장기요양</span><b id="ltc">0원</b></div>
+      <div class="rw"><span>고용보험 (0.9%)</span><b id="ui">0원</b></div>
+      <div class="rw"><span>소득세·지방소득세</span><b id="tax">0원</b></div>
+      <div class="rw tot"><span>공제 합계</span><b id="ded">0원</b></div>
+    </div>
+
+    <div class="foot">
+      2026년 확정 요율 기준입니다. 소득세는 참고 추정치이므로 실제 원천징수는 국세청 근로소득 간이세액표를 확인하세요.
+      입력한 값은 서버로 전송되지 않습니다.
+    </div>
+
+    <div class="cta">
+      <p><b>주휴수당·명세서·퇴직금까지 같은 숫자로</b><br>
+      정식판은 엑셀과 계산기, 실무 가이드로 구성되어 4대보험 계산이 그대로 이어집니다.
+      이 간편 계산기는 그중 실수령액 한 가지만 담았습니다.</p>
+    </div>
+  </div>
+</div>
+<script>
+"use strict";
+const R = {np:0.095, hi:0.0719, ltc:0.009448, ui:0.018, cap:6590000, floor:410000, min:10320};
+const $ = id => document.getElementById(id);
+const won = n => Math.round(n).toLocaleString("ko-KR") + "원";
+const floorU = (x,u=10) => Math.floor(x/u + 1e-9)*u;
+function laborDeduction(t){
+  let d;
+  if(t<=5000000) d=t*0.7;
+  else if(t<=15000000) d=3500000+(t-5000000)*0.4;
+  else if(t<=45000000) d=7500000+(t-15000000)*0.15;
+  else if(t<=100000000) d=12000000+(t-45000000)*0.05;
+  else d=14750000+(t-100000000)*0.02;
+  return Math.min(d,20000000);
+}
+function basicTax(b){
+  const B=[[14000000,.06,0],[50000000,.15,1260000],[88000000,.24,5760000],[150000000,.35,15440000],
+           [300000000,.38,19940000],[500000000,.40,25940000],[1000000000,.42,35940000],[Infinity,.45,65940000]];
+  for(const [lim,rate,prog] of B) if(b<=lim) return Math.max(0,b*rate-prog);
+  return 0;
+}
+function estTax(monthly, depend, npE){
+  const annual = monthly*12;
+  const income = annual - laborDeduction(annual);
+  const base = Math.max(0, income - npE*12 - (1+depend)*1500000);
+  const calc = basicTax(base);
+  const credit = Math.min(calc<=1300000? calc*0.55 : 715000+(calc-1300000)*0.3,
+                          annual<=33000000?740000: annual<=70000000?660000:200000);
+  return Math.round(Math.max(0,calc-credit)/12/10)*10;
+}
+function calc(){
+  const type = $("type").value;
+  let base, holiday = 0;
+  if(type==="monthly"){
+    base = Number($("monthly").value)||0;
+  }else{
+    const h = Number($("hourly").value)||0, w = Number($("week").value)||0;
+    base = Math.round(h*w*365/7/12);
+    holiday = w>=15 ? Math.round(h*w/5*365/7/12) : 0;
+  }
+  const meal = Math.min(Number($("meal").value)||0, 200000);
+  const taxable = base + holiday;
+  const npb = Math.min(Math.max(taxable,R.floor), R.cap);
+  const npE = floorU(npb*R.np/2), hiE = floorU(taxable*R.hi/2),
+        ltcE = floorU(hiE*(R.ltc/R.hi)), uiE = floorU(taxable*R.ui/2);
+  const t = estTax(taxable, Number($("depend").value)||0, npE);
+  const local = Math.round(t*0.1);
+  const ded = npE+hiE+ltcE+uiE+t+local;
+  $("taxable").textContent = won(taxable);
+  $("np").textContent = "−"+won(npE);
+  $("hi").textContent = "−"+won(hiE);
+  $("ltc").textContent = "−"+won(ltcE);
+  $("ui").textContent = "−"+won(uiE);
+  $("tax").textContent = "−"+won(t+local);
+  $("ded").textContent = "−"+won(ded);
+  $("net").innerHTML = won(base+holiday+meal-ded).replace("원","")+"<small>원</small>";
+}
+$("type").addEventListener("change",()=>{
+  const hourly = $("type").value==="hourly";
+  $("hWrap").hidden = !hourly;
+  $("mWrap").hidden = hourly;
+  calc();
+});
+["monthly","hourly","week","depend","meal"].forEach(id=>$(id).addEventListener("input",calc));
+calc();
+</script>
+</body>
+</html>

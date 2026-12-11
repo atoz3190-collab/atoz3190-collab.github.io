@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학부모 안내문 생성기 — 맛보기 (학급 운영 데스크)</title>
+<style>
+:root{--ink:#1B2430;--ink2:#39465A;--muted:#6B7687;--line:#E4DFD2;--paper:#F6F3EB;--green:#1F5F4E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard","Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",system-ui,sans-serif;font-size:13.5px;line-height:1.6;word-break:keep-all}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 40px}
+header{display:flex;align-items:center;gap:12px;padding:18px 0 14px;border-bottom:1px solid var(--line)}
+.mark{width:36px;height:36px;border-radius:8px;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:"Noto Serif KR",serif;font-size:18px;font-weight:700}
+.t1{font-size:16px;font-weight:700;letter-spacing:-.02em}
+.t2{font-size:9.5px;letter-spacing:.14em;color:#8D97A6}
+.badge{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--green);background:#E3F1EA;border:1px solid #CFE6DA;border-radius:999px;padding:4px 10px}
+.head{margin:26px 0 18px}
+.kick{font-size:9.5px;letter-spacing:.22em;color:#2A7A63;font-weight:700;margin-bottom:6px}
+h1{margin:0;font-size:26px;line-height:1.3;letter-spacing:-.035em}
+h1 em{font-style:normal;box-shadow:inset 0 -8px 0 #D8EADF}
+p.lead{margin:10px 0 0;color:#3A465A;font-size:12.5px;max-width:640px}
+.grid{display:grid;grid-template-columns:400px 1fr;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 2px rgba(27,36,48,.05)}
+.card h2{margin:0 0 12px;font-size:13.5px}
+label{display:grid;gap:4px;font-size:10.8px;font-weight:600;color:var(--muted);margin-bottom:10px}
+input,select,textarea{width:100%;border:1px solid var(--line);border-radius:6px;padding:7px 9px;font:inherit;font-size:12px;color:var(--ink);background:#fff}
+textarea{resize:vertical;line-height:1.6}
+input:focus,select:focus,textarea:focus,[contenteditable]:focus{outline:2px solid #CFE6DA;outline-offset:-1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:8px 13px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+button.pri{background:var(--green);border-color:var(--green);color:#fff}
+button:hover{filter:brightness(.98)}
+.btns{display:flex;gap:7px;margin-top:4px}
+.note{font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:10px}
+.paper{background:#fff;border:1px solid var(--line);border-radius:6px;padding:26px 30px;min-height:360px;font-family:"Noto Serif KR","Nanum Myeongjo",serif;font-size:12.4px;line-height:1.9;color:#20293A}
+.paper .pt{font-size:16px;font-weight:700;text-align:center;letter-spacing:-.02em;margin-bottom:4px}
+.paper .pm{text-align:center;font-size:10px;color:var(--muted);margin-bottom:16px;font-family:inherit}
+.paper .pr{display:flex;justify-content:space-between;font-size:11px;border-bottom:1px solid #EEE9DD;padding-bottom:6px;margin-bottom:14px}
+.paper p{margin:0 0 9px}
+.paper .pf{margin-top:18px;border-top:1px dashed #DDD6C6;padding-top:10px;font-size:10.4px;color:var(--muted)}
+.empty{color:#8D97A6;font-family:inherit;font-size:11.5px;text-align:center;padding:80px 10px}
+.lint{margin-top:10px;display:grid;gap:5px}
+.lint div{font-size:10.6px;padding:6px 9px;border-radius:6px;background:#F7F4EC;color:var(--muted)}
+.lint div.bad{background:#FBEFED;color:#9E3A2E}
+.lint div.ok{background:#F1F8F4;color:var(--green)}
+.cta{margin-top:18px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--green);border-radius:0 10px 10px 0;padding:14px 16px;font-size:11.8px;color:#3A465A;line-height:1.7}
+.cta b{color:#121B27}
+footer{margin-top:22px;border-top:1px solid var(--line);padding-top:12px;font-size:9.8px;color:#8D97A6;display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+@media print{.card:first-child,.btns,.cta,header,footer,.head,.lint{display:none}.paper{border:0;padding:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="mark">학</div>
+    <div><div class="t1">학급 운영 데스크</div><div class="t2">CLASS OPS DESK · FREE SAMPLE</div></div>
+    <span class="badge">맛보기 1종</span>
+  </header>
+
+  <div class="head">
+    <div class="kick">PARENT NOTICE · SAMPLE</div>
+    <h1>학부모 안내문, <em>5분</em>이면 됩니다</h1>
+    <p class="lead">학급명과 안내 내용만 넣으면 가정통신문 형식으로 정리해 줍니다. 전체판에는 안내문 11종, 문체 3종, 개인정보 점검, 보관함이 들어 있습니다.</p>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>안내문 만들기</h2>
+      <div class="row">
+        <label>학급명<input id="cn" value="3학년 2반"></label>
+        <label>담임 표시명<input id="tn" value="선생님"></label>
+      </div>
+      <label>안내 제목<input id="tp" value="학급 운영"></label>
+      <label>안내 내용<textarea id="dt" rows="4">2학기 학급 운영과 관련해 안내드릴 사항이 있습니다. 준비물은 필기도구와 공책입니다.</textarea></label>
+      <div class="row">
+        <label>제출·회신 기한 (없으면 비움)<input id="du" value=""></label>
+        <label>문체<select id="to"><option>정중</option><option>간결</option><option>친근</option></select></label>
+      </div>
+      <div class="btns">
+        <button class="pri" id="go">안내문 만들기</button>
+        <button id="cp">본문 복사</button>
+      </div>
+      <div class="note">학생 이름·성적·상담 내용은 넣지 마세요. 단체로 보내는 안내문에는 개별 정보가 들어가면 안 됩니다.</div>
+    </div>
+
+    <div class="card">
+      <h2>미리보기</h2>
+      <div class="paper" id="out"><div class="empty">왼쪽에서 내용을 넣고 ‘안내문 만들기’를 누르면 여기에 나옵니다.</div></div>
+      <div class="lint" id="lint"></div>
+    </div>
+  </div>
+
+  <div class="cta"><b>전체판에서는</b> — 안내문 11종, 문체 3종, 학생 이름·전화번호가 들어갔는지 자동 점검, 보관함까지 한 파일에서 씁니다. 이 맛보기 파일은 인터넷에 연결되지 않으며 입력한 내용을 저장하지 않습니다.</div>
+
+  <footer><span>학급 운영 데스크 · 맛보기</span><span>외부 전송 0건 · 저장 0건</span><span>교과 수업자료·학생 기록 대필 도구가 아닙니다</span></footer>
+</div>
+<script>
+(function(){
+  var tones={
+    '정중':{open:'안녕하세요. {cn} 담임 {tn}입니다.', tail:'문의는 알림장으로 남겨 주시면 확인 후 답변드리겠습니다.'},
+    '간결':{open:'{cn} 안내입니다.', tail:'문의는 알림장으로 주세요.'},
+    '친근':{open:'{cn} 담임 {tn}입니다. 학부모님, 안녕하세요!', tail:'궁금한 점은 편하게 알림장에 남겨 주세요.'}
+  };
+  function val(id){return document.getElementById(id).value.trim();}
+  var current=null;
+  function build(){
+    var f={cn:val('cn')||'○○학급',tn:val('tn')||'선생님',tp:val('tp')||'학급 운영',dt:val('dt'),du:val('du')};
+    var t=tones[document.getElementById('to').value]||tones['정중'];
+    function fill(s){return s.replace(/\{(cn|tn|tp|dt|du)\}/g,function(m,k){return f[k]||'';});}
+    var paras=[fill(t.open),f.dt,f.du?('제출·회신 기한은 '+f.du+'입니다.'):'',fill(t.tail)].filter(function(x){return x&&x.trim();});
+    current={title:f.cn+' '+f.tp+' 안내',paras:paras,cn:f.cn,tn:f.tn,dt:new Date()};
+    render();
+  }
+  function render(){
+    var n=current;
+    var d=n.dt, date=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    document.getElementById('out').innerHTML='<div class="pt">'+esc(n.title)+'</div><div class="pm">'+esc(n.cn)+' · 작성일 '+date+'</div>'+
+      '<div class="pr"><span>수신</span><span>학부모님</span></div>'+
+      n.paras.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+
+      '<div class="pf">'+esc(n.cn)+' 담임 '+esc(n.tn)+' · 문의는 알림장으로 주세요.</div>';
+    var text=n.title+'\n\n수신: 학부모님\n\n'+n.paras.join('\n\n')+'\n\n'+n.cn+' 담임 '+n.tn;
+    var w=[];
+    if(/\d{2,3}-\d{3,4}-\d{4}/.test(text)) w.push(['bad','전화번호로 보이는 숫자가 있습니다. 단체 안내문에는 개인 연락처를 넣지 마세요.']);
+    ['성적','상담 내용','병명','진단','주민'].forEach(function(k){ if(text.indexOf(k)>=0) w.push(['bad','‘'+k+'’ 표현이 들어 있습니다. 발송 전 확인하세요.']); });
+    if(text.indexOf('○○')>=0) w.push(['','‘○○’ 자리표시자가 남아 있습니다.']);
+    if(!w.length) w.push(['ok','개인정보·과장 표현 점검에서 걸린 항목이 없습니다.']);
+    w.push(['','공백 포함 '+text.replace(/\s/g,'').length+'자']);
+    document.getElementById('lint').innerHTML=w.map(function(x){return '<div class="'+x[0]+'">'+esc(x[1])+'</div>';}).join('');
+  }
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+  document.getElementById('go').addEventListener('click',build);
+  document.getElementById('to').addEventListener('change',function(){if(current)build();});
+  document.getElementById('cp').addEventListener('click',function(){
+    if(!current){build();}
+    var text=current.title+'\n\n수신: 학부모님\n\n'+current.paras.join('\n\n')+'\n\n'+current.cn+' 담임 '+current.tn;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(function(){toast('복사했습니다');},fb);}else fb();
+    function fb(){var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('복사했습니다');}catch(e){toast('복사가 차단되었습니다');}ta.remove();}
+  });
+  function toast(m){var t=document.createElement('div');t.textContent=m;t.style.cssText='position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1B2430;color:#fff;font-size:11.5px;padding:8px 14px;border-radius:7px;z-index:9';document.body.appendChild(t);setTimeout(function(){t.remove();},1600);}
+  build();
+})();
+</script>
+</body>
+</html>

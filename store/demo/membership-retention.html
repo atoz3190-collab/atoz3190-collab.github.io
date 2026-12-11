@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>만료 D-day 이탈 위험 신호등 — 체험판</title>
+<style>
+  :root{--ink:#141a22;--mute:#6b7684;--line:#e3e8ee;--bg:#f5f7fa;--red:#d93a3a;--reds:#fdeeee;--yel:#b26a00;--yels:#fff6e5;--grn:#11835c;--grns:#e9f7f1;--acc:#2f66e8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:'Pretendard','Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-size:14px;line-height:1.55}
+  .wrap{max-width:760px;margin:0 auto;padding:26px 18px 60px}
+  header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(150deg,#3b7bff,#1e46b8);color:#fff;display:grid;place-items:center;font-weight:800}
+  h1{font-size:17px;margin:0;letter-spacing:-.02em}
+  .sub{font-size:12px;color:var(--mute)}
+  .badge{margin-left:auto;font-size:11px;font-weight:700;color:var(--acc);background:#eef3ff;border-radius:999px;padding:4px 10px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 17px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 18px rgba(16,24,40,.05);margin-bottom:12px}
+  h2{font-size:13px;margin:0 0 10px}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  label{display:block;font-size:12px;color:var(--mute);margin-bottom:4px}
+  input,select{width:100%;font-family:inherit;font-size:13px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fff}
+  input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px rgba(47,102,232,.12)}
+  .presets{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+  .presets button{font-family:inherit;font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer}
+  .presets button:hover{border-color:#c6d0dc;background:#fafbfd}
+  .light{display:flex;align-items:center;gap:12px;border-radius:14px;padding:16px 18px;margin-bottom:12px}
+  .light .dot{width:16px;height:16px;border-radius:50%;flex:none}
+  .light .t{font-size:22px;font-weight:800;letter-spacing:-.02em}
+  .light .d{font-size:12px;opacity:.8}
+  .red{background:var(--reds);color:var(--red)} .red .dot{background:var(--red)}
+  .yellow{background:var(--yels);color:var(--yel)} .yellow .dot{background:#eda100}
+  .green{background:var(--grns);color:var(--grn)} .green .dot{background:#17a673}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+  .tag{font-size:11.5px;background:#f0f3f7;color:#3a454f;border-radius:6px;padding:2px 8px}
+  .act{font-size:13px;color:#3a454f;margin-top:8px}
+  .act b{color:var(--ink)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  td{padding:6px 0;border-bottom:1px solid #eef2f6}
+  td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  .note{font-size:11.5px;color:var(--mute);line-height:1.7}
+  .cta{background:#121b28;color:#fff;border-radius:14px;padding:16px 18px;font-size:12.5px;line-height:1.8}
+  .cta b{color:#fff}
+  .cta span{color:#9fb2cc}
+  @media(max-width:520px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">회</div>
+    <div>
+      <h1>만료 D-day 이탈 위험 신호등</h1>
+      <div class="sub">업종별 회원관리·재등록 방어 키트 · 체험판</div>
+    </div>
+    <span class="badge">체험판</span>
+  </header>
+
+  <div class="card">
+    <h2>회원권 하나를 넣어 보세요</h2>
+    <div class="row">
+      <div>
+        <label>회원권 유형</label>
+        <select id="type">
+          <option value="count">횟수권 (PT·필라테스·특강)</option>
+          <option value="period">기간권 (필라테스 그룹·학원)</option>
+        </select>
+      </div>
+      <div>
+        <label>업종</label>
+        <select id="biz">
+          <option value="pt">PT·필라테스</option>
+          <option value="nail">네일·미용</option>
+          <option value="academy">학원·교습소</option>
+        </select>
+      </div>
+      <div>
+        <label>총 횟수 (횟수권)</label>
+        <input type="number" id="total" value="10" min="1">
+      </div>
+      <div>
+        <label>남은 횟수 (횟수권)</label>
+        <input type="number" id="remain" value="2" min="0">
+      </div>
+      <div>
+        <label>만료까지 남은 날 (음수 = 지남)</label>
+        <input type="number" id="dday" value="3">
+      </div>
+      <div>
+        <label>최근 방문 (며칠 전)</label>
+        <input type="number" id="gap" value="6" min="0">
+      </div>
+    </div>
+    <div class="presets">
+      <button data-p="1">만료 D-3 · 잔여 2회</button>
+      <button data-p="2">3주 넘게 안 옴</button>
+      <button data-p="3">아직 여유 있음</button>
+    </div>
+  </div>
+
+  <div class="light green" id="light">
+    <div class="dot"></div>
+    <div>
+      <div class="t" id="lv">정상</div>
+      <div class="d" id="lvsub">지금은 급한 신호가 없습니다</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>왜 이 신호가 나왔나</h2>
+    <div class="tags" id="tags"></div>
+    <div class="act" id="act"></div>
+    <div style="height:10px"></div>
+    <table>
+      <tr><td>잔여</td><td id="vRem">—</td></tr>
+      <tr><td>만료</td><td id="vDue">—</td></tr>
+      <tr><td>최근 방문</td><td id="vGap">—</td></tr>
+      <tr><td>이 업종 미방문 기준</td><td id="vStd">—</td></tr>
+    </table>
+  </div>
+
+  <p class="note">이 체험판은 신호 하나만 보여 줍니다. 정식판에는 회원 DB·출결·잔여 자동계산, 이탈 명단, 업종별 재등록 카톡 문구 50종,
+  강사 정산(3.3%)·중도해지 환불 계산, 엑셀 13시트가 들어 있습니다.</p>
+
+  <div class="cta">
+    <b>신호는 하루아침에 바뀌지 않습니다.</b><br>
+    <span>잔여·만료·미방문 세 숫자를 매주 뽑으면, 이탈은 시작되기 전에 보입니다.</span>
+  </div>
+</div>
+
+<script>
+(function(){
+  var STD = {pt:{gapRed:21,gapYellow:14,due:7,low:2}, nail:{gapRed:49,gapYellow:35,due:7,low:2}, academy:{gapRed:21,gapYellow:14,due:7,low:2}};
+  var ACT = {
+    R1:'재등록 상담 — 잔여 0회, 두 가지 금액을 비교해 제시하세요.',
+    R2:'만료 안내 + 남은 회차 처리 방법을 먼저 알려 주세요.',
+    R3:'30분만 오시는 코스로 사유를 확인하세요.',
+    R4:'이번 주 안에 잔여 회차 소진 예약을 잡으세요.',
+    Y1:'만료 전에 다음 사이클 예약을 받으세요.',
+    Y2:'다음 회원권 견적과 회당 단가를 제시하세요.',
+    Y3:'방문 주기 안내와 함께 다음 예약을 유도하세요.',
+    G:'정기 안부 연락이면 충분합니다.'
+  };
+  var $ = function(id){ return document.getElementById(id); };
+  function calc(){
+    var t = $('type').value, b = $('biz').value, s = STD[b];
+    var total = Math.max(1, +$('total').value || 1);
+    var rem = Math.max(0, +$('remain').value || 0);
+    var d = +$('dday').value || 0, gap = Math.max(0, +$('gap').value || 0);
+    var red = [], yel = [];
+    if (t === 'count' && rem <= 0) red.push('R1');
+    if (d < 0) red.push('R2');
+    if (gap >= s.gapRed) red.push('R3');
+    if (t === 'count' && rem <= s.low && d >= 0 && d <= s.due) red.push('R4');
+    if (d >= 0 && d <= s.due) yel.push('Y1');
+    if (t === 'count' && rem > 0 && rem <= s.low) yel.push('Y2');
+    if (gap >= s.gapYellow && gap < s.gapRed) yel.push('Y3');
+    var lv = red.length ? 'red' : (yel.length ? 'yellow' : 'green');
+    var txt = {red:['빨강','지금 연락해야 합니다'], yellow:['노랑','이번 주 안에 연락하세요'], green:['정상','급한 신호는 없습니다']}[lv];
+    var L = $('light');
+    L.className = 'light ' + lv;
+    $('lv').textContent = txt[0]; $('lvsub').textContent = txt[1];
+    var codes = red.concat(yel);
+    var label = {R1:'잔여 소진',R2:'기간 만료',R3:'미방문 ' + gap + '일',R4:'잔여 ' + rem + '회 + 만료 D-' + d,
+                 Y1:'만료 D-' + d, Y2:'잔여 ' + rem + '회', Y3:'미방문 ' + gap + '일'};
+    $('tags').innerHTML = codes.length ? codes.map(function(c){ return '<span class="tag">' + c + ' ' + label[c] + '</span>'; }).join('')
+                                      : '<span class="tag">특이 신호 없음</span>';
+    $('act').innerHTML = '<b>권장</b> — ' + (ACT[codes[0]] || ACT.G);
+    $('vRem').textContent = t === 'count' ? (rem + ' / ' + total + '회') : '—';
+    $('vDue').textContent = d < 0 ? ('D+' + (-d) + ' (지남)') : ('D-' + d);
+    $('vGap').textContent = gap + '일 전';
+    $('vStd').textContent = '위험 ' + s.gapRed + '일 · 주의 ' + s.gapYellow + '일';
+  }
+  ['type','biz','total','remain','dday','gap'].forEach(function(id){
+    $(id).addEventListener('input', calc); $(id).addEventListener('change', calc);
+  });
+  document.querySelectorAll('.presets button').forEach(function(btn){
+    btn.onclick = function(){
+      var p = btn.dataset.p;
+      if (p === '1') { $('type').value='count'; $('total').value=10; $('remain').value=2; $('dday').value=3; $('gap').value=6; }
+      if (p === '2') { $('type').value='count'; $('total').value=20; $('remain').value=9; $('dday').value=40; $('gap').value=26; }
+      if (p === '3') { $('type').value='count'; $('total').value=30; $('remain').value=21; $('dday').value=180; $('gap').value=2; }
+      calc();
+    };
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>세계관 설정 검사기 — 무료 체험판</title>
+<style>
+:root{--ink:#171C2B;--paper:#F3EDDF;--card:#FFFDF6;--line:#DFD4BC;--gold:#A8822C;--wine:#8B3A34;--sage:#4C6B54;--mute:#6B6A63}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;font-size:14px;line-height:1.6;
+ background-image:radial-gradient(#00000009 1px,transparent 1px);background-size:4px 4px}
+.top{background:var(--ink);color:#F6F1E4;border-bottom:2px solid var(--gold)}
+.top-in{max-width:920px;margin:0 auto;padding:11px 20px;display:flex;align-items:baseline;gap:10px}
+.mk{font-family:"Nanum Myeongjo","Noto Serif KR",Batang,serif;letter-spacing:.26em;font-size:15px;color:#EBD9A6}
+.sb{font-size:10px;letter-spacing:.18em;color:#9C9C92}
+.top .r{margin-left:auto;font-size:11px;color:#B9B3A2}
+main{max-width:920px;margin:0 auto;padding:34px 20px 60px}
+.eyebrow{font-size:10.5px;letter-spacing:.2em;color:var(--gold)}
+h1{font-family:"Nanum Myeongjo","Noto Serif KR",Batang,serif;font-weight:400;font-size:30px;line-height:1.35;margin:8px 0 10px;letter-spacing:-.02em}
+h1 em{font-style:normal;box-shadow:inset 0 -10px 0 #E8D9AE}
+.lead{color:#4A4A42;margin:0 0 24px;max-width:640px}
+.card{background:var(--card);border:1px solid var(--line);box-shadow:0 1px 0 #E7DECD,0 18px 40px -34px #3A3322}
+.card-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);background:#FBF6E9}
+.card-h b{font-size:12.5px;letter-spacing:.04em}
+.card-h .sp{flex:1}
+.card-h label{font-size:11px;color:var(--mute);display:flex;gap:6px;align-items:center}
+.card-h input{width:64px;border:1px solid var(--line);background:#fff;padding:3px 6px;font:inherit;font-size:12px;text-align:right}
+table{width:100%;border-collapse:collapse}
+th{font-size:10px;letter-spacing:.1em;color:#7A7059;text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);background:#F6EFDF;white-space:nowrap}
+td{padding:6px 8px;border-bottom:1px solid #EFE7D4}
+td input{width:100%;border:1px solid transparent;background:#FFFDF8;padding:5px 7px;font:inherit;font-size:13px;border-radius:2px}
+td input:hover{border-color:var(--line)}
+td input:focus{outline:none;border-color:var(--gold);background:#fff}
+td.r{text-align:right}
+td.c{text-align:center;width:44px}
+.row-x{border:0;background:none;color:#C0B6A0;font-size:16px;line-height:1;cursor:pointer}
+.row-x:hover{color:var(--wine)}
+.verdict{font-size:11.5px;white-space:nowrap;padding:2px 7px;border-radius:2px}
+.verdict.ok{background:#E4EDE4;color:var(--sage)}
+.verdict.bad{background:#F4E2DE;color:var(--wine)}
+.verdict.empty{color:#B0A68E}
+.bar{display:flex;gap:8px;padding:12px 16px;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);background:#FBF6E9}
+.btn{border:1px solid var(--ink);background:var(--ink);color:#F8F2E2;padding:8px 18px;font-size:13px;border-radius:2px;cursor:pointer;letter-spacing:.02em}
+.btn:hover{background:#2A3247}
+.btn.ghost{background:#fff;color:var(--ink);border-color:var(--line);padding:7px 13px;font-size:12px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.bar .note{font-size:11px;color:var(--mute)}
+.out{margin-top:18px;border:1px solid var(--line);background:#fff}
+.out-h{padding:11px 16px;border-bottom:1px solid var(--line);font-size:12px;display:flex;gap:8px;align-items:center}
+.out-h .n{font-family:"Nanum Myeongjo","Noto Serif KR",Batang,serif;font-size:22px;line-height:1}
+.out-b{padding:12px 16px 16px}
+.res{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #E7DECD;font-size:12.5px}
+.res:last-child{border-bottom:0}
+.res .tag{font-size:9.5px;padding:2px 6px;border-radius:2px;background:#EDE5D2;color:#5C5340;white-space:nowrap}
+.res.bad .tag{background:var(--wine);color:#fff}
+.res.ok .tag{background:var(--sage);color:#fff}
+.res .t{color:var(--mute);font-size:11px}
+.cta{margin-top:30px;display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.cta .box{border:1px solid var(--line);background:var(--card);padding:16px 18px}
+.cta h3{font-family:"Nanum Myeongjo","Noto Serif KR",Batang,serif;font-weight:400;font-size:17px;margin:0 0 8px}
+.cta ul{margin:0;padding-left:16px;font-size:12.5px;color:#4A4A42}
+.cta li{margin-bottom:3px}
+.cta .k{font-size:10px;letter-spacing:.12em;color:var(--gold);margin-bottom:5px}
+.tagline{font-size:11px;color:var(--mute);margin-top:10px;border-top:1px solid var(--line2,#EDE5D2);padding-top:9px}
+footer{max-width:920px;margin:0 auto;padding:0 20px 40px;font-size:10.5px;color:#9A917C}
+@media(max-width:720px){
+  .cta{grid-template-columns:1fr}
+  h1{font-size:24px}
+  th:nth-child(4),td:nth-child(4){display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <span class="mk">WORLD BIBLE</span><span class="sb">무료 체험판</span>
+  <span class="r">설정 충돌 검사 · 나이 편</span>
+</div></header>
+
+<main>
+  <div class="eyebrow">FREE MINI CHECK</div>
+  <h1>캐릭터 나이, <em>아직도 손으로 맞추시나요?</em></h1>
+  <p class="lead">출생연도만 적어 두면 기준연도·사망연도로 나이를 다시 계산합니다. 표기 나이와 어긋나면 바로 빨간 줄이 그어집니다. 정식판에 들어 있는 10가지 검사 중 <b>나이 검사 하나</b>를 그대로 체험해 보세요.</p>
+
+  <div class="card">
+    <div class="card-h">
+      <b>캐릭터 3명까지</b>
+      <span class="sp"></span>
+      <label>기준연도 <input id="baseYear" type="number" value="2031"></label>
+    </div>
+    <table>
+      <thead><tr><th style="width:26%">이름</th><th style="width:18%">출생연도</th><th style="width:20%">사망연도</th><th style="width:18%">표기 나이</th><th>판정</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <div class="bar">
+      <button class="btn" id="run">검사하기</button>
+      <button class="btn ghost" id="add">+ 한 명 추가</button>
+      <button class="btn ghost" id="reset">예시로 되돌리기</button>
+      <span class="note">표기 나이를 비우면 계산값을 그대로 씁니다.</span>
+    </div>
+  </div>
+
+  <div class="out">
+    <div class="out-h"><span class="n" id="cnt">0</span><span id="cntLabel">건의 나이 충돌</span><span class="sp" style="flex:1"></span><span class="note" id="outnote" style="font-size:11px;color:#6B6A63"></span></div>
+    <div class="out-b" id="out"></div>
+  </div>
+
+  <div class="cta">
+    <div class="box">
+      <div class="k">정식판에 들어 있는 것</div>
+      <h3>캐릭터 바이블 · 관계도 · 연표 · 복선 추적 · 검사 10종</h3>
+      <ul>
+        <li><b>검사 10종</b> — 나이·사망 후 등장·시간선 역행·관계 불일치·세력 누락·복선 기한·회수 역전·규칙 위반·중복 ID·없는 인물 참조</li>
+        <li><b>관계도 자동 배치</b> — 세력별로 묶고, 노드를 누르면 그 인물의 관계만 남습니다</li>
+        <li><b>연표</b> — 화수 순서와 날짜가 어긋난 구간을 빨간 점선으로 표시</li>
+        <li><b>복선 회수율</b> — 설정 화·마감 화·회수 화로 기한 초과를 자동 계산</li>
+        <li><b>무설치 단일 파일</b> — 인터넷 없이 열리고, JSON으로 백업·이동</li>
+        <li><b>엑셀 올인원 9시트 + 설계 가이드 PDF</b> — 같은 데이터를 표로 검산</li>
+      </ul>
+      <div class="tagline">이 체험판은 나이 검사 1종만 담았습니다. 정식판은 크몽에서 받으실 수 있습니다.</div>
+    </div>
+    <div class="box">
+      <div class="k">이 검사기가 잡는 것</div>
+      <h3>설정이 꼬이는 순간은 늘 비슷합니다</h3>
+      <ul>
+        <li>1화에서는 스물둘, 12화에서는 스물여섯</li>
+        <li>죽은 인물이 다음 장에 서 있음</li>
+        <li>11화 사건이 12화보다 나중 날짜</li>
+        <li>복선을 심어 놓고 마감을 넘김</li>
+      </ul>
+      <div class="tagline">원고를 쓰는 동안에는 안 보입니다. 표로 만들어 두면 3초에 보입니다.</div>
+    </div>
+  </div>
+</main>
+<footer>창작자 세계관·설정 바이블 툴킷 · 무료 체험판 (나이 검사 1종) · 이 페이지는 외부로 어떤 데이터도 보내지 않습니다.</footer>
+
+<script>
+(function(){
+  'use strict';
+  var BASE = 2031;
+  var SAMPLE = [
+    {name:'김지우', birth:2001, death:'', age:30},
+    {name:'박도윤', birth:2006, death:'', age:24},
+    {name:'이하늘', birth:2010, death:'', age:21}
+  ];
+  var rows = JSON.parse(JSON.stringify(SAMPLE));
+  var rowsEl = document.getElementById('rows');
+  var baseEl = document.getElementById('baseYear');
+
+  function calc(r){
+    var b = Number(r.birth), d = r.death === '' ? null : Number(r.death), base = Number(baseEl.value) || BASE;
+    if (!isFinite(b) || r.birth === '') return null;
+    return (d === null || !isFinite(d) ? base : d) - b;
+  }
+  function verdict(r){
+    var a = calc(r);
+    if (a === null) return {cls:'empty', label:'출생연도 필요'};
+    if (r.age === '' || r.age === null || r.age === undefined) return {cls:'empty', label:'계산 ' + a + '세'};
+    return Number(r.age) === a ? {cls:'ok', label:'일치 ' + a + '세'} : {cls:'bad', label:'불일치 ' + a + '세'};
+  }
+  function render(){
+    rowsEl.innerHTML = '';
+    rows.forEach(function(r, i){
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td><input data-k="name" value="' + esc(r.name) + '" placeholder="이름"></td>' +
+        '<td><input data-k="birth" type="number" value="' + (r.birth === '' ? '' : esc(r.birth)) + '"></td>' +
+        '<td><input data-k="death" type="number" value="' + (r.death === '' ? '' : esc(r.death)) + '" placeholder="생존"></td>' +
+        '<td><input data-k="age" type="number" value="' + (r.age === '' ? '' : esc(r.age)) + '" placeholder="자동"></td>' +
+        '<td class="c"><span class="verdict ' + verdict(r).cls + '">' + verdict(r).label + '</span></td>' +
+        '<td class="c"><button class="row-x" title="삭제">×</button></td>';
+      tr.querySelectorAll('input').forEach(function(inp){
+        inp.addEventListener('input', function(){
+          var k = inp.getAttribute('data-k');
+          r[k] = inp.value === '' ? '' : (k === 'name' ? inp.value : Number(inp.value));
+          var v = tr.querySelector('.verdict');
+          v.className = 'verdict ' + verdict(r).cls;
+          v.textContent = verdict(r).label;
+        });
+      });
+      tr.querySelector('.row-x').addEventListener('click', function(){
+        rows.splice(i, 1); render(); run();
+      });
+      rowsEl.appendChild(tr);
+    });
+  }
+  function esc(v){ return String(v == null ? '' : v).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function run(){
+    var out = document.getElementById('out');
+    out.innerHTML = '';
+    var bad = 0, list = [];
+    rows.forEach(function(r){
+      var a = calc(r);
+      var nm = r.name || '(이름 없음)';
+      if (a === null) { list.push({cls:'', tag:'확인', t:nm + ' — 출생연도를 넣어 주세요.'}); return; }
+      if (r.age === '' || r.age === null || r.age === undefined) {
+        list.push({cls:'ok', tag:'계산', t:nm + ' — 표기 나이가 없어 ' + a + '세로 계산했습니다.'});
+        return;
+      }
+      if (Number(r.age) !== a) {
+        bad++;
+        list.push({cls:'bad', tag:'불일치', t:nm + ' — 표기 ' + r.age + '세 / 계산 ' + a + '세 (' + (r.death === '' ? '기준연도' : '사망연도') + ' ' + (r.death === '' ? (Number(baseEl.value) || BASE) : r.death) + ' − ' + r.birth + ')'});
+      } else {
+        list.push({cls:'ok', tag:'일치', t:nm + ' — ' + a + '세'});
+      }
+    });
+    if (!rows.length) out.innerHTML = '<div class="res"><span class="tag">비어 있음</span><div>캐릭터를 한 명 이상 넣어 주세요.</div></div>';
+    list.forEach(function(x){
+      var d = document.createElement('div');
+      d.className = 'res ' + x.cls;
+      d.innerHTML = '<span class="tag">' + x.tag + '</span><div class="t" style="color:#3A3428;font-size:12.5px">' + esc(x.t) + '</div>';
+      out.appendChild(d);
+    });
+    document.getElementById('cnt').textContent = bad;
+    document.getElementById('cntLabel').textContent = bad ? '건의 나이 충돌' : '건 — 나이 충돌 없음';
+    document.getElementById('outnote').textContent = bad ? '정식판은 이 검사를 사망·연표·복선까지 10종으로 확장합니다.' : '표기 나이와 계산 나이가 모두 맞습니다.';
+  }
+
+  document.getElementById('run').addEventListener('click', run);
+  document.getElementById('add').addEventListener('click', function(){
+    if (rows.length >= 3) { alert('체험판은 3명까지입니다. 정식판은 200명까지 담을 수 있습니다.'); return; }
+    rows.push({name:'', birth:2000, death:'', age:''}); render(); run();
+  });
+  document.getElementById('reset').addEventListener('click', function(){
+    rows = JSON.parse(JSON.stringify(SAMPLE)); baseEl.value = BASE; render(); run();
+  });
+  baseEl.addEventListener('input', function(){ render(); run(); });
+  render(); run();
+})();
+</script>
+</body>
+</html>

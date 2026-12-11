@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주간보고 3줄 요약기 · 업무 운영 시스템 체험판</title>
+<meta name="description" content="이번 주 한 일을 붙여 넣으면 보고용 3줄로 정리해 주는 무료 체험 도구">
+<style>
+:root{--ink:#0f1726;--sub:#5a6577;--mute:#8b94a4;--line:#e3ded1;--paper:#f5f4ef;--acc:#2f5fd0;--acc-d:#1e43a0;--acc-l:#e9eefb;--navy:#0e1729;--amber:#a8620a;--amber-l:#fdf3e2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.6;word-break:keep-all}
+.top{background:var(--navy);color:#eaf1fa;padding:13px 20px;display:flex;align-items:center;gap:10px}
+.top .mk{width:28px;height:28px;border-radius:8px;background:linear-gradient(140deg,#5b8cf5,#2f5fd0);display:grid;place-items:center;font-weight:800;font-size:13px}
+.top b{font-size:14.5px}.top small{display:block;font-size:9.5px;letter-spacing:.14em;color:#9db6ef;font-weight:600}
+.top .tg{margin-left:auto;font-size:10.5px;font-weight:700;color:#bcd0f5;border:1px solid rgba(255,255,255,.2);padding:3px 8px;border-radius:20px}
+.wrap{max-width:900px;margin:0 auto;padding:26px 18px 60px}
+.hero h1{font-size:26px;letter-spacing:-.03em;line-height:1.3}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{font-size:13.5px;color:var(--sub);margin-top:7px;max-width:640px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px;box-shadow:0 1px 2px rgba(15,23,38,.04),0 10px 30px -22px rgba(15,23,38,.4)}
+.lb{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:700;color:var(--sub);margin-bottom:6px}
+.lb em{font-style:normal;font-weight:500;color:var(--mute);font-size:11px}
+textarea{width:100%;min-height:170px;border:1px solid var(--line);border-radius:10px;padding:12px;font:inherit;font-size:13px;line-height:1.7;resize:vertical;outline:none}
+textarea:focus{border-color:var(--acc);box-shadow:0 0 0 3px rgba(47,95,208,.12)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:11px}
+.btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 14px;font-weight:700;font-size:12.5px;cursor:pointer;color:var(--ink)}
+.btn:hover{background:#fbfaf6}
+.btn.pri{background:linear-gradient(160deg,#3f6fdd,#2f5fd0);border-color:var(--acc-d);color:#fff}
+.btn.pri:hover{filter:brightness(1.06)}
+.btn.sm{padding:6px 10px;font-size:11.5px}
+label.opt{display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--sub);cursor:pointer}
+label.opt input{accent-color:var(--acc)}
+.out{margin-top:16px;display:none}
+.out.on{display:block}
+.res{background:var(--navy);color:#e3ecfa;border-radius:12px;padding:16px 17px;font-size:13.5px;line-height:1.85;white-space:pre-wrap}
+.res b{color:#8fb6ff}
+.meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;font-size:11px;color:var(--mute)}
+.pill{background:var(--acc-l);color:var(--acc-d);font-weight:700;padding:2px 7px;border-radius:20px;font-size:10.5px}
+.note{margin-top:12px;background:var(--amber-l);border:1px solid #f0dcbc;border-radius:10px;padding:10px 12px;font-size:11.5px;color:#7a4b06;line-height:1.65}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.mini{border:1px solid var(--line);border-radius:12px;padding:13px 14px;background:#fff}
+.mini h4{font-size:12px;margin-bottom:5px}
+.mini p{font-size:11.5px;color:var(--sub);line-height:1.65}
+.cta{margin-top:18px;background:linear-gradient(150deg,#16223a,#0e1729);color:#e8eff9;border-radius:14px;padding:18px 20px}
+.cta h3{font-size:15px}.cta p{font-size:12px;color:#a9bdd6;margin-top:5px;line-height:1.7}
+.cta ul{margin:9px 0 0;padding-left:16px;font-size:11.5px;color:#c6d6ea;line-height:1.8}
+.foot{text-align:center;font-size:10.5px;color:var(--mute);margin-top:22px;line-height:1.7}
+@media(max-width:640px){.two{grid-template-columns:1fr}.hero h1{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="top"><span class="mk">W</span><div><b>업무 운영 시스템</b><small>WORK OS · FREE PREVIEW</small></div><span class="tg">체험판</span></div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>이번 주 한 일을 붙여 넣으면<br><em>보고용 3줄</em>로 바꿔 줍니다</h1>
+    <p>메모처럼 적은 업무 목록을 성과·진행·리스크로 나눠 정리합니다. 설치 없이 브라우저에서 바로 쓰고, 입력한 내용은 어디에도 저장·전송되지 않습니다.</p>
+  </div>
+
+  <div class="card">
+    <div class="lb"><span>이번 주 한 일</span><em>한 줄에 하나씩 · 날짜는 있어도 됩니다</em></div>
+    <textarea id="inp" placeholder="제안서 초안 작성 완료 12/09&#10;안내문 카피 5종 작성 완료&#10;견적서 최종본 발송 — 2일 지연&#10;계약 조항 검토 요청 대기&#10;주간보고 취합"></textarea>
+    <div class="row">
+      <button class="btn pri" id="btn-go">3줄로 정리</button>
+      <button class="btn sm" id="btn-sample">예시 넣기</button>
+      <button class="btn sm" id="btn-clear">지우기</button>
+      <label class="opt"><input type="checkbox" id="opt-num" checked> 건수 표시</label>
+      <label class="opt"><input type="checkbox" id="opt-date" checked> 날짜 제거</label>
+    </div>
+    <div class="out" id="out">
+      <div class="lb" style="margin-top:16px"><span>보고용 3줄</span><em>복사해서 메신저·메일에 붙여 넣으세요</em></div>
+      <div class="res" id="res"></div>
+      <div class="meta"><span class="pill" id="cnt"></span><span id="tip"></span></div>
+      <div class="row"><button class="btn sm" id="btn-copy">복사</button><button class="btn sm" id="btn-txt">TXT 저장</button></div>
+    </div>
+    <div class="note">이 체험판은 <b>규칙 기반</b>으로 문장을 나눕니다. 정식판은 업무 데이터·회의 액션·마감일과 연결해 <b>주간보고 전체 문장</b>을 만들고, 회의록 액션을 다음 주 계획으로 자동 이월합니다.</div>
+  </div>
+
+  <div class="two">
+    <div class="mini"><h4>이렇게 나눕니다</h4><p>“완료·확정·발송·제출” → 성과 / “지연·대기·보류·이슈” → 리스크 / 나머지 → 진행. 판단이 애매한 줄은 진행으로 둡니다.</p></div>
+    <div class="mini"><h4>쓰는 순서</h4><p>① 금요일 오후에 이번 주 메모를 그대로 붙여 넣기 ② 3줄 확인 ③ 회사 양식에 붙이고 숫자·기한만 손보기. 5분이면 끝납니다.</p></div>
+  </div>
+
+  <div class="cta">
+    <h3>정식판에 들어 있는 것</h3>
+    <p>3줄 요약은 시작입니다. 정식판은 업무·프로젝트·회의·성과·휴가를 하나로 이어 줍니다.</p>
+    <ul>
+      <li>대시보드 — 이번 주 완료·지연·마감 임박, 프로젝트 진척</li>
+      <li>칸반 — 할 일·진행·검토·완료 4단계, 마감 D-day</li>
+      <li>주간보고·회의록 — 액션 자동 이월, 보고 문장 생성</li>
+      <li>루틴·연차·인수인계 — 반복 업무 체크, 연차 잔여 계산, 24항 체크리스트</li>
+      <li>엑셀 10시트 · 실무 가이드 PDF · 사용안내</li>
+    </ul>
+  </div>
+
+  <div class="foot">업무 운영 시스템 체험판 · 오프라인 단일 HTML · 입력값은 저장되지 않습니다<br>이 도구는 기록·정리 도구이며 인사평가·노무 자문이 아닙니다.</div>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id);};
+  var SAMPLE=[
+    "제안서 초안 작성 완료 12/09",
+    "안내문 카피 5종 작성 완료",
+    "견적서 최종본 발송 — 2일 지연, 금액 조정안 확인 대기",
+    "계약 조항 검토 요청 (회신 대기)",
+    "주간보고 취합·발송 완료",
+    "결산 자료 정리 진행 중",
+    "신규 담당자 안내 문서 — 이번 주 마감 필요"
+  ];
+  var RE_DONE=/(완료|확정|발송|제출|전달|공유|승인|마감했|끝냈|종료)/;
+  var RE_RISK=/(지연|밀렸|밀림|늦|대기|보류|막힘|이슈|문제|미완|확인 필요|회신 없|차질)/;
+  var RE_DATE=/(\d{4}[-\/.]\d{1,2}[-\/.]\d{1,2}|\d{1,2}\s*월\s*\d{1,2}\s*일|\d{1,2}[-\/.]\d{1,2})/;
+
+  function clean(s,dropDate){
+    var t=s.replace(/^\s*(?:[-•*·▪◦]|\d+[.)]|[①-⑩])\s*/,"").trim();
+    if(dropDate) t=t.replace(RE_DATE,"").replace(/\s{2,}/g," ").replace(/[\s,·\-–—]+$/,"").trim();
+    return t;
+  }
+  function summarize(){
+    var raw=$("inp").value.split(/\r?\n/);
+    var useNum=$("opt-num").checked, dropDate=$("opt-date").checked;
+    var done=[],doing=[],risk=[];
+    raw.forEach(function(line){
+      var t=clean(line,dropDate);
+      if(!t) return;
+      if(RE_RISK.test(t)) risk.push(t);
+      else if(RE_DONE.test(t)) done.push(t);
+      else doing.push(t);
+    });
+    function fmt(arr,label,fallback){
+      if(!arr.length) return label+" — "+fallback;
+      var head=useNum?label+" "+arr.length+"건 — ":label+" — ";
+      var items=arr.slice(0,3).join(" · ");
+      if(arr.length>3) items+=" 외 "+(arr.length-3)+"건";
+      return head+items;
+    }
+    var l1=fmt(done,"성과","완료로 정리된 항목 없음");
+    var l2=fmt(doing,"진행","진행 항목 없음");
+    var l3=fmt(risk,"리스크","지연·대기 없음");
+    if(risk.length) l3+=" (기한 재확인)";
+    return {text:l1+"\n"+l2+"\n"+l3, n:done.length+doing.length+risk.length, done:done.length, doing:doing.length, risk:risk.length};
+  }
+  function render(){
+    var r=summarize();
+    $("res").textContent=r.text;
+    $("cnt").textContent="입력 "+r.n+"줄 · 성과 "+r.done+" · 진행 "+r.doing+" · 리스크 "+r.risk;
+    $("tip").textContent = r.n? "숫자와 기한만 회사 양식에 맞게 다듬으세요." : "왼쪽에 이번 주 한 일을 먼저 적어 주세요.";
+    $("out").classList.toggle("on", r.n>0);
+    return r;
+  }
+  $("btn-go").onclick=function(){ var r=render(); if(!r.n) alert("이번 주 한 일을 한 줄에 하나씩 적어 주세요."); };
+  $("btn-sample").onclick=function(){ $("inp").value=SAMPLE.join("\n"); render(); };
+  $("btn-clear").onclick=function(){ $("inp").value=""; $("out").classList.remove("on"); $("inp").focus(); };
+  $("opt-num").onchange=render; $("opt-date").onchange=render;
+  $("btn-copy").onclick=function(){
+    var t=$("res").textContent;
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){alert("복사했습니다.");},fb);}
+    else fb();
+    function fb(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");alert("복사했습니다.");}catch(e){alert("직접 선택해 복사해 주세요.");}document.body.removeChild(ta);}
+  };
+  $("btn-txt").onclick=function(){
+    var blob=new Blob([$("res").textContent],{type:"text/plain;charset=utf-8"});
+    var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="주간보고_3줄.txt";
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},400);
+  };
+  render();
+})();
+</script>
+</body>
+</html>
