@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정책자금 자격·부채비율 1분 체험 — Policy Fund Studio Lite</title>
+<style>:root{
+  --navy:#0a1220; --navy2:#111d31; --ink:#121d2b; --slate:#5c6b7a;
+  --line:#d8dee6; --bg:#f3f6f8; --card:#fff;
+  --mint:#12a37e; --mint-d:#0b7a5d; --mint-l:#e6f6f1;
+  --amber:#a85f06; --amber-l:#fdf4e4; --red:#b0261b; --red-l:#fceceb;
+  --blue:#1b4fd8; --blue-l:#eaf0fd; --gold:#8a6a1f; --gold-l:#faf3df;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:15px;line-height:1.55;word-break:keep-all}
+a{color:var(--mint-d)}
+h1,h2,h3,h4{margin:0;line-height:1.32}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px 80px}
+.mt8{margin-top:8px}.mt14{margin-top:14px}.mt20{margin-top:20px}.right{text-align:right}
+.tiny{font-size:11.5px;color:var(--slate);line-height:1.5}
+
+/* header */
+.top{background:linear-gradient(158deg,#081020 0%,#0e2134 58%,#0a2c26 100%);color:#e9f2f7;padding:28px 0 0;border-bottom:1px solid #07111c}
+.top-in{max-width:1200px;margin:0 auto;padding:0 20px}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{width:42px;height:42px;border-radius:11px;background:linear-gradient(140deg,#25c79a,#0d8a68 62%,#075c47);box-shadow:0 8px 22px rgba(18,163,126,.32),inset 0 1px 0 rgba(255,255,255,.32);display:grid;place-items:center;font-family:var(--mono);font-weight:700;color:#03231b;font-size:13px;letter-spacing:-.5px}
+.brand h1{font-size:19px;font-weight:700;letter-spacing:-.2px}
+.brand .sub{color:#93a8ba;font-size:12.5px;margin-top:1px}
+.badges{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.badge{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid #2b4056;color:#b9cbd9;background:rgba(255,255,255,.04)}
+.badge.mint{border-color:#1f6f5c;color:#7fe3c6;background:rgba(18,163,126,.13)}
+.tabs{display:flex;gap:4px;margin-top:20px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{appearance:none;border:1px solid transparent;border-bottom:none;background:transparent;color:#9db2c4;cursor:pointer;font-family:var(--sans);font-size:13.5px;font-weight:600;padding:11px 15px 12px;border-radius:10px 10px 0 0;white-space:nowrap}
+.tab .n{font-family:var(--mono);font-size:10.5px;color:#5f7d93;margin-right:6px}
+.tab:hover{color:#d9e6ef;background:rgba(255,255,255,.04)}
+.tab.on{background:var(--bg);color:var(--ink)}
+.tab.on .n{color:var(--mint-d)}
+
+/* layout */
+.panel{display:none;padding-top:24px}
+.panel.on{display:block}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1.18fr .82fr}
+.g2b{grid-template-columns:.8fr 1.2fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+@media (max-width:960px){.g2,.g2b,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;box-shadow:0 1px 2px rgba(16,30,48,.04)}
+.card.soft{background:#fbfcfd}
+.card h3{font-size:14.5px;margin-bottom:3px}
+.card .hint{color:var(--slate);font-size:12.5px;margin-bottom:12px;line-height:1.55}
+.eyebrow{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mint-d);font-weight:700;margin-bottom:6px}
+label.f{display:block;margin-bottom:11px}
+label.f span.l{display:block;font-size:12.5px;color:var(--slate);margin-bottom:5px;font-weight:600}
+input[type=text],input[type=number],input[type=date],select{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-family:var(--mono);font-size:14px;color:var(--ink);background:#fff}
+input:focus,select:focus{outline:2px solid #b7e6d8;border-color:var(--mint)}
+input[type=range]{width:100%;accent-color:var(--mint-d)}
+.row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.row>*{flex:1 1 130px}
+.chk{display:flex;align-items:flex-start;gap:8px;font-size:13px;padding:7px 0;border-bottom:1px dashed #e7ecf1;cursor:pointer}
+.chk:last-child{border-bottom:0}
+.chk input{margin-top:3px;accent-color:var(--mint-d);width:15px;height:15px;flex:0 0 auto}
+.chk b{font-weight:600}
+.chk .d{display:block;color:var(--slate);font-size:11.5px;margin-top:1px}
+details.box{border:1px solid var(--line);border-radius:10px;padding:0 12px;margin-bottom:10px;background:#fcfdfe}
+details.box>summary{cursor:pointer;font-size:13px;font-weight:700;padding:11px 0;list-style:none;color:#20303f}
+details.box>summary::-webkit-details-marker{display:none}
+details.box>summary:before{content:"+";font-family:var(--mono);color:var(--mint-d);margin-right:8px}
+details.box[open]>summary:before{content:"−"}
+details.box .body{padding-bottom:8px}
+
+/* stat & pills */
+.stat{display:flex;align-items:baseline;gap:8px}
+.stat .v{font-family:var(--mono);font-size:28px;font-weight:700;letter-spacing:-.6px}
+.stat .u{font-size:12.5px;color:var(--slate)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;font-family:var(--mono);white-space:nowrap}
+.pill.ok{background:var(--mint-l);color:var(--mint-d)}
+.pill.warn{background:var(--amber-l);color:var(--amber)}
+.pill.bad{background:var(--red-l);color:var(--red)}
+.pill.gray{background:#eef2f6;color:var(--slate)}
+.pill.blue{background:var(--blue-l);color:var(--blue)}
+.pill.gold{background:var(--gold-l);color:var(--gold)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:13px;margin:0}
+.kv dt{color:var(--slate)}
+.kv dd{margin:0;font-family:var(--mono);font-weight:600;text-align:right}
+.note{border:1px solid #cfe3f5;background:#f1f7fd;color:#1f4a72;border-radius:8px;padding:9px 11px;font-size:12.5px;line-height:1.55}
+.note.warn{border-color:#f0d8a8;background:var(--amber-l);color:#6f4405}
+.note.bad{border-color:#f3c6c2;background:var(--red-l);color:#7d2119}
+.note.ok{border-color:#bfe6d9;background:var(--mint-l);color:#0a5c47}
+hr.sep{border:0;border-top:1px dashed var(--line);margin:15px 0}
+
+/* table */
+table.t{width:100%;border-collapse:collapse;font-size:12.8px}
+table.t th{background:#f0f4f7;color:#41505f;font-weight:700;text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{padding:8px 9px;border-bottom:1px solid #eef2f5;vertical-align:top}
+table.t tr.click{cursor:pointer}
+table.t tr.click:hover td{background:#f8fbfd}
+table.t tr.sel td{background:#eefaf5}
+table.t td.mono,table.t th.mono{font-family:var(--mono)}
+.scroll{overflow-x:auto}
+
+/* fund row list */
+.fund{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff;overflow:hidden}
+.fund .hd{display:flex;gap:10px;align-items:center;padding:11px 12px;cursor:pointer}
+.fund .hd:hover{background:#f8fbfd}
+.fund .nm{font-weight:700;font-size:13.5px}
+.fund .sub{font-size:11.5px;color:var(--slate);margin-top:1px}
+.fund .hd .r{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.fund .bd{display:none;border-top:1px dashed var(--line);padding:12px 12px 14px;background:#fcfdfe}
+.fund.open .bd{display:block}
+.crit{list-style:none;padding:0;margin:0 0 10px}
+.crit li{display:flex;gap:8px;font-size:12.5px;padding:5px 0;border-bottom:1px dotted #e8edf1}
+.crit li:last-child{border:0}
+.crit .ic{flex:0 0 16px;font-family:var(--mono);font-weight:700}
+.crit .ic.y{color:var(--mint-d)}.crit .ic.n{color:var(--red)}.crit .ic.q{color:var(--amber)}
+.crit .lb{font-weight:600;flex:0 0 122px}
+.crit .dt{color:var(--slate)}
+
+/* gauge */
+.gauge{margin-bottom:14px}
+.gauge .top,.res .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:4px;background:none;color:inherit;padding:0;border:0}
+.gauge .nm{font-size:13px;font-weight:700}
+.gauge .val{font-family:var(--mono);font-size:16px;font-weight:700}
+.gauge .val.good{color:var(--mint-d)}.gauge .val.warn{color:var(--amber)}.gauge .val.bad{color:var(--red)}
+.track{position:relative;height:10px;background:#e9eef3;border-radius:999px;overflow:hidden}
+.track .zone{position:absolute;top:0;bottom:0}
+.track .mk{position:absolute;top:-3px;width:3px;height:16px;background:#0a1220;border-radius:2px}
+.gauge .fm{font-size:11px;color:var(--slate);margin-top:4px}
+.bar{height:9px;background:#e9eef3;border-radius:999px;overflow:hidden}
+.bar>i{display:block;height:100%;background:linear-gradient(90deg,#25c79a,var(--mint-d))}
+.bar>i.warn{background:linear-gradient(90deg,#f0b95a,#b87505)}
+.bar>i.bad{background:linear-gradient(90deg,#ec8478,#a7281d)}
+
+/* checklist */
+.checklist .grp{font-size:12px;font-weight:700;color:var(--mint-d);letter-spacing:.02em;margin:14px 0 4px;font-family:var(--mono)}
+.checklist .it{display:flex;gap:9px;padding:9px 0;border-bottom:1px dashed #e8edf1;align-items:flex-start}
+.checklist .it input{margin-top:3px;width:16px;height:16px;accent-color:var(--mint-d);flex:0 0 auto}
+.checklist .it .nm{font-size:13px;font-weight:600}
+.checklist .it .why{font-size:11.5px;color:var(--slate);margin-top:2px;line-height:1.5}
+.checklist .it .tag{font-family:var(--mono);font-size:10px;color:#7a8a99;border:1px solid #dde4ea;border-radius:4px;padding:1px 5px;margin-left:6px;white-space:nowrap}
+.checklist .it.done .nm{color:#8a99a7;text-decoration:line-through}
+.prog{height:8px;background:#e9eef3;border-radius:999px;overflow:hidden}
+.prog>i{display:block;height:100%;background:linear-gradient(90deg,#25c79a,#0b7a5d);transition:width .2s}
+
+/* chips */
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.chip{appearance:none;border:1px solid var(--line);background:#fff;color:#43525f;font-size:12px;font-weight:600;padding:6px 11px;border-radius:999px;cursor:pointer;font-family:var(--sans)}
+.chip:hover{border-color:#b9c7d3}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip .c{font-family:var(--mono);font-size:10.5px;opacity:.75;margin-left:4px}
+
+/* reject accordion */
+.rj{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff}
+.rj .hd{display:flex;gap:10px;align-items:center;padding:11px 12px;cursor:pointer}
+.rj .hd:hover{background:#f8fbfd}
+.rj .no{font-family:var(--mono);font-size:11px;color:#8a99a7;flex:0 0 26px}
+.rj .nm{font-weight:700;font-size:13.5px}
+.rj .hd .r{margin-left:auto;display:flex;gap:6px;align-items:center}
+.rj .bd{display:none;padding:0 12px 13px 48px;font-size:12.8px;line-height:1.65}
+.rj.open .bd{display:block}
+.rj .bd .lb{font-weight:700;color:#2a3a48;margin:8px 0 2px}
+.rj .bd p{margin:0;color:#3d4c59}
+
+/* timeline */
+.tl{position:relative;padding-left:16px}
+.tl:before{content:"";position:absolute;left:3px;top:4px;bottom:4px;width:2px;background:#dfe6ec}
+.tl .it{position:relative;padding:0 0 13px 6px}
+.tl .it:before{content:"";position:absolute;left:-17px;top:5px;width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 2px #fff}
+.tl .d{font-family:var(--mono);font-size:11px;color:var(--mint-d);font-weight:700}
+.tl .t{font-size:12.8px;font-weight:600}
+.tl .s{font-size:11.5px;color:var(--slate)}
+
+.foot{margin-top:26px;font-size:11.5px;color:#6b7a88;line-height:1.7;border-top:1px solid var(--line);padding-top:14px}
+.foot b{color:#2a3a48}
+
+@media print{
+  .top,.tabs,.noprint{display:none!important}
+  body{background:#fff}
+  .wrap{padding:0;max-width:none}
+  .panel{display:none!important}
+  .panel.on{display:block!important}
+  .card{border:0;box-shadow:none;padding:0}
+  .g2,.g2b,.g3{display:block}
+  .card+.card{margin-top:12px}
+}
+</style>
+<style>
+body{background:#eef3f6}
+.lite{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+.lhero{background:linear-gradient(155deg,#081020,#0e2134 60%,#0a2c26);color:#eaf3f7;border-radius:14px;padding:22px 22px 20px;margin-bottom:16px}
+.lhero .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:#7fe3c6;font-weight:700}
+.lhero h1{font-size:23px;margin:8px 0 6px;letter-spacing:-.5px}
+.lhero p{margin:0;font-size:12.8px;color:#a9bdcb;line-height:1.6}
+.lhero .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.lhero .tags span{font-family:var(--mono);font-size:10.5px;border:1px solid #2b4056;border-radius:999px;padding:3px 8px;color:#b9cbd9}
+.res{border:1px solid var(--line);border-radius:10px;padding:12px 13px;margin-bottom:8px;background:#fff}
+.res .top{display:flex;gap:8px;align-items:center}
+.res .nm{font-weight:700;font-size:13.5px}
+.res .top .pill{margin-left:auto}
+.res .d{font-size:11.5px;color:var(--slate);margin-top:4px}
+.ratio{display:flex;align-items:baseline;gap:10px;margin:6px 0 2px}
+.ratio b{font-family:var(--mono);font-size:26px;letter-spacing:-.5px}
+.cta{background:#0b1220;color:#dfeaf1;border-radius:12px;padding:16px 18px;margin-top:14px}
+.cta b{color:#7fe3c6}
+.cta p{margin:6px 0 0;font-size:12.5px;color:#a9bdcb;line-height:1.65}
+</style>
+</head>
+<body>
+<div class="lite">
+  <div class="lhero">
+    <div class="k">FREE SAMPLE · 1분 체험</div>
+    <h1>내 사업장, 정책자금 대상일까?</h1>
+    <p>2026년 소상공인 정책자금 3개 자금의 자격을 맛보기로 확인하고, 부채비율 1개를 계산해 봅니다. 정식판은 자금 20종 전체와 서류·반려 대응표를 담고 있습니다.</p>
+    <div class="tags"><span>2026-12-11 기준</span><span>공고 제2026-576호</span><span>기준금리 4.12%</span></div>
+  </div>
+
+  <div class="card">
+    <h3>1. 사업장 정보</h3>
+    <p class="hint">체험판은 아래 3개 자금만 판정합니다. 숫자는 원 단위입니다.</p>
+    <div class="row">
+      <label class="f"><span class="l">업력 (개월)</span><input type="number" id="months" value="28" min="0"></label>
+      <label class="f"><span class="l">상시근로자 (명)</span><input type="number" id="emp" value="2" min="0"></label>
+      <label class="f"><span class="l">대표 나이</span><input type="number" id="age" value="34" min="18"></label>
+    </div>
+    <div class="row">
+      <label class="f"><span class="l">연매출 (원)</span><input type="text" id="rev" value="150,000,000" inputmode="numeric"></label>
+      <label class="f"><span class="l">NCB 신용점수</span><input type="number" id="ncb" value="810" min="0" max="1000"></label>
+      <label class="f"><span class="l">업종</span><select id="ind"><option value="food">음식점·카페</option><option value="manu">제조업</option><option value="retail">소매·서비스</option></select></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="arrears"><span><b>세금 체납 중</b><span class="d">체납이 있으면 모든 자금에서 제외됩니다.</span></span></label>
+    <label class="chk"><input type="checkbox" id="youthEmp"><span><b>상시근로자 과반이 청년(만 39세 이하)</b><span class="d">청년고용연계자금 요건</span></span></label>
+  </div>
+
+  <div class="card mt14">
+    <h3>2. 3개 자금 자격 맛보기</h3>
+    <div id="res"></div>
+    <div class="note mt8" id="gate"></div>
+  </div>
+
+  <div class="card mt14">
+    <h3>3. 부채비율 1분 계산</h3>
+    <div class="row">
+      <label class="f"><span class="l">부채총계 (원)</span><input type="text" id="debt" value="120,000,000" inputmode="numeric"></label>
+      <label class="f"><span class="l">자기자본 (원)</span><input type="text" id="eq" value="80,000,000" inputmode="numeric"></label>
+    </div>
+    <div class="ratio"><b id="dr">—</b><span class="pill" id="drp">—</span></div>
+    <div class="tiny" id="drn">부채총계 ÷ 자기자본 × 100. 100% 이하면 빚과 내 돈이 같은 상태입니다.</div>
+  </div>
+
+  <div class="cta">
+    <b>정식판에서 이어지는 것</b>
+    <p>자금 20종 자격 자동판정(업력·매출·신용점수·제외업종·연체), 한도·금리·거치·상환기간 필터, 재무비율 8종 진단, 보증기관(지역신보·신보·기보)별 서류 분기 체크리스트, 반려·감액 사유 20선 대응표, 월별 상환 스케줄 엑셀.</p>
+  </div>
+  <div class="foot">체험판에는 유료 데이터(나머지 17개 자금, 서류 목록, 반려 대응표)가 포함되어 있지 않습니다. 기준: 중소벤처기업부 공고 제2026-576호(2026.10.1), 소진공 2026년 4분기 금리안내(2026.10.6).</div>
+</div>
+<script>/* 체험판 — 유료 데이터 없이 3개 자금 샘플과 부채비율 1개만 계산한다 */
+(function () {
+  var BASE = 4.12;
+  var F3 = [
+    { name: "일반경영안정자금", limit: 70000000, addon: 0.6, term: "5년(거치 2년)", need: function (p) { return p.small && !p.arrears ? "ok" : (p.arrears ? "세금 체납" : "소상공인 규모 초과"); } },
+    { name: "청년고용연계자금", limit: 70000000, addon: 0, term: "5년(거치 2년)", need: function (p) {
+      if (p.arrears) return "세금 체납";
+      if (!p.small) return "소상공인 규모 초과";
+      if (p.months < 36 && p.age <= 39) return "ok";
+      if (p.emp > 0 && p.youthEmp) return "ok";
+      return "청년 대표·청년 과반 고용 요건 미해당";
+    } },
+    { name: "소공인특화자금", limit: 100000000, addon: 0.6, term: "운전 5년(거치 2년)", need: function (p) {
+      if (p.arrears) return "세금 체납";
+      if (!p.small) return "소상공인 규모 초과";
+      return p.manu ? "ok" : "제조업(C) 소공인 아님";
+    } }
+  ];
+
+  function $(id) { return document.getElementById(id); }
+  function num(v) { var n = parseFloat(String(v == null ? "" : v).replace(/[,\s원]/g, "")); return isFinite(n) ? n : 0; }
+  function won(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+
+  function calc() {
+    var emp = num($("emp").value), cap = $("ind").value === "manu" ? 10 : 5;
+    var p = {
+      months: num($("months").value), emp: emp, age: num($("age").value),
+      rev: num($("rev").value), ncb: num($("ncb").value),
+      arrears: $("arrears").checked, youthEmp: $("youthEmp").checked,
+      manu: $("ind").value === "manu", small: emp < cap
+    };
+    $("gate").innerHTML = p.small
+      ? "상시근로자 " + emp + "명 — 이 업종 소상공인 기준(" + cap + "명 미만) 충족"
+      : "상시근로자 " + emp + "명 — 소상공인 기준(" + cap + "명 미만) 초과. 소진공 자금 대상이 아닙니다.";
+
+    $("res").innerHTML = F3.map(function (s) {
+      var st = s.need(p), ok = st === "ok";
+      var rate = (BASE + s.addon).toFixed(2);
+      return '<div class="res"><div class="top"><span class="nm">' + s.name + '</span><span class="pill ' + (ok ? "ok" : "bad") + '">' + (ok ? "신청 가능" : "부적격") + '</span></div>' +
+        '<div class="d">' + (ok ? "한도 " + won(s.limit) + "원 · 금리 연 " + rate + "% · " + s.term : "사유: " + st) + '</div></div>';
+    }).join("");
+
+    var debt = num($("debt").value), eq = num($("eq").value);
+    var dr = eq <= 0 ? 999 : debt / eq * 100;
+    var cls = eq <= 0 || dr > 200 ? "bad" : (dr > 100 ? "warn" : "ok");
+    $("dr").textContent = eq <= 0 ? "계산 불가" : dr.toFixed(0) + "%";
+    $("drp").className = "pill " + cls;
+    $("drp").textContent = eq <= 0 ? "자기자본 0 이하" : (dr > 200 ? "경고 구간" : dr > 100 ? "주의 구간" : "안정 구간");
+    $("drn").textContent = eq <= 0
+      ? "자기자본이 0 이하면 부채비율을 계산할 수 없습니다. 결손 보전·채무조정을 먼저 검토해야 합니다."
+      : "부채 " + won(debt) + "원 ÷ 자기자본 " + won(eq) + "원 × 100 = " + (dr).toFixed(0) + "%. 100% 이하면 빚과 내 돈이 같은 상태입니다.";
+  }
+
+  ["months", "emp", "age", "rev", "ncb", "ind"].forEach(function (id) { $(id).addEventListener("input", calc); $(id).addEventListener("change", calc); });
+  ["arrears", "youthEmp"].forEach(function (id) { $(id).addEventListener("change", calc); });
+  ["debt", "eq"].forEach(function (id) { $(id).addEventListener("input", calc); });
+  calc();
+})();
+</script>
+</body>
+</html>

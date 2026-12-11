@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>창업 손익 계산기 (무료 체험판) | NIAOFFICE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Segoe UI",system-ui,sans-serif;
+  background:#f6f5f0;color:#101a2e;font-size:14px;line-height:1.55;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.num{font-variant-numeric:tabular-nums}
+.top{background:#0f1a2b;color:#e9eef7;padding:13px 20px;display:flex;align-items:center;gap:10px}
+.top .mk{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(140deg,#25e0a8,#0a8f69);color:#04281d;font-weight:800;font-size:12px}
+.top b{font-size:14px}
+.top span{font-size:10px;letter-spacing:.14em;color:#7fd8bb;font-weight:700;margin-left:auto}
+.hero{background:linear-gradient(170deg,#0f1a2b,#1b2c46 60%,#0f1a2b);color:#fff;padding:38px 20px 34px}
+.hero .in{max-width:760px;margin:0 auto}
+.hero .kk{font-size:10.5px;letter-spacing:.18em;color:#7fd8bb;font-weight:700}
+.hero h1{font-size:30px;line-height:1.25;letter-spacing:-.03em;margin-top:10px}
+.hero h1 em{font-style:normal;color:#3ee0ad}
+.hero p{font-size:13px;color:#a9bccf;margin-top:10px;line-height:1.7}
+.wrap{max-width:760px;margin:-18px auto 0;padding:0 20px 50px}
+.card{background:#fff;border:1px solid #e4dfd2;border-radius:16px;box-shadow:0 18px 40px -30px rgba(16,26,46,.5);overflow:hidden}
+.card .hd{padding:15px 18px;border-bottom:1px solid #efece3;display:flex;align-items:center;gap:10px}
+.card .hd h3{font-size:14px}
+.card .hd .p{margin-left:auto;font-size:10.5px;color:#8a93a3}
+.bd{padding:16px 18px}
+.pick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pick button{border:1px solid #e4dfd2;background:#fff;border-radius:9px;padding:9px 14px;font-size:12.5px;font-weight:700;color:#5c6779}
+.pick button.on{background:#0f1a2b;border-color:#0f1a2b;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px 14px}
+.f label{display:flex;justify-content:space-between;font-size:11.5px;font-weight:600;color:#5c6779;margin-bottom:4px}
+.f .ipt{display:flex;align-items:center;border:1px solid #e4dfd2;border-radius:9px;background:#fff}
+.f .ipt:focus-within{border-color:#12b886;box-shadow:0 0 0 3px rgba(18,184,134,.12)}
+.f input{width:100%;border:0;outline:0;padding:9px;font-size:14px;font-weight:700;text-align:right;background:none;font-variant-numeric:tabular-nums}
+.f .u{font-size:11px;color:#8a93a3;padding-right:9px}
+hr{border:0;border-top:1px solid #efece3;margin:16px 0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.kpi{background:#f4f3ee;border-radius:12px;padding:13px}
+.kpi .l{font-size:10.5px;color:#8a93a3;font-weight:700}
+.kpi .v{font-size:21px;font-weight:700;margin-top:3px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi .v.pos{color:#0b8f6a}.kpi .v.neg{color:#b42318}
+.kpi .d{font-size:10px;color:#8a93a3;margin-top:2px}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.tbl td{padding:6px 4px;border-bottom:1px solid #f1eee6;font-variant-numeric:tabular-nums}
+.tbl td:last-child{text-align:right}
+.tbl tr.s td{font-weight:700;background:#f7fbf9}
+.tbl tr.k td{font-weight:700;background:#e9f8f2;font-size:14px;color:#0b8f6a}
+.cta{margin-top:16px;background:#0f1a2b;border-radius:14px;padding:18px 20px;color:#e9eef7}
+.cta h4{font-size:14px;color:#fff}
+.cta ul{list-style:none;margin-top:9px;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px}
+.cta li{font-size:11.5px;color:#a9bccf;padding-left:12px;position:relative}
+.cta li:before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:2px;background:#3ee0ad}
+.cta .b{margin-top:12px;display:inline-block;font-size:12px;font-weight:800;color:#04281d;background:linear-gradient(160deg,#3ee0ad,#12b886);padding:9px 14px;border-radius:8px}
+.note{font-size:10.5px;color:#8a93a3;line-height:1.7;margin-top:16px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.hero h1{font-size:24px}.cta ul{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="mk">損</div><b>창업 손익 계산기</b><span>FREE PREVIEW</span></div>
+
+<div class="hero"><div class="in">
+  <div class="kk">MONTHLY P&amp;L · FREE</div>
+  <h1>내 가게, 한 달에 <em>얼마 남을까</em></h1>
+  <p>매출·원가율·임대료·인건비만 넣으면 손익분기 매출까지 바로 나옵니다.<br>
+     체험판은 2개 업종으로 열려 있고, 정식판은 20개 업종입니다.</p>
+</div></div>
+
+<div class="wrap">
+  <div class="card">
+    <div class="hd"><h3>월 손익 계산</h3><span class="p">부가세 포함 매출 기준</span></div>
+    <div class="bd">
+      <div class="pick" id="pick"></div>
+      <div class="grid">
+        <div class="f"><label>월 매출</label>
+          <div class="ipt"><input type="number" data-k="sales" data-t="money" step="50"><span class="u">만원</span></div></div>
+        <div class="f"><label>재료·상품 원가율</label>
+          <div class="ipt"><input type="number" data-k="cogs" data-t="pct" step="0.5"><span class="u">%</span></div></div>
+        <div class="f"><label>배달 매출 비중</label>
+          <div class="ipt"><input type="number" data-k="delivery" data-t="pct" step="1"><span class="u">%</span></div></div>
+        <div class="f"><label>월 임대료</label>
+          <div class="ipt"><input type="number" data-k="rent" data-t="money" step="10"><span class="u">만원</span></div></div>
+        <div class="f"><label>직원 수 (환산)</label>
+          <div class="ipt"><input type="number" data-k="staff" data-t="num" step="0.5"><span class="u">명</span></div></div>
+        <div class="f"><label>1인 월급여</label>
+          <div class="ipt"><input type="number" data-k="wage" data-t="num" step="100000"><span class="u">원</span></div></div>
+      </div>
+      <hr>
+      <div class="kpis">
+        <div class="kpi"><div class="l">월 영업이익</div><div class="v" id="v-op">—</div><div class="d" id="v-opd"></div></div>
+        <div class="kpi"><div class="l">영업이익률</div><div class="v" id="v-mg">—</div><div class="d">매출(공급가액) 대비</div></div>
+        <div class="kpi"><div class="l">손익분기 일매출</div><div class="v" id="v-bep">—</div><div class="d" id="v-bepd"></div></div>
+      </div>
+      <table class="tbl" id="pnl"></table>
+      <div class="cta">
+        <h4>정식판에서 더 계산되는 것</h4>
+        <ul>
+          <li>업종 20개 프리셋</li>
+          <li>초기투자비·투자 회수기간</li>
+          <li>매출·비용 변동 위험 구간</li>
+          <li>세금·현금흐름 3년치</li>
+        </ul>
+        <div class="b">정식판 · 크몽에서</div>
+      </div>
+      <div class="note">
+        이 체험판은 계산 방식의 일부만 담은 미리보기입니다. 업종 수치는 업계 평균 범위의 추정치이며,
+        실제 매물·상권 조건에 따라 달라집니다. 입력값은 이 브라우저에만 저장되고 외부로 전송되지 않습니다.<br>
+        NIAOFFICE · 기준 2026-12-11
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>window.SAMPLES = [{"id":"cafe","name":"카페","unit":"15~20평 · 홀+테이크아웃","sales":22000000,"cogs":0.33,"delivery":0.08,"dfee":0.35,"card":0.9,"cardfee":0.008,"pack":0.02,"staff":1.5,"wage":2300000,"rent":2500000,"maint":300000,"other":1500000,"ticket":6500,"days":26,"dep":1583333},{"id":"chicken","name":"치킨·호프","unit":"15~25평 · 배달 병행","sales":28000000,"cogs":0.4,"delivery":0.45,"dfee":0.25,"card":0.85,"cardfee":0.008,"pack":0.03,"staff":1.5,"wage":2300000,"rent":2200000,"maint":250000,"other":1400000,"ticket":23000,"days":28,"dep":1250000}];</script>
+<script>/* 체험판 — 2개 업종 · 월 손익 1화면 (세금·투자회수·위험분석 없음) */
+(function () {
+  'use strict';
+  var S = window.SAMPLES || [];
+  var VAT = 0.10, INS = 0.1144;
+  var st = { id: S[0].id, v: null };
+
+  function comma(n) {
+    n = Math.round(n || 0);
+    return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function man(n) { return comma(n / 10000) + '만'; }
+  function pct(n) { return (Math.round(n * 1000) / 10) + '%'; }
+  function sample(id) {
+    for (var i = 0; i < S.length; i++) { if (S[i].id === id) return S[i]; }
+    return S[0];
+  }
+  function reset() {
+    var s = sample(st.id), k;
+    st.v = {};
+    for (k in s) { if (typeof s[k] === 'number') st.v[k] = s[k]; }
+  }
+  function calc() {
+    var v = st.v;
+    var supply = v.sales / (1 + VAT);
+    var cogs = supply * v.cogs;
+    var dfee = v.sales * v.delivery * v.dfee;
+    var card = v.sales * v.card * v.cardfee;
+    var pack = supply * v.pack;
+    var labor = v.staff * v.wage * (1 + INS);
+    var fixed = labor + v.rent + v.maint + v.other + v.dep;
+    var variable = cogs + dfee + card + pack;
+    var op = supply - variable - fixed;
+    var cm = supply - variable;
+    var bep = cm > 0 ? (fixed / (cm / supply)) * (1 + VAT) : 0;
+    return {
+      supply: supply, cogs: cogs, dfee: dfee, card: card, pack: pack,
+      labor: labor, fixed: fixed, variable: variable, op: op,
+      margin: supply > 0 ? op / supply : 0, bep: bep, bepDay: bep / v.days
+    };
+  }
+  function pick() {
+    document.getElementById('pick').innerHTML = S.map(function (s) {
+      return '<button data-id="' + s.id + '" class="' + (s.id === st.id ? 'on' : '') + '">' + s.name + '</button>';
+    }).join('');
+    Array.prototype.forEach.call(document.querySelectorAll('#pick button'), function (b) {
+      b.addEventListener('click', function () {
+        st.id = b.getAttribute('data-id');
+        reset(); sync(); render();
+      });
+    });
+  }
+  function sync() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-k]'), function (el) {
+      var k = el.getAttribute('data-k'), t = el.getAttribute('data-t');
+      var v = st.v[k] || 0;
+      el.value = t === 'money' ? Math.round(v / 10000) : (t === 'pct' ? Math.round(v * 1000) / 10 : v);
+    });
+  }
+  function bind() {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-k]'), function (el) {
+      el.addEventListener('input', function () {
+        var k = el.getAttribute('data-k'), t = el.getAttribute('data-t'), n = parseFloat(el.value);
+        if (!isFinite(n)) n = 0;
+        st.v[k] = t === 'money' ? n * 10000 : (t === 'pct' ? n / 100 : n);
+        render();
+      });
+    });
+  }
+  function render() {
+    var r = calc(), v = st.v;
+    var e = document.getElementById('v-op');
+    e.textContent = (r.op >= 0 ? '' : '−') + man(r.op) + '원';
+    e.className = 'v num ' + (r.op >= 0 ? 'pos' : 'neg');
+    document.getElementById('v-opd').textContent = '매출 ' + man(v.sales) + '원 기준';
+    document.getElementById('v-mg').textContent = pct(r.margin);
+    document.getElementById('v-bep').textContent = r.bep ? man(r.bepDay) + '원' : '—';
+    document.getElementById('v-bepd').textContent = '월 ' + v.days + '일 · 월 ' + man(r.bep) + '원';
+    var rows = [
+      ['매출 (공급가액)', r.supply, ''],
+      ['− 재료·상품', -r.cogs, ''],
+      ['− 배달 수수료·배달비', -r.dfee, ''],
+      ['− 카드 수수료', -r.card, ''],
+      ['− 포장·소모품', -r.pack, ''],
+      ['− 인건비 (4대보험 포함)', -r.labor, ''],
+      ['− 임대료·관리비', -(v.rent + v.maint), ''],
+      ['− 기타 고정비', -v.other, ''],
+      ['− 감가상각(추정)', -v.dep, ''],
+      ['= 월 영업이익', r.op, 's'],
+      ['월 손익분기 매출', r.bep, 'k']
+    ];
+    document.getElementById('pnl').innerHTML = rows.map(function (x) {
+      return '<tr class="' + x[2] + '"><td>' + x[0] + '</td><td>' + comma(x[1]) + '원</td></tr>';
+    }).join('');
+  }
+  reset(); pick(); bind(); sync(); render();
+})();
+</script>
+</body>
+</html>

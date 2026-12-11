@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 모두의 창업 — 문제 인식 1문항 무료 체험</title>
+<style>
+:root{--navy:#16233a;--mint:#0b7a5a;--ink:#141a22;--sub:#5a6472;--line:#e3e6ea;--bg:#f7f8fa;--warn:#b8342b}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Malgun Gothic","맑은 고딕",system-ui,sans-serif;background:var(--bg);color:var(--ink);
+font-size:15px;line-height:1.7;word-break:keep-all}
+header{background:var(--navy);color:#fff;padding:26px 22px}
+header .b{font-size:11px;letter-spacing:2px;color:#7fd8bb;font-weight:700}
+header h1{margin:8px 0 6px;font-size:22px;letter-spacing:-.5px;line-height:1.35}
+header p{margin:0;font-size:13px;color:#a9bccf}
+main{max-width:760px;margin:0 auto;padding:24px 18px 60px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+h2{font-size:16px;margin:0 0 10px}
+label{display:block;font-size:14px;font-weight:700;margin-bottom:6px}
+.hint{font-size:13px;color:var(--sub);margin-bottom:8px}
+textarea{width:100%;min-height:150px;border:1px solid #cfd6de;border-radius:10px;padding:12px;font-size:14px;
+font-family:inherit;line-height:1.7;resize:vertical;background:#fffdf7}
+textarea:focus{outline:2px solid #9fc3f0}
+.count{font-size:12px;color:var(--sub);text-align:right;margin-top:4px}
+.count.ok{color:var(--mint);font-weight:700}
+.res{margin-top:14px}
+.res ul{list-style:none;padding:0;margin:8px 0 0}
+.res li{padding:8px 12px;border-left:3px solid #cfd6de;background:#fbfbfc;margin-bottom:6px;font-size:13px}
+.res li.ok{border-color:var(--mint);background:#e9f6f0}
+.res li.no{border-color:var(--warn);background:#fdf1f0}
+.score{font-size:13px;color:var(--sub);margin-top:10px}
+.score b{font-size:22px;color:var(--mint);margin-right:2px}
+.lock{border:1px dashed #cfd6de;border-radius:12px;padding:18px;background:#fbfcfd}
+.lock h3{margin:0 0 8px;font-size:15px}
+.lock ul{margin:0;padding-left:18px;font-size:13px;color:#3c4550}
+.lock li{margin-bottom:4px}
+.note{font-size:12px;color:#98a3b0;line-height:1.7}
+footer{max-width:760px;margin:0 auto;padding:0 18px 40px;font-size:11px;color:#98a3b0}
+</style>
+</head>
+<body>
+<header>
+  <div class="b">NIAOFFICE · 2027 모두의 창업 실행팩 (무료 체험판)</div>
+  <h1>“시장 규모만 쓰면 왜 깎일까” — 문제 인식 1문항 체험</h1>
+  <p>기준일 2026-12-11 · 체험용 1면 · 입력값은 이 브라우저에만 저장됩니다</p>
+</header>
+<main>
+  <div class="card">
+    <h2>문항 1-1 · 국내·외 시장 현황</h2>
+    <div class="hint">고객 집단의 크기와 성장 방향을 쓰고, <b>출처·기준연도·숫자</b>를 함께 남겨 보세요.
+      최소 400자(공백 제외)를 기준으로 점검합니다.</div>
+    <label for="ans">내 사업의 시장 현황</label>
+    <textarea id="ans" placeholder="예: OO시 1인 가구는 약 N가구로 추정됩니다(출처, 기준연도). 이 중 …를 1차 고객층으로 잡았습니다."></textarea>
+    <div class="count" id="count">0자</div>
+    <div class="res" id="res"></div>
+  </div>
+
+  <div class="card lock">
+    <h3>이 체험판에 담긴 것 / 담기지 않은 것</h3>
+    <ul>
+      <li><b>체험 가능</b> — 문제 인식 1문항의 분량·필수요소 점검</li>
+      <li><b>전체판에 있음</b> — PSST 4칸 22문항 빌더, 감점 방지 40항, 비목별 예산 계산기와 규정 검증 12항, 가점·발표 Q&amp;A 24문, HWPX·DOCX 편집 양식, 8개월 일정표·사업비 표, 완성 예시 3종</li>
+      <li><b>이 화면에는 없음</b> — 예산 계산 로직, 완성 예시의 숫자, 체크리스트 본문, 서식 파일</li>
+    </ul>
+    <p class="note">전체판은 무설치 웹앱 1개 파일로 동작하며, 같은 내용을 HWPX·DOCX 양식과 XLSX 예산표로도 받습니다.</p>
+  </div>
+
+  <div class="card">
+    <h2>이 문항에서 자주 깎이는 이유</h2>
+    <ul class="note" style="padding-left:18px">
+      <li>산업 전체 규모(수조 원)만 쓰고 우리 고객 수를 세지 않음</li>
+      <li>출처와 기준연도가 없어 숫자를 확인할 수 없음</li>
+      <li>TAM·SAM·SOM이 구분되지 않고 같은 값으로 끝남</li>
+    </ul>
+  </div>
+</main>
+<footer>
+  이 체험판은 신청자가 직접 작성하는 도구의 일부이며 대리 작성·대필 서비스가 아닙니다.
+  2027년 세부 요건은 통합공고 전까지 미확정입니다. 항목별 배점은 공고문에 공개되지 않습니다.
+</footer>
+<script>
+(function(){
+  var KEY='modu2027lite:v1';
+  var ta=document.getElementById('ans'), cnt=document.getElementById('count'), res=document.getElementById('res');
+  function chars(s){ return (s||'').replace(/\s+/g,'').length; }
+  function render(){
+    var v=ta.value, n=chars(v);
+    cnt.textContent=n+'자'+(n>=400?' ✓':' / 400');
+    cnt.className='count'+(n>=400?' ok':'');
+    var hasNum=/[0-9]/.test(v);
+    var hasSrc=/(출처|기준연도|20\d\d년|통계|조사|인터뷰|설문|확인)/.test(v);
+    var hasUnit=/(가구|명|개|곳|원|%)/.test(v);
+    var items=[
+      {ok:n>=400, t:(n>=400?'분량 충족 ('+n+'자)':'분량 부족 ('+n+'/400자)')},
+      {ok:hasNum, t:(hasNum?'숫자가 들어 있습니다':'숫자가 없습니다 — 고객 수·비율·금액 중 하나를 넣으세요')},
+      {ok:hasSrc, t:(hasSrc?'출처·기간 표기가 있습니다':'출처나 기준연도가 없습니다')},
+      {ok:hasUnit, t:(hasUnit?'단위가 있습니다':'고객 수나 금액의 단위가 없습니다')}
+    ];
+    var pass=items.filter(function(i){return i.ok;}).length;
+    res.innerHTML='<ul>'+items.map(function(i){
+      return '<li class="'+(i.ok?'ok':'no')+'">'+(i.ok?'✓ ':'! ')+i.t+'</li>';
+    }).join('')+'</ul><div class="score"><b>'+pass+'</b>/4 항목 충족</div>';
+    try{ localStorage.setItem(KEY, v); }catch(e){}
+  }
+  try{ var s=localStorage.getItem(KEY); if(s){ ta.value=s; } }catch(e){}
+  ta.addEventListener('input', render);
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>네이버 플레이스 기본정보 5항목 체험판 · NIAOFFICE</title>
+<meta name="description" content="가게 기본정보 5가지만 확인하는 무료 체험판. 업체명·업종·지도 핀·전화·영업시간을 점검합니다.">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#F5F3EC;color:#0F1A2B;font-size:14px;line-height:1.6;word-break:keep-all}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px 60px}
+.hero{background:#0F1A2B;color:#fff;padding:30px 0 26px}
+.hero .brand{font-size:11px;letter-spacing:.2em;color:#9FE7CE;font-weight:700}
+.hero h1{font-size:24px;line-height:1.35;margin:7px 0 6px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:#7FE3C0}
+.hero p{font-size:12.5px;color:#B9C4D6}
+.notice{background:#13233C;color:#C7D3E6;font-size:11.5px;padding:9px 0}
+.notice b{color:#FFD79A}
+.card{background:#fff;border:1px solid #E2DDD0;border-radius:14px;padding:18px 20px;margin-top:18px;box-shadow:0 1px 2px rgba(15,26,43,.05),0 8px 24px rgba(15,26,43,.05)}
+.card h2{font-size:15px;margin-bottom:2px}
+.card .sub{font-size:11.5px;color:#8A93A6;margin-bottom:14px}
+.q{padding:12px 0;border-bottom:1px dashed #EFEBE1}
+.q:last-of-type{border-bottom:0}
+.q .t{font-size:13.5px;font-weight:700}
+.q .h{font-size:11px;color:#8A93A6;margin-top:3px}
+.q .fix{font-size:11.5px;color:#0A6B52;background:#E7F6F0;border-radius:8px;padding:7px 9px;margin-top:7px;display:none}
+.q.no .fix{display:block}
+.q.no .t{color:#B42318}
+.seg{display:flex;gap:6px;margin-top:8px}
+.seg button{border:1px solid #E2DDD0;background:#FAF9F5;border-radius:8px;padding:7px 16px;font-size:12px;cursor:pointer;color:#55617A;font-family:inherit}
+.seg button.on{border-color:#0F1A2B;background:#0F1A2B;color:#fff;font-weight:700}
+.seg button[data-v="1"].on{background:#0B8F6A;border-color:#0B8F6A}
+.score{display:flex;align-items:flex-end;gap:10px;margin:4px 0 6px}
+.score b{font-size:44px;line-height:1;letter-spacing:-.03em}
+.score span{font-size:13px;color:#8A93A6;margin-bottom:6px}
+.band{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px;background:#E7F6F0;color:#0A6B52}
+.band.warn{background:#FDF3E2;color:#B26A00}
+.band.bad{background:#FDEEEC;color:#B42318}
+.bar{height:8px;background:#EFEDE5;border-radius:4px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#0B8F6A,#2BD49B)}
+.msg{font-size:12px;color:#55617A;margin-top:10px;min-height:20px}
+.cta{background:#0F1A2B;color:#DCE6F5;border-radius:14px;padding:20px 22px;margin-top:18px}
+.cta b{color:#fff;font-size:14px;display:block;margin-bottom:6px}
+.cta ul{margin:8px 0 0;padding-left:18px;font-size:12px;line-height:1.9;color:#B9C4D6}
+.foot{font-size:11px;color:#8A93A6;line-height:1.8;margin-top:18px}
+.foot b{color:#55617A}
+@media (max-width:520px){.hero h1{font-size:20px}.card{padding:16px}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">가게 정보 점검 · 무료 체험판</div>
+    <h1>우리 가게 플레이스,<br><em>기본정보 5개</em>만 먼저 봅시다</h1>
+    <p>지금 화면에서 30초면 끝납니다. 설치·회원가입 없이 이 파일 하나로.</p>
+  </div>
+</header>
+<div class="notice"><div class="wrap">※ 네이버 공식 도구가 아닙니다. 공식 도움말 기준의 <b>정보 점검</b>이며, 순위·노출·매출을 보장하지 않습니다.</div></div>
+
+<main class="wrap">
+  <section class="card">
+    <h2>기본정보 5항목 체크</h2>
+    <div class="sub">각 항목에서 '되어 있어요 / 아직이에요'를 고르세요. 답은 이 브라우저에만 저장됩니다.</div>
+    <div id="qs"></div>
+  </section>
+
+  <section class="card">
+    <h2>기본정보 점수</h2>
+    <div class="sub">5개 중 몇 개가 실제 가게와 맞는지 봅니다.</div>
+    <div class="score"><b id="sc">0</b><span>/ 5</span></div>
+    <span class="band bad" id="band">먼저 고칠 곳이 있습니다</span>
+    <div class="bar"><i id="bar"></i></div>
+    <div class="msg" id="msg">항목에 답하면 결과가 나옵니다.</div>
+  </section>
+
+  <section class="cta">
+    <b>정식판 「네이버 플레이스 자가 진단·세팅 실행 키트」에는</b>
+    <ul>
+      <li>업종 8종에 맞춘 진단 40항목과 100점 만점 영역별 점수(그래프)</li>
+      <li>오늘 바로 고칠 우선순위 TOP 5와 실행 순서·경로</li>
+      <li>키워드·소개글·길안내·소식·할인 문구 자동 작성 + 금칙어 필터</li>
+      <li>리뷰 상황별 답글 초안(긍정·보통·아쉬움·대기·가격·위생·악성)</li>
+      <li>사진·영상 촬영 체크리스트와 JSON 저장·불러오기</li>
+      <li>엑셀 주간 점검·할인 손익 계산·광고 예산 워크시트, 실무 가이드</li>
+    </ul>
+  </section>
+
+  <div class="foot">
+    <b>기준일 2026-12-11 · NIAOFFICE</b><br>
+    근거: 네이버 스마트플레이스 사업주 고객센터 도움말(업체 등록·수정, 검색 노출 안내). 화면과 기준은 네이버 정책에 따라 바뀔 수 있습니다.
+  </div>
+</main>
+
+<script>/* 체험판 — 기본정보 5항목만. 다른 진단 항목·빌더 로직 없음. */
+(function () {
+  "use strict";
+  var ITEMS = [
+    { t: "업체명이 간판과 같다", h: "간판명과 사업자등록증 상호 중 하나로 통일", fix: "정보 수정 > 기본정보에서 업체명을 간판명으로 바꾸고, 간판 사진도 함께 올리세요." },
+    { t: "업종(카테고리)이 실제 파는 것과 맞다", h: "손님이 검색할 때 쓰는 말로 고르기", fix: "상위 분류 대신 '김밥', '분식'처럼 실제 품목으로 업종을 좁히세요." },
+    { t: "지도 핀이 출입구에 찍혀 있다", h: "골목 반대편·건물 뒤에 있지 않은지", fix: "정보 수정 > 주소·지도 위치에서 핀을 출입구로 다시 지정하세요." },
+    { t: "전화번호가 지금도 받을 수 있다", h: "플레이스에 뜬 번호로 직접 걸어 보기", fix: "받는 번호로 바꾸세요. 휴대폰은 인증, 유선은 지역번호 확인이 필요합니다." },
+    { t: "영업시간·휴무일이 최신이다", h: "이번 달 임시 휴무까지 반영", fix: "부가정보에서 시간을 고르고, 덧붙이는 설명은 15자 이내로 쓰세요." }
+  ];
+  // 0 = 아직 답하지 않음, 1 = 되어 있음, 2 = 아직 아님
+  var ans = [0, 0, 0, 0, 0];
+  var KEY = "nia_place_lite_v2";
+  try {
+    var raw = localStorage.getItem(KEY);
+    if (raw) { var p = JSON.parse(raw); if (p && p.length === 5) ans = p; }
+  } catch (e) { }
+
+  function $(s) { return document.querySelector(s); }
+  function render() {
+    $("#qs").innerHTML = ITEMS.map(function (it, i) {
+      return '<div class="q' + (ans[i] === 2 ? " no" : "") + '" data-q="' + i + '">' +
+        '<div class="t">' + (i + 1) + ". " + it.t + "</div>" +
+        '<div class="h">' + it.h + "</div>" +
+        '<div class="seg">' +
+        '<button data-i="' + i + '" data-v="1" class="' + (ans[i] === 1 ? "on" : "") + '">되어 있어요</button>' +
+        '<button data-i="' + i + '" data-v="2" class="' + (ans[i] === 2 ? "on" : "") + '">아직이에요</button>' +
+        "</div>" +
+        '<div class="fix">' + it.fix + "</div></div>";
+    }).join("");
+    var n = ans.filter(function (v) { return v === 1; }).length;
+    var answered = ans.filter(function (v) { return v > 0; }).length;
+    $("#sc").textContent = n;
+    $("#bar").style.width = (n / 5 * 100) + "%";
+    var b = $("#band");
+    if (answered < 5) { b.className = "band warn"; b.textContent = (5 - answered) + "개 남았습니다"; }
+    else if (n === 5) { b.className = "band"; b.textContent = "기본정보 5개 모두 완료"; }
+    else if (n >= 3) { b.className = "band warn"; b.textContent = "기본정보 " + (5 - n) + "개 보완 필요"; }
+    else { b.className = "band bad"; b.textContent = "먼저 고칠 곳이 " + (5 - n) + "개 있습니다"; }
+    $("#msg").textContent = answered < 5
+      ? "남은 항목에 답하면 결과가 완성됩니다."
+      : (n === 5 ? "기본정보는 정리됐습니다. 다음은 사진·메뉴·리뷰 순서입니다."
+        : "빨간 항목의 안내 문구대로 고치면 기본정보가 맞아집니다.");
+    try { localStorage.setItem(KEY, JSON.stringify(ans)); } catch (e) { }
+  }
+
+  $("#qs").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-i]");
+    if (!b) return;
+    ans[parseInt(b.getAttribute("data-i"), 10)] = parseInt(b.getAttribute("data-v"), 10);
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>
