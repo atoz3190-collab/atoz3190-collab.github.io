@@ -154,6 +154,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://atoz3190-collab.github.io/store/demo/qr-ops.html</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://atoz3190-collab.github.io/tools/</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
