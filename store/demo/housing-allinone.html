@@ -358,6 +358,8 @@ table.simple tr:last-child td{border-bottom:0}
 .lite-item{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff}
 .lite-item b{font-size:12.5px}
 .lite-item .badge{margin-left:auto}
+.lite-notice{margin-top:10px;border:1px solid #f0d9a8;background:#fff9ec;border-radius:11px;padding:11px 13px;font-size:11.5px;color:#6b4a12;line-height:1.55}
+.lite-notice b{display:block;color:#8a4b08;font-size:12px;margin-bottom:2px}
 .modal{position:fixed;inset:0;background:rgba(13,27,42,.62);display:none;place-items:center;z-index:90;padding:18px}
 .modal.show{display:grid}
 .modal .box{background:#fff;border-radius:18px;max-width:430px;width:100%;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.3)}
@@ -419,7 +421,7 @@ table.simple tr:last-child td{border-bottom:0}
       <p>상세 한도·금리·신청 캘린더·특약 12종 전체·A4 인쇄·엑셀 백업은 유료 풀버전에서 사용할 수 있습니다.</p>
     </div>
     <div style="text-align:right">
-      <div class="price">풀버전 24,900원</div>
+      <div class="price">풀버전 25,000원</div>
       <button class="btn btn-primary btn-sm" type="button" id="openModal2" style="margin-top:7px">구성 보기</button>
     </div>
   </div>
@@ -455,9 +457,10 @@ table.simple tr:last-child td{border-bottom:0}
           <div class="stat"><span>기본 판정</span><strong id="l_verdict" style="font-size:15px">-</strong></div>
         </div>
         <div class="lite-list" id="l_list" style="margin-top:12px"></div>
+        <div class="lite-notice"><b>5종 중 1종은 신규 접수 종료입니다</b>중소기업취업청년 전월세보증금대출은 2025년 1월 1일부터 신규 접수가 종료되었습니다. 기존 대출 연장만 가능하고, 신규 신청은 청년전용 버팀목에 중소기업 취업·창업청년 우대 0.3%p를 더한 경로로 대체됩니다. 체험판 목록에는 이 상품을 넣지 않았습니다.</div>
         <div class="locked" style="margin-top:12px">
           <div class="skeleton"><i></i><i></i><i></i><i></i></div>
-          <div class="lock-overlay"><div class="box"><b>예상 한도·금리·신청 D-day는 잠금</b><span>소득·자산·재직·계약일을 반영한 정밀 계산과 24개월 월세 지원액은 풀버전에서 확인할 수 있습니다.</span><em>풀버전 24,900원</em></div></div>
+          <div class="lock-overlay"><div class="box"><b>예상 한도·금리·신청 D-day는 잠금</b><span>소득·자산·재직·계약일을 반영한 정밀 계산과 24개월 월세 지원액은 풀버전에서 확인할 수 있습니다.</span><em>풀버전 25,000원</em></div></div>
         </div>
       </div>
     </div>
@@ -501,7 +504,7 @@ table.simple tr:last-child td{border-bottom:0}
         </div>
         <div class="locked" style="margin-top:12px">
           <div class="skeleton"><i></i><i></i><i></i><i></i></div>
-          <div class="lock-overlay"><div class="box"><b>최우선변제액·HUG 한도는 잠금</b><span>지역별 최우선변제금, HUG 126% 룰, 선순위 60% 기준, 가입 불가 사유는 풀버전에서 계산합니다.</span><em>풀버전 24,900원</em></div></div>
+          <div class="lock-overlay"><div class="box"><b>최우선변제액·HUG 한도는 잠금</b><span>지역별 최우선변제금, HUG 126% 룰, 선순위 60% 기준, 가입 불가 사유는 풀버전에서 계산합니다.</span><em>풀버전 25,000원</em></div></div>
         </div>
       </div>
     </div>
@@ -522,7 +525,7 @@ table.simple tr:last-child td{border-bottom:0}
       <div>
         <div class="locked">
           <div class="skeleton"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="lock-overlay"><div class="box"><b>나머지 특약 10종은 잠금</b><span>보증금 반환 지연 배상, 원상복구 범위, 수선 책임, 갱신 거절, 반려동물 등 10종과 복사용 문구 전체가 풀버전에 포함됩니다.</span><em>풀버전 24,900원</em></div></div>
+          <div class="lock-overlay"><div class="box"><b>나머지 특약 10종은 잠금</b><span>보증금 반환 지연 배상, 원상복구 범위, 수선 책임, 갱신 거절, 반려동물 등 10종과 복사용 문구 전체가 풀버전에 포함됩니다.</span><em>풀버전 25,000원</em></div></div>
         </div>
         <div class="lock-note">계약 후 72시간 루틴 체크리스트도 풀버전에서 제공됩니다.</div>
       </div>
@@ -550,8 +553,9 @@ table.simple tr:last-child td{border-bottom:0}
       <li>방어 특약 12종 전체 문구 + 복사 + A4 인쇄·PDF</li>
       <li>신청 D-day 캘린더 · 계약 후 72시간 루틴</li>
       <li>수식 검증 엑셀 백업 + 사용가이드 PDF</li>
+      <li>5종 제도별 신규 접수 여부 표시(중소기업취업청년 대출은 신규 종료·기존 연장만)</li>
     </ul>
-    <div class="price-line"><span>크몽 유료 풀버전</span><b>24,900원</b></div>
+    <div class="price-line"><span>크몽 유료 풀버전</span><b>25,000원</b></div>
     <button class="btn btn-primary" type="button" id="closeModal">확인</button>
   </div>
 </div>
