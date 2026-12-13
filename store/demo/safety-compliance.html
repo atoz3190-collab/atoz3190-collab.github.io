@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>안전보건 의무 판단 체험판 · NIAOFFICE</title>
+<style>
+:root{--brand:#0e7490;--brand2:#0b5563;--ink:#101a1f;--sub:#4c5f66;--line:#d7e4e8;--bg:#f3f7f8;--soft:#e6f2f4;--ok:#0f7a5a;--na:#94a3b8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.6}
+header{background:var(--brand);color:#fff;padding:14px 18px}
+header .b{font-size:11px;letter-spacing:.08em;color:#b8e2ea}
+header h1{margin:2px 0 0;font-size:17px}
+.wrap{max-width:820px;margin:0 auto;padding:18px 16px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:15px}
+.desc{margin:0 0 12px;font-size:12.5px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;gap:10px}
+label{display:block;font-size:11.5px;font-weight:600;color:var(--sub);margin-bottom:4px}
+select,input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:8px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:11.5px;color:var(--sub);font-weight:600;background:#fafcfc}
+td.r,th.r{text-align:right;white-space:nowrap}
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px}
+.p-ok{background:#e6f5ef;color:var(--ok)}
+.p-na{background:#eef1f4;color:#64748b}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.sum div{flex:1;min-width:120px;background:var(--soft);border-radius:11px;padding:10px 12px}
+.sum b{display:block;font-size:18px;color:var(--brand2)}
+.sum span{font-size:11.5px;color:var(--sub)}
+.note{font-size:12px;color:var(--sub);margin:10px 0 0}
+.trial{background:#fff7e6;border:1px solid #f3d9a4;color:#8a5a00;border-radius:10px;padding:9px 12px;font-size:12px;margin-bottom:14px}
+footer{max-width:820px;margin:0 auto;padding:0 16px 40px;font-size:11.5px;color:#7b8c93}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="b">NIAOFFICE · 체험판</div>
+  <h1>5인 이상 사업장 안전보건 의무 판단</h1>
+</header>
+<div class="wrap">
+  <div class="trial">1면 체험판입니다. 업종과 인원을 바꾸면 판단표가 바로 바뀝니다. 정식판은 서식 8종 인쇄·위험성평가·반기 점검까지 들어 있습니다.</div>
+  <div class="card">
+    <h2>우리 사업장</h2>
+    <p class="desc">업종과 상시근로자 수를 넣으면 적용되는 의무가 나옵니다.</p>
+    <div class="grid">
+      <div><label for="ind">업종</label>
+        <select id="ind">
+          <option value="mfg">제조업</option>
+          <option value="con">건설업</option>
+          <option value="log">물류·운송</option>
+          <option value="food">음식점</option>
+          <option value="retail">도소매</option>
+          <option value="fac">시설관리</option>
+          <option value="off">사무</option>
+        </select></div>
+      <div><label for="wk">상시근로자 수</label><input id="wk" type="number" min="1" max="3000" value="12"></div>
+      <div><label for="sub">도급 여부</label>
+        <select id="sub"><option value="n">없음</option><option value="y">있음</option></select></div>
+    </div>
+    <div class="sum">
+      <div><b id="s1">12</b><span>상시근로자</span></div>
+      <div><b id="s2">5인 이상</b><span>중대재해처벌법</span></div>
+      <div><b id="s3">0</b><span>대상 의무</span></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>판단 결과</h2>
+    <p class="desc">각 항목에 근거 조문을 붙였습니다. '확인 필요'는 업종별 별표가 다른 자리입니다.</p>
+    <table>
+      <thead><tr><th>의무</th><th>근거</th><th class="r">대상</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="note" id="tail">정식판은 서식 8종(목표·방침, 의무 판단표, 위험성평가 실시규정·평가표, 반기 점검표, 의견 청취, 예산 대장, TBM 일지)을 A4로 인쇄합니다.</p>
+  </div>
+</div>
+<footer>이 체험판은 의무 판단 1면만 엽니다. 입력값은 이 브라우저에만 저장되고 서버로 보내지 않습니다. 이 도구는 서식 작성을 돕는 도구이며 법률 자문이 아닙니다. · NIAOFFICE</footer>
+<script>
+(function(){
+  var ITEMS=[
+    ["중대재해처벌법 적용 (5인 이상)","법 제3조 · 2024.1.27 5인 이상 확대",function(w){return w>=5;}],
+    ["안전보건 목표·경영방침 등 9개 조치","시행령 제4조 제1~9호",function(w){return w>=5;}],
+    ["안전보건관리책임자 지정","산업안전보건법 제15조",function(w,ind){return w>=50?1:(ind==='con'||ind==='mfg'?1:0);}],
+    ["안전보건관리규정 작성","산업안전보건법 제25조",function(w){return w>=100?1:0;}],
+    ["산업안전보건위원회","산업안전보건법 제19조",function(w){return w>=100?1:0;}],
+    ["위험성평가 실시·기록","산업안전보건법 제36조",function(){return 1;}],
+    ["관리감독자 안전보건 직무교육","산업안전보건법 제29조",function(w){return w>=50?1:0;}],
+    ["정기 안전보건교육","산업안전보건법 제29조",function(w){return 1;}],
+    ["도급 사업장 안전보건 확보","시행령 제4조 제9호",function(w,ind,sub){return sub==='y'?1:0;}],
+    ["반기 1회 이상 점검","시행령 제4조 제3·5·7·8·9호",function(w){return w>=5?1:0;}]
+  ];
+  var ind=document.getElementById('ind'),wk=document.getElementById('wk'),sub=document.getElementById('sub');
+  var rows=document.getElementById('rows'),tail=document.getElementById('tail');
+  function paint(){
+    var w=Math.max(1,parseInt(wk.value||'0',10)||0), i=ind.value, s=sub.value, need=0, on=0, html='';
+    ITEMS.forEach(function(it){
+      var v=it[2](w,i,s), label;
+      if(v){label='<span class="pill p-ok">대상</span>';on++;}
+      else{label='<span class="pill p-na">해당 없음</span>';}
+      if(it[1].indexOf('별표')>=0 && w>=5 && w<50 && (i==='con'||i==='fac')){ label='<span class="pill p-na">확인 필요</span>'; need++; }
+      html+='<tr><td>'+it[0]+'</td><td>'+it[1]+'</td><td class="r">'+label+'</td></tr>';
+    });
+    rows.innerHTML=html;
+    document.getElementById('s1').textContent=w;
+    document.getElementById('s2').textContent=w>=5?'5인 이상 대상':'5인 미만';
+    document.getElementById('s3').textContent=on;
+    tail.textContent=(w>=50?'50인 이상은 전담조직·안전보건관리규정 등 요건이 더 있습니다. ':'')+(sub==='y'?'도급을 주는 사업장은 수급 사업장 안전보건 확보 조치가 함께 필요합니다. ':'')+'정식판은 서식 8종을 A4로 인쇄합니다.';
+  }
+  [ind,wk,sub].forEach(function(el){el.addEventListener('input',paint);el.addEventListener('change',paint);});
+  paint();
+})();
+</script>
+</body>
+</html>

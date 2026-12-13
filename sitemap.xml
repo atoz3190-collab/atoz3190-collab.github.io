@@ -159,6 +159,9 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url><loc>https://atoz3190-collab.github.io/store/demo/safety-compliance.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://atoz3190-collab.github.io/store/demo/landlord-settlement.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://atoz3190-collab.github.io/store/demo/beauty-consulting.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url>
     <loc>https://atoz3190-collab.github.io/tools/</loc>
     <lastmod>2026-12-04</lastmod>

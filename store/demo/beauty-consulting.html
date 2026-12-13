@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>미용 상담 비교 체험판 · NIAOFFICE</title>
+<style>
+:root{--brand:#7f1d4f;--brand2:#5a1036;--acc:#be185d;--soft:#fce7f0;--ink:#1b1014;--sub:#5f4a52;--line:#ecdbe2;--bg:#faf5f7;--ok:#0f7a5a;--warn:#b45309;--bad:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.6}
+header{background:var(--brand);color:#fff;padding:14px 18px}
+header .b{font-size:11px;letter-spacing:.08em;color:#f6c6da}
+header h1{margin:2px 0 0;font-size:17px}
+.wrap{max-width:820px;margin:0 auto;padding:18px 16px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:15px}
+.desc{margin:0 0 12px;font-size:12.5px;color:var(--sub)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:600;color:var(--sub);cursor:pointer}
+.chip.on{background:var(--brand);border-color:var(--brand);color:#fff}
+.chip.alert{background:#fdeceb;border-color:#f6c9c5;color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:11.5px;color:var(--sub);font-weight:600;background:#fdf8fa}
+td.r,th.r{text-align:right;white-space:nowrap}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.item:last-child{border-bottom:0}
+.item .nm{font-weight:600}
+.item .meta{font-size:11.5px;color:var(--sub)}
+button.add{border:1px solid var(--acc);color:var(--acc);background:#fff;border-radius:9px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer}
+button.add.on{background:var(--acc);color:#fff}
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px}
+.p-ok{background:#e6f5ef;color:var(--ok)}
+.p-warn{background:#fff4e5;color:var(--warn)}
+.p-bad{background:#fdeceb;color:var(--bad)}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.sum div{flex:1;min-width:130px;background:var(--soft);border-radius:11px;padding:10px 12px}
+.sum b{display:block;font-size:18px;color:var(--brand2)}
+.sum span{font-size:11.5px;color:var(--sub)}
+.note{font-size:12px;color:var(--sub);margin:10px 0 0}
+.trial{background:#fff7e6;border:1px solid #f3d9a4;color:#8a5a00;border-radius:10px;padding:9px 12px;font-size:12px;margin-bottom:14px}
+footer{max-width:820px;margin:0 auto;padding:0 16px 40px;font-size:11.5px;color:#8a7580}
+</style>
+</head>
+<body>
+<header>
+  <div class="b">NIAOFFICE · 체험판</div>
+  <h1>상담 비교 · 견적 한 화면</h1>
+</header>
+<div class="wrap">
+  <div class="trial">1면 체험판입니다. 시술·제품을 담으면 손님 조건과 견줘 확인할 점이 표시되고 합계가 계산됩니다. 정식판은 상담 기록·고객 장부·A4 견적서 인쇄까지 들어 있습니다.</div>
+
+  <div class="card">
+    <h2>오늘 상담 · 서연</h2>
+    <p class="desc">타입 민감 · 건조 / 알레르기 향료 · 최근 시술 12월 13일 수분 진정</p>
+    <div class="chips">
+      <span class="chip on">피부·에스테틱</span>
+      <span class="chip">네일·속눈썹</span>
+      <span class="chip">헤어·두피</span>
+      <span class="chip">메이크업</span>
+    </div>
+    <div class="chips"><span class="chip">민감</span><span class="chip">건조</span><span class="chip alert">알레르기 · 향료</span></div>
+  </div>
+
+  <div class="card">
+    <h2>담기</h2>
+    <p class="desc">2~3개를 담으면 비교표가 열립니다. 담은 항목은 아래에서 확인할 점과 함께 표시됩니다.</p>
+    <div id="menu"></div>
+  </div>
+
+  <div class="card">
+    <h2>비교함</h2>
+    <table>
+      <thead><tr><th>항목</th><th>구분</th><th class="r">금액</th><th>표시</th></tr></thead>
+      <tbody id="basket"></tbody>
+    </table>
+    <div class="sum">
+      <div><b id="tot">0원</b><span>합계</span></div>
+      <div><b id="dur">0분</b><span>예상 소요</span></div>
+      <div><b id="cnt">0개</b><span>담은 항목</span></div>
+    </div>
+    <p class="note" id="tips">담은 항목이 없습니다.</p>
+  </div>
+</div>
+<footer>이 체험판은 상담·비교 1면만 엽니다. 입력값은 이 브라우저에만 저장되고 서버로 보내지 않습니다. 표시는 참고용이며 최종 판단과 안내는 원장님이 합니다. · NIAOFFICE</footer>
+<script>
+(function(){
+  var MENU=[
+    {id:'s1',name:'수분 진정 관리',type:'시술',price:80000,min:60,flag:'ok',note:'특이 없음'},
+    {id:'d1',name:'이달의 톤 점검 코스',type:'디자인',price:130000,min:75,flag:'ok',note:'특이 없음'},
+    {id:'p1',name:'레티놀 나이트 크림',type:'제품',price:38000,min:0,flag:'warn',note:'주 2회부터, 다음 날 자외선 차단'},
+    {id:'p2',name:'향료 함유 앰플',type:'제품',price:42000,min:0,flag:'bad',note:'향료 알레르기 — 원장님 확인 필요'}
+  ];
+  var picked={};
+  var menuEl=document.getElementById('menu');
+  MENU.forEach(function(m){
+    var d=document.createElement('div');
+    d.className='item';
+    d.innerHTML='<div><div class="nm">'+m.name+'</div><div class="meta">'+m.type+' · '+m.price.toLocaleString('ko-KR')+'원'+(m.min?' · '+m.min+'분':'')+'</div></div>';
+    var b=document.createElement('button');
+    b.className='add'; b.textContent='담기';
+    b.onclick=function(){ picked[m.id]=!picked[m.id]; b.classList.toggle('on',!!picked[m.id]); b.textContent=picked[m.id]?'담김':'담기'; paint(); };
+    d.appendChild(b); menuEl.appendChild(d);
+  });
+  function paint(){
+    var rows='',tot=0,dur=0,cnt=0,tips=[];
+    MENU.forEach(function(m){
+      if(!picked[m.id]) return;
+      cnt++; tot+=m.price; dur+=m.min;
+      var cls=m.flag==='ok'?'p-ok':(m.flag==='warn'?'p-warn':'p-bad');
+      var lab=m.flag==='ok'?'상담 진행 OK':(m.flag==='warn'?'주기·용법 확인':'원장님 확인 필요');
+      rows+='<tr><td>'+m.name+'</td><td>'+m.type+'</td><td class="r">'+m.price.toLocaleString('ko-KR')+'원</td><td><span class="pill '+cls+'">'+lab+'</span></td></tr>';
+      if(m.flag!=='ok') tips.push(m.name+': '+m.note);
+    });
+    document.getElementById('basket').innerHTML=rows||'<tr><td colspan="4" style="color:#8a7580">담은 항목이 없습니다.</td></tr>';
+    document.getElementById('tot').textContent=tot.toLocaleString('ko-KR')+'원';
+    document.getElementById('dur').textContent=dur+'분';
+    document.getElementById('cnt').textContent=cnt+'개';
+    document.getElementById('tips').textContent=tips.length? tips.join(' / ') : (cnt? '담은 항목 모두 특이 사항이 없습니다. 알레르기 이력은 원장님이 직접 확인해 주세요.' : '담은 항목이 없습니다.');
+  }
+  paint();
+})();
+</script>
+</body>
+</html>

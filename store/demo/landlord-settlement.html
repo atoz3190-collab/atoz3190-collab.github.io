@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>관리비 배분 체험판 · NIAOFFICE</title>
+<style>
+:root{--brand:#1f4d3d;--brand2:#153a2d;--acc:#4f46e5;--soft:#eef0fe;--ink:#141a17;--sub:#52625a;--line:#dbe5df;--bg:#f3f6f3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,"Malgun Gothic","Noto Sans KR",sans-serif;line-height:1.6}
+header{background:var(--brand);color:#fff;padding:14px 18px}
+header .b{font-size:11px;letter-spacing:.08em;color:#bfd8cb}
+header h1{margin:2px 0 0;font-size:17px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 40px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.card h2{margin:0 0 4px;font-size:15px}
+.desc{margin:0 0 12px;font-size:12.5px;color:var(--sub)}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:11.5px;color:var(--sub);font-weight:600;background:#fafcfa}
+td.r,th.r{text-align:right;white-space:nowrap}
+input{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+input[type=checkbox]{width:auto}
+select{padding:7px 8px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.sum{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.sum div{flex:1;min-width:130px;background:var(--soft);border-radius:11px;padding:10px 12px}
+.sum b{display:block;font-size:18px;color:#3730a3}
+.sum span{font-size:11.5px;color:var(--sub)}
+.note{font-size:12px;color:var(--sub);margin:10px 0 0}
+.trial{background:#fff7e6;border:1px solid #f3d9a4;color:#8a5a00;border-radius:10px;padding:9px 12px;font-size:12px;margin-bottom:14px}
+.row-in{display:flex;gap:8px;align-items:end;flex-wrap:wrap;margin-bottom:10px}
+.row-in>div{flex:1;min-width:120px}
+label{display:block;font-size:11.5px;font-weight:600;color:var(--sub);margin-bottom:4px}
+footer{max-width:860px;margin:0 auto;padding:0 16px 40px;font-size:11.5px;color:#78897f}
+@media(max-width:600px){td.hide,th.hide{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="b">NIAOFFICE · 체험판</div>
+  <h1>공용 관리비 호실별 배분</h1>
+</header>
+<div class="wrap">
+  <div class="trial">1면 체험판입니다. 호실과 공용 금액을 바꾸면 배분이 바로 다시 계산됩니다. 정식판은 퇴실 정산·정산서 인쇄·안내 문구까지 들어 있습니다.</div>
+
+  <div class="card">
+    <h2>호실</h2>
+    <p class="desc">공실은 체크하면 청구에서 빠지고 임대인 부담으로 따로 표시됩니다.</p>
+    <table>
+      <thead><tr><th>호실</th><th class="r">월세</th><th class="r">관리비</th><th class="r hide">전용면적(㎡)</th><th class="r">공실</th></tr></thead>
+      <tbody id="rooms"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>공용 항목</h2>
+    <p class="desc">건물 전체 금액을 넣으면 배분 방식에 따라 호실별로 나뉩니다.</p>
+    <div class="row-in">
+      <div><label for="c1">청소비</label><input id="c1" type="number" min="0" step="1000" value="80000"></div>
+      <div><label for="c2">공동전기</label><input id="c2" type="number" min="0" step="1000" value="45000"></div>
+      <div><label for="c3">공동수도</label><input id="c3" type="number" min="0" step="1000" value="30000"></div>
+      <div><label for="mode">배분 방식</label>
+        <select id="mode"><option value="even">균등(호실 수)</option><option value="area">면적(전용면적 비율)</option></select></div>
+    </div>
+    <div class="sum">
+      <div><b id="t1">155,000원</b><span>공용 합계</span></div>
+      <div><b id="t2">155,000원</b><span>호실 배분 합계</span></div>
+      <div><b id="t3">0원</b><span>임대인 부담(공실 등)</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>배분 결과</h2>
+    <p class="desc">월세·관리비·공용 분담을 더해 호실별 청구 합계를 냅니다.</p>
+    <table>
+      <thead><tr><th>호실</th><th class="r">월세</th><th class="r">관리비</th><th class="r">공용 분담</th><th class="r">합계</th></tr></thead>
+      <tbody id="out"></tbody>
+    </table>
+    <p class="note">정식판은 이 표를 A4 청구 내역서로 인쇄하고, 퇴실 정산에서 일할 계산·원상복구 부담 구분·계산 근거 출력을 함께 합니다.</p>
+  </div>
+</div>
+<footer>이 체험판은 관리비 배분 1면만 엽니다. 입력값은 이 브라우저에만 저장되고 서버로 보내지 않습니다. 이 도구는 계산을 돕는 도구이며 법률·세무 자문이 아닙니다. · NIAOFFICE</footer>
+<script>
+(function(){
+  var DATA=[
+    {name:'101',rent:450000,mgmt:60000,area:26,vacant:false},
+    {name:'102',rent:420000,mgmt:60000,area:24,vacant:false},
+    {name:'201',rent:430000,mgmt:60000,area:25,vacant:true}
+  ];
+  var tbody=document.getElementById('rooms');
+  DATA.forEach(function(r,i){
+    var tr=document.createElement('tr');
+    tr.innerHTML='<td><input data-i="'+i+'" data-k="name" value="'+r.name+'"></td>'+
+      '<td class="r"><input type="number" step="1000" data-i="'+i+'" data-k="rent" value="'+r.rent+'"></td>'+
+      '<td class="r"><input type="number" step="1000" data-i="'+i+'" data-k="mgmt" value="'+r.mgmt+'"></td>'+
+      '<td class="r hide"><input type="number" step="1" data-i="'+i+'" data-k="area" value="'+r.area+'"></td>'+
+      '<td class="r"><input type="checkbox" data-i="'+i+'" data-k="vacant"'+(r.vacant?' checked':'')+'></td>';
+    tbody.appendChild(tr);
+  });
+  function won(n){return Math.round(n).toLocaleString('ko-KR');}
+  function paint(){
+    var c=parseInt(document.getElementById('c1').value||'0',10)+parseInt(document.getElementById('c2').value||'0',10)+parseInt(document.getElementById('c3').value||'0',10);
+    var mode=document.getElementById('mode').value;
+    var live=DATA.filter(function(r){return !r.vacant;});
+    var base=mode==='area'?live.reduce(function(a,r){return a+(+r.area||0);},0):live.length;
+    var out='',sumShare=0,owner=c;
+    DATA.forEach(function(r){
+      var share=0;
+      if(!r.vacant && base){ share = mode==='area' ? c*((+r.area||0)/base) : c/base; sumShare+=share; owner-=share; }
+      var total=r.vacant?0:(+r.rent||0)+(+r.mgmt||0)+share;
+      out+='<tr><td>'+r.name+(r.vacant?' <span style="font-size:11px;color:#64748b">(공실)</span>':'')+'</td><td class="r">'+won(r.vacant?0:r.rent)+'</td><td class="r">'+won(r.vacant?0:r.mgmt)+'</td><td class="r">'+won(share)+'</td><td class="r"><b>'+won(total)+'</b></td></tr>';
+    });
+    document.getElementById('out').innerHTML=out;
+    document.getElementById('t1').textContent=won(c)+'원';
+    document.getElementById('t2').textContent=won(sumShare)+'원';
+    document.getElementById('t3').textContent=won(Math.max(0,owner))+'원';
+  }
+  document.addEventListener('input',function(e){
+    var t=e.target;
+    if(t.dataset && t.dataset.i!==undefined){
+      var r=DATA[+t.dataset.i],k=t.dataset.k;
+      r[k]= t.type==='checkbox'? t.checked : (t.type==='number'? +t.value : t.value);
+    }
+    paint();
+  });
+  document.getElementById('mode').addEventListener('change',paint);
+  paint();
+})();
+</script>
+</body>
+</html>
