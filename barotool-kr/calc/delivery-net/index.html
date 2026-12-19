@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>배달 수수료·순수익 계산기 2026 — 3.3%·유류비 빼고 시간당 순수익 | 바로툴</title>
+<meta name="description" content="배달 정산 수입, 플랫폼 수수료율, 원천징수 3.3%, 유류비·기타 비용을 넣으면 실제 순수익과 시간당·건당 순수익을 계산합니다.">
+<meta name="keywords" content="배달 수수료 계산기, 배달 순수익, 배달 시간당 수익, 배민커넥트 3.3%, 배달앱 수수료, 배달 유류비">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://atoz3190-collab.github.io/barotool-kr/calc/delivery-net/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="바로툴">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="배달 수수료·순수익 계산기 | 바로툴">
+<meta property="og:description" content="배달 정산 수입, 플랫폼 수수료율, 원천징수 3.3%, 유류비·기타 비용을 넣으면 실제 순수익과 시간당·건당 순수익을 계산합니다.">
+<meta property="og:url" content="https://atoz3190-collab.github.io/barotool-kr/calc/delivery-net/">
+<meta property="og:image" content="https://atoz3190-collab.github.io/barotool-kr/assets/og/calc-delivery-net.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="배달 수수료·순수익 계산기 | 바로툴">
+<meta name="twitter:description" content="배달 정산 수입, 플랫폼 수수료율, 원천징수 3.3%, 유류비·기타 비용을 넣으면 실제 순수익과 시간당·건당 순수익을 계산합니다.">
+<meta name="twitter:image" content="https://atoz3190-collab.github.io/barotool-kr/assets/og/calc-delivery-net.png">
+<meta name="theme-color" content="#2B5BFF">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../assets/site.webmanifest">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "배달 수수료·순수익 계산기",
+      "url": "https://atoz3190-collab.github.io/barotool-kr/calc/delivery-net/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "배달 정산 수입, 플랫폼 수수료율, 원천징수 3.3%, 유류비·기타 비용을 넣으면 실제 순수익과 시간당·건당 순수익을 계산합니다.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "바로툴",
+        "url": "https://atoz3190-collab.github.io/barotool-kr/"
+      },
+      "dateModified": "2026-12-19"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "바로툴",
+          "item": "https://atoz3190-collab.github.io/barotool-kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "계산기",
+          "item": "https://atoz3190-collab.github.io/barotool-kr/calc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "배달 수수료·순수익 계산기",
+          "item": "https://atoz3190-collab.github.io/barotool-kr/calc/delivery-net/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "배달 수수료율은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "배달앱·요금제·계약 조건에 따라 다릅니다. 정산서에 표시된 수수료율을 그대로 넣고, 수수료가 없다면 0으로 두세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "3.3% 원천징수는 어떻게 반영되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "수수료를 뺀 금액의 3.3%(소득세 3% + 지방소득세 0.3%)를 차감해 입금액을 계산합니다. 5월 종합소득세 신고에서 경비·공제에 따라 정산됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "시간당 순수익은 왜 봐야 하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "총 수입이 아니라 실제로 남는 돈을 일한 시간으로 나눠야 그 일이 시간 대비 수익성이 있는지 비교할 수 있기 때문입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "유류비는 어떻게 넣나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "한 달(또는 기간) 동안 쓴 기름값을 넣으면 됩니다. 정확한 금액은 유류비 계산기로 주행거리·연비로 추정할 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="../../" aria-label="바로툴 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.2h6.1L10.4 22 19.5 10.4h-6.2L13 2Z" fill="#fff"/></svg></span>
+      바로툴 <small>무료 도구</small>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../../excel/" data-nav="excel">정산서→엑셀</a>
+      <a href="../../used/" data-nav="used">중고 판매글</a>
+      <a href="../../calc/" data-nav="calc">계산기</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="위치">
+      <ol>
+        <li><a href="../../">바로툴</a></li>
+        <li><a href="../../calc/">계산기</a></li>
+        <li aria-current="page">배달 수수료·순수익</li>
+      </ol>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">세금·신고 계산기</span>
+      <h1>배달 수수료·순수익 계산기</h1>
+      <p class="lead">정산 수입과 수수료율, 원천징수 3.3%, 유류비·기타 비용을 넣으면 <b>내가 실제로 버는 돈</b>과 <b>시간당·건당 순수익</b>을 계산합니다.</p>
+      <div class="meta"><span class="badge badge-ok">무료</span><span class="badge badge-line">원천징수 3.3% 반영</span><span class="badge badge-line">시간당·건당 수익</span></div>
+    </div>
+
+    <section class="calc-layout" data-calc="delivery-net" aria-label="배달 수수료·순수익 계산기">
+      <form class="calc-panel" novalidate autocomplete="off">
+        <div class="field"><label for="c-revenue">총 정산 수입 (세전)</label><div class="input-wrap has-suffix"><input type="number" id="c-revenue" name="revenue" inputmode="decimal" value="600000" step="10000" min="0"><span class="suffix">원</span></div></div>
+        <div class="field-row"><div class="field"><label for="c-count">배달 건수</label><div class="input-wrap has-suffix"><input type="number" id="c-count" name="count" inputmode="decimal" value="80" step="1" min="0"><span class="suffix">건</span></div></div><div class="field"><label for="c-hours">일한 시간</label><div class="input-wrap has-suffix"><input type="number" id="c-hours" name="hours" inputmode="decimal" value="40" step="1" min="0"><span class="suffix">시간</span></div></div></div>
+        <div class="field-row"><div class="field"><label for="c-feeRate">플랫폼 수수료율</label><div class="input-wrap has-suffix"><input type="number" id="c-feeRate" name="feeRate" inputmode="decimal" value="0" step="0.1" min="0" max="100"><span class="suffix">%</span></div><span class="help">정산서에 찍힌 수수료율. 수수료가 없으면 0.</span></div><div class="field"><label for="c-tax33">원천징수 3.3%</label><select id="c-tax33" name="tax33"><option value="yes" selected>적용 (사업소득 3.3%)</option><option value="no">적용 안 함</option></select></div></div>
+        <div class="field-row"><div class="field"><label for="c-fuel">유류비</label><div class="input-wrap has-suffix"><input type="number" id="c-fuel" name="fuel" inputmode="decimal" value="60000" step="5000" min="0"><span class="suffix">원</span></div></div><div class="field"><label for="c-other">기타 비용 (정비·보험·통신 등)</label><div class="input-wrap has-suffix"><input type="number" id="c-other" name="other" inputmode="decimal" value="40000" step="5000" min="0"><span class="suffix">원</span></div></div></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-lg">계산하기</button>
+          <button type="reset" class="btn btn-lg btn-ghost">초기화</button>
+        </div>
+        <p class="tool-note" style="margin-top:8px">값을 바꾸면 결과가 바로 다시 계산됩니다. 정확한 금액은 기관·상황에 따라 달라질 수 있습니다.</p>
+      </form>
+      <div class="calc-result" aria-live="polite">
+        <div class="result-top"><div class="result-label">결과</div><div class="result-main">불러오는 중…</div></div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad="calc-inline" hidden></div>
+
+    <section class="section-tight prose">
+      
+<h2>배달 순수익 계산 흐름</h2>
+<ol>
+<li><b>총 정산 수입</b> − <b>플랫폼 수수료</b> = 수수료 차감 후 금액</li>
+<li>− <b>원천징수 3.3%</b>(소득세 3% + 지방소득세 0.3%) = <b>입금액(실수령)</b></li>
+<li>− <b>유류비·정비·보험·통신비 등</b> = <b>순수익</b></li>
+<li><b>시간당 순수익</b> = 순수익 ÷ 일한 시간 · <b>건당 순수익</b> = 순수익 ÷ 배달 건수</li>
+</ol>
+<div class="callout"><span aria-hidden="true">💡</span><div><b>수수료율은 계약·요금제마다 다릅니다.</b> 배달앱 정산서에 표시된 실제 비율을 넣으세요. 수수료가 따로 없고 원천징수만 떼이는 구조라면 수수료율은 0으로 두면 됩니다.</div></div>
+<h3>비용을 빠뜨리면 착시가 생깁니다</h3>
+<p>건당 단가만 보면 좋아 보여도 유류비·정비비·보험료·통신비를 빼면 시간당 수익이 크게 달라집니다. 오토바이·차량 정비와 보험료는 월 지출을 기간에 맞게 나눠 넣는 것이 정확합니다.</p>
+
+    </section>
+
+    <section class="section-tight">
+      <div class="section-head"><h2>자주 묻는 질문</h2></div>
+      <div class="faq">
+<details><summary>배달 수수료율은 얼마인가요?</summary><div class="a">배달앱·요금제·계약 조건에 따라 다릅니다. 정산서에 표시된 수수료율을 그대로 넣고, 수수료가 없다면 0으로 두세요.</div></details>
+<details><summary>3.3% 원천징수는 어떻게 반영되나요?</summary><div class="a">수수료를 뺀 금액의 3.3%(소득세 3% + 지방소득세 0.3%)를 차감해 입금액을 계산합니다. 5월 종합소득세 신고에서 경비·공제에 따라 정산됩니다.</div></details>
+<details><summary>시간당 순수익은 왜 봐야 하나요?</summary><div class="a">총 수입이 아니라 실제로 남는 돈을 일한 시간으로 나눠야 그 일이 시간 대비 수익성이 있는지 비교할 수 있기 때문입니다.</div></details>
+<details><summary>유류비는 어떻게 넣나요?</summary><div class="a">한 달(또는 기간) 동안 쓴 기름값을 넣으면 됩니다. 정확한 금액은 유류비 계산기로 주행거리·연비로 추정할 수 있습니다.</div></details>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad="calc-bottom" hidden></div>
+
+    <section class="section-tight">
+      <div class="section-head"><h2>함께 쓰면 좋은 계산기</h2></div>
+      <div class="related-grid">
+<a class="calc-card" href="../freelance-33/" data-cat="tax" data-name="3.3% 프리랜서 실수령·실질 시급 계산기 원천징수 후 실수령·시간당 수익 3.3% 계산기, 프리랜서 실수령액, 프리랜서 시급, 원천징수 3.3, 실질 시급 계산, 사업소득 3.3%"><span class="cat">세금·신고</span><span class="name">3.3% 프리랜서 실질 시급</span><span class="desc">원천징수 후 실수령·시간당 수익</span><span class="go">계산하기 →</span></a>
+<a class="calc-card" href="../fuel/" data-cat="life" data-name="유류비 계산기 (출퇴근·배달 연료비) 거리·연비·유가로 월 유류비 유류비 계산기, 출퇴근 기름값, 연비 계산, 배달 유류비, 1km당 유류비, 월 기름값"><span class="cat">생활</span><span class="name">유류비</span><span class="desc">거리·연비·유가로 월 유류비</span><span class="go">계산하기 →</span></a>
+<a class="calc-card" href="../income-tax/" data-cat="tax" data-name="종합소득세 간이 계산기 6~45% 세율·지방세·기납부 차감 종합소득세 계산기, 종합소득세 세율, 종합소득세 간이계산, 5월 종합소득세, 사업소득 세금, 프리랜서 종합소득세"><span class="cat">세금·신고</span><span class="name">종합소득세 간이</span><span class="desc">6~45% 세율·지방세·기납부 차감</span><span class="go">계산하기 →</span></a>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="pro-card" style="background:linear-gradient(135deg,#EEF3FF,#E6EEFF);border-color:#C9D8FF">
+        <div>
+          <h3>다른 무료 도구도 바로 써 보세요</h3>
+          <p style="color:var(--ink-2)">정산서·거래내역을 엑셀로 바꾸는 <b>엑셀 변환기</b>, 중고 물품의 시세와 판매글을 만드는 <b>판매글 생성기</b>도 무료입니다.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-outline" href="../../excel/">정산서→엑셀</a>
+          <a class="btn" href="../../used/">중고 판매글</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../../">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.2h6.1L10.4 22 19.5 10.4h-6.2L13 2Z" fill="#fff"/></svg></span>
+          바로툴
+        </a>
+        <p class="tag">설치 없이 브라우저에서 바로 쓰는 무료 도구 모음. 모든 변환·계산은 내 기기 안에서 처리됩니다.</p>
+      </div>
+      <div>
+        <h4>도구</h4>
+        <a href="../../excel/">정산서→엑셀 변환기</a><br>
+        <a href="../../used/">중고 시세·판매글</a><br>
+        <a href="../../calc/">계산기 전체</a>
+      </div>
+      <div>
+        <h4>인기 계산기</h4>
+        <a href="../../calc/salary/">연봉 실수령액</a><br>
+        <a href="../../calc/severance/">퇴직금</a><br>
+        <a href="../../calc/unemployment/">실업급여</a><br>
+        <a href="../../calc/vat/">부가세</a>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <a href="../../about/">바로툴 소개</a><br>
+        <a href="../../privacy/">개인정보처리방침</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© <span data-year>2026</span> 바로툴 · BaroTool</span>
+      <span>파일은 서버로 전송되지 않습니다</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/config.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/calc-engine.js"></script>
+</body>
+</html>

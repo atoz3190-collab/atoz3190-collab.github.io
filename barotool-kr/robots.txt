@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://atoz3190-collab.github.io/barotool-kr/sitemap.xml

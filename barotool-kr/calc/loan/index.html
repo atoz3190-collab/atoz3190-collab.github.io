@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>대출 이자 계산기 — 원리금균등·원금균등·만기일시 (2026) | 바로툴</title>
+<meta name="description" content="대출 원금·연 이자율·기간으로 원리금균등·원금균등·만기일시 상환의 월 상환액과 총 이자를 계산합니다. 연간 상환 스케줄 표 포함.">
+<meta name="keywords" content="대출 이자 계산기, 원리금균등 계산, 원금균등 계산, 만기일시, 대출 상환 계산, 총 이자">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://atoz3190-collab.github.io/barotool-kr/calc/loan/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="바로툴">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="대출 이자 계산기 | 바로툴">
+<meta property="og:description" content="대출 원금·연 이자율·기간으로 원리금균등·원금균등·만기일시 상환의 월 상환액과 총 이자를 계산합니다. 연간 상환 스케줄 표 포함.">
+<meta property="og:url" content="https://atoz3190-collab.github.io/barotool-kr/calc/loan/">
+<meta property="og:image" content="https://atoz3190-collab.github.io/barotool-kr/assets/og/calc-loan.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="대출 이자 계산기 | 바로툴">
+<meta name="twitter:description" content="대출 원금·연 이자율·기간으로 원리금균등·원금균등·만기일시 상환의 월 상환액과 총 이자를 계산합니다. 연간 상환 스케줄 표 포함.">
+<meta name="twitter:image" content="https://atoz3190-collab.github.io/barotool-kr/assets/og/calc-loan.png">
+<meta name="theme-color" content="#2B5BFF">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../assets/site.webmanifest">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "대출 이자 계산기",
+      "url": "https://atoz3190-collab.github.io/barotool-kr/calc/loan/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "대출 원금·연 이자율·기간으로 원리금균등·원금균등·만기일시 상환의 월 상환액과 총 이자를 계산합니다. 연간 상환 스케줄 표 포함.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "바로툴",
+        "url": "https://atoz3190-collab.github.io/barotool-kr/"
+      },
+      "dateModified": "2026-12-19"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "바로툴",
+          "item": "https://atoz3190-collab.github.io/barotool-kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "계산기",
+          "item": "https://atoz3190-collab.github.io/barotool-kr/calc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "대출 이자 계산기",
+          "item": "https://atoz3190-collab.github.io/barotool-kr/calc/loan/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "원리금균등과 원금균등의 차이는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원리금균등은 매달 원금과 이자를 합쳐 같은 금액을 내는 방식이고, 원금균등은 원금을 매달 똑같이 나눠 내 첫 달 부담이 크지만 총 이자는 더 적습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "3,000만 원을 4.5%로 3년 빌리면 이자가 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "원리금균등 기준 월 상환액 약 89만 원, 총 이자 약 212만 원 수준입니다. 계산기에서 원금·이자율·기간을 입력해 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "중도상환하면 이자가 줄어드나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "중도상환수수료가 없다면 원금이 줄어 이자가 줄어듭니다. 이 계산기는 중도상환과 수수료를 반영하지 않았습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "거치기간이 있으면 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "이 계산기는 거치기간 없는 단순 상환만 지원합니다. 거치기간 동안 이자만 내는 경우 만기일시 방식을 참고하거나 은행 모의계산을 이용하세요."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="../../" aria-label="바로툴 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.2h6.1L10.4 22 19.5 10.4h-6.2L13 2Z" fill="#fff"/></svg></span>
+      바로툴 <small>무료 도구</small>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../../excel/" data-nav="excel">정산서→엑셀</a>
+      <a href="../../used/" data-nav="used">중고 판매글</a>
+      <a href="../../calc/" data-nav="calc">계산기</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="위치">
+      <ol>
+        <li><a href="../../">바로툴</a></li>
+        <li><a href="../../calc/">계산기</a></li>
+        <li aria-current="page">대출 이자</li>
+      </ol>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">부동산·금융 계산기</span>
+      <h1>대출 이자 계산기</h1>
+      <p class="lead">대출 원금과 이자율, 기간을 넣으면 <b>월 상환액과 총 이자</b>를 계산합니다. 원리금균등·원금균등·만기일시 방식을 비교해 보세요.</p>
+      <div class="meta"><span class="badge badge-ok">무료</span><span class="badge badge-line">3가지 상환 방식</span><span class="badge badge-line">연간 상환 스케줄</span></div>
+    </div>
+
+    <section class="calc-layout" data-calc="loan" aria-label="대출 이자 계산기">
+      <form class="calc-panel" novalidate autocomplete="off">
+        <div class="field"><label for="c-principal">대출원금</label><div class="input-wrap has-suffix"><input type="number" id="c-principal" name="principal" inputmode="decimal" value="30000000" step="1000000" min="0"><span class="suffix">원</span></div></div>
+        <div class="field-row"><div class="field"><label for="c-rate">연 이자율</label><div class="input-wrap has-suffix"><input type="number" id="c-rate" name="rate" inputmode="decimal" value="4.5" step="0.01" min="0" max="100"><span class="suffix">%</span></div></div><div class="field"><label for="c-months">대출기간</label><div class="input-wrap has-suffix"><input type="number" id="c-months" name="months" inputmode="decimal" value="36" step="1" min="1" max="600"><span class="suffix">개월</span></div><span class="help">3년=36개월, 5년=60개월</span></div></div>
+        <div class="field"><label for="c-method">상환 방식</label><select id="c-method" name="method"><option value="equalTotal" selected>원리금균등 — 매달 같은 금액</option><option value="equalPrincipal">원금균등 — 원금을 매달 똑같이</option><option value="bullet">만기일시 — 이자만 내다 만기 상환</option></select></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-lg">계산하기</button>
+          <button type="reset" class="btn btn-lg btn-ghost">초기화</button>
+        </div>
+        <p class="tool-note" style="margin-top:8px">값을 바꾸면 결과가 바로 다시 계산됩니다. 정확한 금액은 기관·상황에 따라 달라질 수 있습니다.</p>
+      </form>
+      <div class="calc-result" aria-live="polite">
+        <div class="result-top"><div class="result-label">결과</div><div class="result-main">불러오는 중…</div></div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad="calc-inline" hidden></div>
+
+    <section class="section-tight prose">
+      
+<h2>3가지 상환 방식 비교</h2>
+<div class="table-scroll">
+<table class="data" style="min-width:560px">
+<thead><tr><th>방식</th><th>월 상환액</th><th>총 이자</th><th>특징</th></tr></thead>
+<tbody>
+<tr><td>원리금균등</td><td>매달 동일</td><td>중간</td><td>가장 일반적. 월 부담이 일정해 계획 세우기 쉬움</td></tr>
+<tr><td>원금균등</td><td>첫 달이 가장 많고 점점 감소</td><td>가장 적음</td><td>원금을 매달 똑같이 나눠 이자가 줄어듦</td></tr>
+<tr><td>만기일시</td><td>이자만 납부</td><td>가장 많음</td><td>만기에 원금을 한 번에 갚아야 함</td></tr>
+</tbody>
+</table>
+</div>
+<p>계산은 월 단위(연 이자율 ÷ 12)로 하고, 마지막 회차에 남은 원금을 모두 정리하는 방식으로 처리했습니다. 결과의 ‘연간 상환 스케줄 보기’를 펼치면 연차별 납입액·이자·원금·남은 원금을 볼 수 있습니다.</p>
+<div class="callout"><span aria-hidden="true">💡</span><div><b>예시:</b> 3,000만 원을 연 4.5%·36개월 원리금균등으로 갚으면 월 약 89만 원, 총 이자는 약 212만 원 수준입니다.</div></div>
+
+    </section>
+
+    <section class="section-tight">
+      <div class="section-head"><h2>자주 묻는 질문</h2></div>
+      <div class="faq">
+<details><summary>원리금균등과 원금균등의 차이는 무엇인가요?</summary><div class="a">원리금균등은 매달 원금과 이자를 합쳐 같은 금액을 내는 방식이고, 원금균등은 원금을 매달 똑같이 나눠 내 첫 달 부담이 크지만 총 이자는 더 적습니다.</div></details>
+<details><summary>3,000만 원을 4.5%로 3년 빌리면 이자가 얼마인가요?</summary><div class="a">원리금균등 기준 월 상환액 약 89만 원, 총 이자 약 212만 원 수준입니다. 계산기에서 원금·이자율·기간을 입력해 확인하세요.</div></details>
+<details><summary>중도상환하면 이자가 줄어드나요?</summary><div class="a">중도상환수수료가 없다면 원금이 줄어 이자가 줄어듭니다. 이 계산기는 중도상환과 수수료를 반영하지 않았습니다.</div></details>
+<details><summary>거치기간이 있으면 어떻게 계산하나요?</summary><div class="a">이 계산기는 거치기간 없는 단순 상환만 지원합니다. 거치기간 동안 이자만 내는 경우 만기일시 방식을 참고하거나 은행 모의계산을 이용하세요.</div></details>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad="calc-bottom" hidden></div>
+
+    <section class="section-tight">
+      <div class="section-head"><h2>함께 쓰면 좋은 계산기</h2></div>
+      <div class="related-grid">
+<a class="calc-card" href="../brokerage/" data-cat="estate" data-name="부동산 중개수수료 계산기 매매·전세·월세 법정 상한요율 중개수수료 계산기, 부동산 수수료, 매매 중개수수료, 전세 중개수수료, 월세 중개수수료, 법정 상한요율"><span class="cat">부동산·금융</span><span class="name">부동산 중개수수료</span><span class="desc">매매·전세·월세 법정 상한요율</span><span class="go">계산하기 →</span></a>
+<a class="calc-card" href="../acquisition/" data-cat="estate" data-name="주택 취득세 계산기 1~3%·지방교육세·농특세·다주택 중과 취득세 계산기, 2026 취득세율, 주택 취득세, 6억 9억 취득세, 지방교육세, 농어촌특별세, 다주택 취득세"><span class="cat">부동산·금융</span><span class="name">취득세</span><span class="desc">1~3%·지방교육세·농특세·다주택 중과</span><span class="go">계산하기 →</span></a>
+<a class="calc-card" href="../salary/" data-cat="pay" data-name="2026 연봉 실수령액 계산기 4대보험·소득세 떼고 월 실수령액 연봉 실수령액 계산기, 2026 연봉 실수령액, 월급 실수령액, 4대보험 계산, 연봉 3000 실수령액, 소득세 계산"><span class="cat">급여·노동</span><span class="name">2026 연봉 실수령액</span><span class="desc">4대보험·소득세 떼고 월 실수령액</span><span class="go">계산하기 →</span></a>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="pro-card" style="background:linear-gradient(135deg,#EEF3FF,#E6EEFF);border-color:#C9D8FF">
+        <div>
+          <h3>다른 무료 도구도 바로 써 보세요</h3>
+          <p style="color:var(--ink-2)">정산서·거래내역을 엑셀로 바꾸는 <b>엑셀 변환기</b>, 중고 물품의 시세와 판매글을 만드는 <b>판매글 생성기</b>도 무료입니다.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-outline" href="../../excel/">정산서→엑셀</a>
+          <a class="btn" href="../../used/">중고 판매글</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../../">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.2h6.1L10.4 22 19.5 10.4h-6.2L13 2Z" fill="#fff"/></svg></span>
+          바로툴
+        </a>
+        <p class="tag">설치 없이 브라우저에서 바로 쓰는 무료 도구 모음. 모든 변환·계산은 내 기기 안에서 처리됩니다.</p>
+      </div>
+      <div>
+        <h4>도구</h4>
+        <a href="../../excel/">정산서→엑셀 변환기</a><br>
+        <a href="../../used/">중고 시세·판매글</a><br>
+        <a href="../../calc/">계산기 전체</a>
+      </div>
+      <div>
+        <h4>인기 계산기</h4>
+        <a href="../../calc/salary/">연봉 실수령액</a><br>
+        <a href="../../calc/severance/">퇴직금</a><br>
+        <a href="../../calc/unemployment/">실업급여</a><br>
+        <a href="../../calc/vat/">부가세</a>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <a href="../../about/">바로툴 소개</a><br>
+        <a href="../../privacy/">개인정보처리방침</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© <span data-year>2026</span> 바로툴 · BaroTool</span>
+      <span>파일은 서버로 전송되지 않습니다</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/config.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/calc-engine.js"></script>
+</body>
+</html>

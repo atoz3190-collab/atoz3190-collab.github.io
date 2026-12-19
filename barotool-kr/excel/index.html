@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>정산서·거래내역 → 엑셀 변환기 (CSV·PDF·표 붙여넣기 → .xlsx) | 바로툴</title>
+<meta name="description" content="배달 정산서, 카드매출, 은행 거래내역, 거래명세서를 CSV·TXT·PDF·표 붙여넣기로 넣으면 날짜·항목·금액·수수료·순액을 자동으로 분리해 미리보기 후 엑셀(.xlsx)·CSV로 바로 저장합니다. 무료, 서버 전송 없음.">
+<meta name="keywords" content="정산서 엑셀 변환, CSV 엑셀 변환, PDF 엑셀 변환, 배달 정산서 정리, 카드매출 엑셀, 거래명세서 엑셀, 표 붙여넣기 엑셀">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://atoz3190-collab.github.io/barotool-kr/excel/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="바로툴">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="정산서·거래내역 → 엑셀 변환기 | 바로툴">
+<meta property="og:description" content="CSV·PDF·표 붙여넣기 → 날짜·항목·금액·수수료·순액 자동 분리 → .xlsx / .csv 바로 저장. 무료.">
+<meta property="og:url" content="https://atoz3190-collab.github.io/barotool-kr/excel/">
+<meta property="og:image" content="https://atoz3190-collab.github.io/barotool-kr/assets/og/excel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="정산서·거래내역 → 엑셀 변환기 | 바로툴">
+<meta name="twitter:description" content="CSV·PDF·표 붙여넣기 → 자동 열 분리 → .xlsx / .csv 바로 저장.">
+<meta name="twitter:image" content="https://atoz3190-collab.github.io/barotool-kr/assets/og/excel.png">
+<meta name="theme-color" content="#2B5BFF">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="manifest" href="../assets/site.webmanifest">
+<link rel="stylesheet" href="../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "정산서·거래내역 → 엑셀 변환기",
+      "url": "https://atoz3190-collab.github.io/barotool-kr/excel/",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+      "description": "배달 정산서, 카드매출, 은행 거래내역, 거래명세서를 CSV·TXT·PDF·표 붙여넣기로 넣으면 날짜·항목·금액·수수료·순액을 자동으로 분리해 엑셀(.xlsx)·CSV로 저장하는 무료 웹도구. 파일은 서버로 전송되지 않습니다.",
+      "browserRequirements": "JavaScript와 File API를 지원하는 최신 브라우저"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "바로툴", "item": "https://atoz3190-collab.github.io/barotool-kr/" },
+        { "@type": "ListItem", "position": 2, "name": "정산서→엑셀 변환기", "item": "https://atoz3190-collab.github.io/barotool-kr/excel/" }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "PDF 파일도 엑셀로 변환되나요?", "acceptedAnswer": { "@type": "Answer", "text": "글자가 들어 있는 PDF(은행·카드사에서 내려받은 전자 문서, 인쇄 저장본 등)는 표의 줄과 열 위치를 읽어 엑셀로 정리합니다. 스캔한 이미지 PDF나 사진은 글자를 인식하지 못해 지원하지 않습니다." } },
+        { "@type": "Question", "name": "파일이 서버로 전송되나요?", "acceptedAnswer": { "@type": "Answer", "text": "아니요. 변환은 전부 이 브라우저 안에서 자바스크립트로 처리되며 파일은 외부 서버로 전송되지 않습니다. 인터넷 연결 없이도 페이지를 열어 둔 상태라면 동작합니다." } },
+        { "@type": "Question", "name": "무료로 몇 번까지 쓸 수 있나요?", "acceptedAnswer": { "@type": "Answer", "text": "내 파일·붙여넣기로 변환한 결과를 저장(다운로드)하는 것은 하루 3건까지 무료입니다. 샘플로 체험하는 것은 횟수에 포함되지 않습니다. 같은 결과에서 엑셀과 CSV를 각각 받아도 1건으로 셉니다." } },
+        { "@type": "Question", "name": "어떤 파일을 지원하나요?", "acceptedAnswer": { "@type": "Answer", "text": "CSV, TSV·TXT, 엑셀(.xlsx/.xls), 텍스트 PDF, 그리고 엑셀·표에서 복사한 표 붙여넣기를 지원합니다. 열 이름이 있으면 날짜·항목·금액·수수료·순액을 자동으로 인식하고, 열이 다르게 잡히면 미리보기의 열 지정을 바꿔 바로 고칠 수 있습니다." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="../" aria-label="바로툴 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.2h6.1L10.4 22 19.5 10.4h-6.2L13 2Z" fill="#fff"/></svg></span>
+      바로툴 <small>무료 도구</small>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../excel/" data-nav="excel">정산서→엑셀</a>
+      <a href="../used/" data-nav="used">중고 판매글</a>
+      <a href="../calc/" data-nav="calc">계산기</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="위치">
+      <ol>
+        <li><a href="../">바로툴</a></li>
+        <li aria-current="page">정산서→엑셀 변환기</li>
+      </ol>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">무료 도구 ① · 문서 → 엑셀</span>
+      <h1>정산서·거래내역 → 엑셀 변환기</h1>
+      <p class="lead">배달 정산서, 카드매출, 은행 거래내역, 거래명세서를 <b>CSV · TXT · PDF · 표 붙여넣기</b>로 넣으면 <b>날짜 · 항목 · 금액 · 수수료 · 순액</b> 열을 자동으로 나눠 미리보기로 보여 주고, 바로 <b>.xlsx / .csv</b>로 저장합니다.</p>
+      <div class="meta">
+        <span class="badge badge-ok">서버 전송 없음</span>
+        <span class="badge">하루 3건 무료 저장</span>
+        <span class="badge badge-line">샘플 체험은 횟수 차감 없음</span>
+      </div>
+    </div>
+
+    <div class="quota-bar" id="quotaBar">
+      <div class="left">
+        <span class="quota-dots" id="quotaDots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span id="quotaText">오늘 무료 저장 0/3건 사용 · 남은 3건</span>
+      </div>
+      <a class="btn btn-sm btn-outline" href="#pro" data-pro-link>프로 이용권 준비 중</a>
+    </div>
+
+    <section class="card" id="toolCard" aria-label="엑셀 변환 도구">
+      <div class="tabs" role="tablist" aria-label="입력 방법">
+        <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="upload" id="tabUpload"><span class="tab-ico" aria-hidden="true">📄</span> 파일 업로드</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="paste" id="tabPaste"><span class="tab-ico" aria-hidden="true">📋</span> 표 붙여넣기</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="sample" id="tabSample"><span class="tab-ico" aria-hidden="true">🧪</span> 샘플로 체험</button>
+      </div>
+
+      <!-- 파일 업로드 -->
+      <div class="tab-panel" data-panel="upload" id="panelUpload">
+        <label class="dropzone" id="dropzone" for="fileInput">
+          <span class="dz-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></svg></span>
+          <strong>파일을 여기로 끌어다 놓거나 눌러서 선택</strong>
+          <small>CSV · TSV · TXT · XLSX · XLS · PDF (여러 파일은 하나씩)</small>
+          <input type="file" id="fileInput" accept=".csv,.tsv,.txt,.xlsx,.xls,.pdf,text/csv,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel">
+        </label>
+        <div class="file-meta hidden" id="fileMeta">
+          <span class="badge badge-line" id="fileBadge">파일</span>
+          <strong id="fileName" style="font-size:14px"></strong>
+          <span class="field-row hidden" id="sheetWrap" style="min-width:200px">
+            <label class="sr-only" for="sheetSelect">시트 선택</label>
+            <select id="sheetSelect" style="height:38px;border:1.5px solid var(--line-strong);border-radius:9px;padding:0 30px 0 10px;font-size:13.5px;font-weight:700;background:#fff"></select>
+          </span>
+        </div>
+        <div class="status-line hidden" id="uploadStatus"><span class="dot"></span><span id="uploadStatusText"></span></div>
+      </div>
+
+      <!-- 표 붙여넣기 -->
+      <div class="tab-panel hidden" data-panel="paste" id="panelPaste">
+        <label class="lbl" for="pasteArea" style="display:block;font-size:14px;font-weight:800;color:var(--ink-2);margin-bottom:6px">표를 붙여넣으세요 (엑셀·구글시트·CSV·텍스트 모두 OK)</label>
+        <textarea class="paste-area" id="pasteArea" spellcheck="false" placeholder="예)
+정산일	항목	금액	수수료	순액
+2026-12-01	배달 정산	312,400	-56,232	256,168
+2026-12-02	배달 정산	198,000	-35,640	162,360"></textarea>
+        <div class="btn-row" style="margin-top:12px">
+          <button type="button" class="btn" id="btnPasteConvert">표 변환하기</button>
+          <button type="button" class="btn btn-ghost" id="btnPasteClear">지우기</button>
+        </div>
+        <p class="tool-note" style="margin-top:8px">탭(엑셀 복사)으로 구분된 표는 물론, 공백으로 나뉜 텍스트 줄도 인식합니다. 열 이름이 없어도 날짜·금액 위치를 보고 자동으로 나눕니다.</p>
+      </div>
+
+      <!-- 샘플 -->
+      <div class="tab-panel hidden" data-panel="sample" id="panelSample">
+        <p class="tool-note" style="margin-bottom:10px">아래 샘플은 실제와 비슷하게 만든 <b>가상 데이터</b>입니다. 눌러서 변환 과정과 결과를 바로 확인해 보세요. (샘플은 무료 횟수에 포함되지 않습니다)</p>
+        <div class="sample-row">
+          <button type="button" class="sample-btn" data-sample="delivery"><b>🛵 배달 정산서</b><small>정산일 · 항목 · 정산금액 · 수수료 · 실지급액</small></button>
+          <button type="button" class="sample-btn" data-sample="card"><b>💳 카드 매출</b><small>거래일시 · 카드사 · 승인금액 · 수수료 · 정산금액</small></button>
+          <button type="button" class="sample-btn" data-sample="bank"><b>🏦 은행 거래내역</b><small>거래일시 · 적요 · 출금 · 입금 · 잔액</small></button>
+          <button type="button" class="sample-btn" data-sample="invoice"><b>🧾 거래명세서</b><small>거래일 · 품목 · 공급가액 · 세액 · 합계</small></button>
+          <button type="button" class="sample-btn" data-sample="plain" style="grid-column:1/-1"><b>📝 열 이름 없는 텍스트 정리</b><small>2026-12-01 배달앱 정산 284,500 51,210 233,290 — 공백으로 나뉜 줄도 자동으로 열을 추측합니다</small></button>
+        </div>
+      </div>
+
+      <div class="status-line hidden" id="errorBox" style="color:var(--err)"><span class="dot" style="background:var(--err)"></span><span id="errorText"></span></div>
+
+      <!-- 결과 -->
+      <section id="resultSection" class="hidden" aria-live="polite" style="margin-top:22px">
+        <hr class="divider" style="margin-top:0">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px">
+          <h2 style="font-size:20px">정리 결과 미리보기</h2>
+          <span class="badge" id="sourceBadge">입력</span>
+        </div>
+        <div class="summary-cards">
+          <div class="sum-card"><small>인식한 행</small><b id="sumCount">0건</b></div>
+          <div class="sum-card blue"><small>금액 합계</small><b id="sumAmount">0원</b></div>
+          <div class="sum-card red"><small>수수료 합계</small><b id="sumFee">0원</b></div>
+          <div class="sum-card green"><small>순액 합계</small><b id="sumNet">0원</b></div>
+        </div>
+
+        <details id="mappingDetails" open style="margin-bottom:12px">
+          <summary style="cursor:pointer;font-weight:800;font-size:14px;color:var(--ink-2);padding:4px 0">열 자동 인식 결과 <span class="muted" style="font-weight:600">— 다르게 잡혔으면 바꿔서 바로 다시 정리하세요</span></summary>
+          <div class="mapping-grid" id="mappingGrid"></div>
+        </details>
+
+        <div class="table-scroll" style="max-height:420px;overflow:auto">
+          <table class="data" id="previewTable">
+            <thead>
+              <tr><th>날짜</th><th>항목</th><th class="num">금액</th><th class="num">수수료</th><th class="num">순액</th><th>원본</th></tr>
+            </thead>
+            <tbody id="previewBody"></tbody>
+          </table>
+        </div>
+        <p class="tool-note" id="previewCaption" style="margin-top:6px"></p>
+
+        <div class="btn-row" style="margin-top:16px">
+          <button type="button" class="btn btn-lg" id="btnXlsx">⬇ 엑셀(.xlsx) 다운로드</button>
+          <button type="button" class="btn btn-lg btn-outline" id="btnCsv">⬇ CSV 다운로드</button>
+          <button type="button" class="btn btn-lg btn-ghost" id="btnReset">초기화</button>
+        </div>
+        <p class="tool-note hidden" id="downloadBlockNote" style="margin-top:10px;color:var(--warn);font-weight:700"></p>
+      </section>
+    </section>
+
+    <div class="ad-slot" data-ad="excel-inline" hidden></div>
+
+    <section class="section-tight" id="pro">
+      <div class="pro-card">
+        <div>
+          <h3>하루 3건 제한 없이 — 프로 이용권</h3>
+          <p>무료는 하루 3건까지 저장할 수 있어요. 자주 정산서를 정리한다면 프로 이용권으로 횟수 제한 없이 사용하세요. <span data-pro-price></span></p>
+        </div>
+        <a class="btn btn-accent" href="#pro" data-pro-link>프로 이용권 준비 중</a>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="section-head"><h2>3단계면 끝나요</h2></div>
+      <div class="steps">
+        <div class="step"><small>STEP 1</small><b>파일·표 넣기</b><p>CSV·TXT·엑셀·PDF를 올리거나, 엑셀에서 복사한 표를 붙여넣습니다.</p></div>
+        <div class="step"><small>STEP 2</small><b>자동 정리 확인</b><p>날짜·항목·금액·수수료·순액으로 열을 자동으로 나눕니다. 필요하면 열 지정을 바꿉니다.</p></div>
+        <div class="step"><small>STEP 3</small><b>엑셀·CSV 저장</b><p>.xlsx 파일(서식 있는 숫자) 또는 .csv로 바로 내려받습니다.</p></div>
+      </div>
+    </section>
+
+    <section class="section-tight prose">
+      <h2>이런 파일을 정리할 수 있어요</h2>
+      <ul>
+        <li><b>배달 정산서</b> — 정산일, 항목, 주문건수, 정산금액, 수수료, 실지급액</li>
+        <li><b>카드 매출</b> — 거래일시, 카드사, 승인금액, 수수료, 정산금액</li>
+        <li><b>은행 거래내역</b> — 거래일시, 적요, 출금, 입금, 잔액 → 입금은 +, 출금은 −로 합산해 금액 열에 정리</li>
+        <li><b>거래명세서</b> — 거래일, 품목, 수량, 단가, 공급가액, 세액, 합계 → 세액은 수수료 열, 합계는 순액 열로 정리</li>
+        <li><b>표 붙여넣기</b> — 엑셀·구글시트에서 복사한 탭 표, CSV, 공백으로 나뉜 텍스트 줄</li>
+      </ul>
+
+      <h3>열 자동 인식은 이렇게 동작해요</h3>
+      <ul>
+        <li>첫 부분에 열 이름이 있으면 이름을 보고 <b>날짜 · 항목 · 금액 · 수수료(세액) · 순액 · 입금 · 출금 · 무시</b> 역할을 정합니다.</li>
+        <li>열 이름이 없으면 각 열의 값 형태(날짜 비율, 숫자 비율)를 보고 날짜·항목·숫자 열을 추정합니다.</li>
+        <li>합계·총계·소계 같은 마무리 행은 계산에서 빼고, 결과 표에 ‘원본’ 줄을 함께 남겨 나중에 대조할 수 있습니다.</li>
+        <li>순액 열이 없으면 <b>금액 − 수수료</b>로 계산해서 채웁니다.</li>
+      </ul>
+
+      <div class="callout">
+        <span aria-hidden="true">🔒</span>
+        <div><b>파일은 서버로 전송되지 않습니다.</b> 엑셀·PDF 변환도 전부 브라우저 안에서 처리됩니다. 처리 결과는 저장되지 않으며, 무료 횟수만 이 브라우저(localStorage)에 기록됩니다.</div>
+      </div>
+      <div class="callout warn">
+        <span aria-hidden="true">⚠️</span>
+        <div><b>참고:</b> PDF는 글자가 들어 있는 문서만 지원합니다. 스캔 이미지 PDF·사진은 글자를 읽지 못합니다. 자동 분리 결과는 원본과 꼭 대조해 확인하세요.</div>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="section-head"><h2>자주 묻는 질문</h2></div>
+      <div class="faq">
+        <details><summary>PDF 파일도 엑셀로 변환되나요?</summary><div class="a">글자가 들어 있는 PDF(은행·카드사에서 내려받은 전자 문서, 인쇄 저장본 등)는 표의 줄과 열 위치를 읽어 엑셀로 정리합니다. 스캔한 이미지 PDF나 사진은 글자를 인식하지 못해 지원하지 않습니다.</div></details>
+        <details><summary>파일이 서버로 전송되나요?</summary><div class="a">아니요. 변환은 전부 이 브라우저 안에서 자바스크립트로 처리되며 파일은 외부 서버로 전송되지 않습니다.</div></details>
+        <details><summary>무료로 몇 번까지 쓸 수 있나요?</summary><div class="a">내 파일·붙여넣기로 변환한 결과를 저장(다운로드)하는 것은 하루 3건까지 무료입니다. 샘플로 체험하는 것은 횟수에 포함되지 않습니다. 같은 결과에서 엑셀과 CSV를 각각 받아도 1건으로 셉니다.</div></details>
+        <details><summary>어떤 파일을 지원하나요?</summary><div class="a">CSV, TSV·TXT, 엑셀(.xlsx/.xls), 텍스트 PDF, 그리고 엑셀·표에서 복사한 표 붙여넣기를 지원합니다. 열이 다르게 잡히면 미리보기의 열 지정을 바꿔 바로 고칠 수 있습니다.</div></details>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="section-head"><h2>함께 쓰면 좋은 도구</h2></div>
+      <div class="related-grid">
+        <a class="calc-card" href="../used/"><span class="cat">무료 도구 ②</span><span class="name">중고 시세·판매글 10초 완성</span><span class="desc">사진 + 모델명으로 추천 판매가와 판매글 3종</span><span class="go">사용하기 →</span></a>
+        <a class="calc-card" href="../calc/vat/"><span class="cat">세금</span><span class="name">부가세 계산기</span><span class="desc">공급가액·부가세·합계금액 환산</span><span class="go">계산하기 →</span></a>
+        <a class="calc-card" href="../calc/delivery-net/"><span class="cat">생활·세금</span><span class="name">배달 수수료·순수익 계산기</span><span class="desc">수수료·3.3%·유류비 떼고 시간당 순수익</span><span class="go">계산하기 →</span></a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.2h6.1L10.4 22 19.5 10.4h-6.2L13 2Z" fill="#fff"/></svg></span>
+          바로툴
+        </a>
+        <p class="tag">설치 없이 브라우저에서 바로 쓰는 무료 도구 모음. 모든 변환·계산은 내 기기 안에서 처리됩니다.</p>
+      </div>
+      <div>
+        <h4>도구</h4>
+        <a href="../excel/">정산서→엑셀 변환기</a><br>
+        <a href="../used/">중고 시세·판매글</a><br>
+        <a href="../calc/">계산기 전체</a>
+      </div>
+      <div>
+        <h4>인기 계산기</h4>
+        <a href="../calc/salary/">연봉 실수령액</a><br>
+        <a href="../calc/severance/">퇴직금</a><br>
+        <a href="../calc/unemployment/">실업급여</a><br>
+        <a href="../calc/vat/">부가세</a>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <a href="../about/">바로툴 소개</a><br>
+        <a href="../privacy/">개인정보처리방침</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© <span data-year>2026</span> 바로툴 · BaroTool</span>
+      <span>파일은 서버로 전송되지 않습니다</span>
+    </div>
+  </div>
+</footer>
+<script src="../vendor/xlsx.full.min.js"></script>
+<script src="../vendor/pdf.min.js"></script>
+<script src="../assets/config.js"></script>
+<script src="../assets/common.js"></script>
+<script src="excel-app.js"></script>
+</body>
+</html>

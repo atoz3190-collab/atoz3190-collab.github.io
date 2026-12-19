@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>유류비·출퇴근 연료비 계산기 2026 — 거리·연비·유가로 월 유류비 | 바로툴</title>
+<meta name="description" content="편도 거리, 연비, 유가, 월 운행 횟수로 출퇴근·배달 유류비를 계산합니다. 1회 유류비, 1km당 비용, 월·연 예상 유류비 확인.">
+<meta name="keywords" content="유류비 계산기, 출퇴근 기름값, 연비 계산, 배달 유류비, 1km당 유류비, 월 기름값">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://atoz3190-collab.github.io/barotool-kr/calc/fuel/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="바로툴">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="유류비 계산기 (출퇴근·배달 연료비) | 바로툴">
+<meta property="og:description" content="편도 거리, 연비, 유가, 월 운행 횟수로 출퇴근·배달 유류비를 계산합니다. 1회 유류비, 1km당 비용, 월·연 예상 유류비 확인.">
+<meta property="og:url" content="https://atoz3190-collab.github.io/barotool-kr/calc/fuel/">
+<meta property="og:image" content="https://atoz3190-collab.github.io/barotool-kr/assets/og/calc-fuel.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="유류비 계산기 (출퇴근·배달 연료비) | 바로툴">
+<meta name="twitter:description" content="편도 거리, 연비, 유가, 월 운행 횟수로 출퇴근·배달 유류비를 계산합니다. 1회 유류비, 1km당 비용, 월·연 예상 유류비 확인.">
+<meta name="twitter:image" content="https://atoz3190-collab.github.io/barotool-kr/assets/og/calc-fuel.png">
+<meta name="theme-color" content="#2B5BFF">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../assets/site.webmanifest">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "유류비 계산기 (출퇴근·배달 연료비)",
+      "url": "https://atoz3190-collab.github.io/barotool-kr/calc/fuel/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "편도 거리, 연비, 유가, 월 운행 횟수로 출퇴근·배달 유류비를 계산합니다. 1회 유류비, 1km당 비용, 월·연 예상 유류비 확인.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "바로툴",
+        "url": "https://atoz3190-collab.github.io/barotool-kr/"
+      },
+      "dateModified": "2026-12-19"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "바로툴",
+          "item": "https://atoz3190-collab.github.io/barotool-kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "계산기",
+          "item": "https://atoz3190-collab.github.io/barotool-kr/calc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "유류비 계산기 (출퇴근·배달 연료비)",
+          "item": "https://atoz3190-collab.github.io/barotool-kr/calc/fuel/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "유류비는 어떻게 계산하나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "주행거리 ÷ 연비 × 유가입니다. 예를 들어 왕복 20km, 연비 13km/L, 유가 1,650원이면 1회 약 2,538원입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "실제 연비와 차이가 나는 이유는 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "차량 표시 연비는 표준 시험 조건의 값이라 정체·급가속·에어컨·겨울철에는 실제 연비가 낮아집니다. 10~20% 정도 보수적으로 잡는 것이 좋습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "전기차 유류비도 계산할 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 연비 자리에 km/kWh를, 유가 자리에 kWh당 충전요금을 넣으면 동일하게 계산됩니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "배달할 때 건당 유류비는 얼마나 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "총 주행거리를 배달 건수로 나누면 됩니다. 배달 순수익 계산기에 유류비를 함께 넣으면 시간당 순수익까지 볼 수 있습니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="../../" aria-label="바로툴 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.2h6.1L10.4 22 19.5 10.4h-6.2L13 2Z" fill="#fff"/></svg></span>
+      바로툴 <small>무료 도구</small>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../../excel/" data-nav="excel">정산서→엑셀</a>
+      <a href="../../used/" data-nav="used">중고 판매글</a>
+      <a href="../../calc/" data-nav="calc">계산기</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="위치">
+      <ol>
+        <li><a href="../../">바로툴</a></li>
+        <li><a href="../../calc/">계산기</a></li>
+        <li aria-current="page">유류비</li>
+      </ol>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">생활 계산기</span>
+      <h1>유류비 계산기 (출퇴근·배달 연료비)</h1>
+      <p class="lead">거리·연비·유가를 넣으면 <b>1회 유류비</b>와 <b>월 예상 유류비</b>, 1km당 비용을 계산합니다.</p>
+      <div class="meta"><span class="badge badge-ok">무료</span><span class="badge badge-line">출퇴근·배달 공용</span><span class="badge badge-line">전기차도 가능</span></div>
+    </div>
+
+    <section class="calc-layout" data-calc="fuel" aria-label="유류비 계산기 (출퇴근·배달 연료비)">
+      <form class="calc-panel" novalidate autocomplete="off">
+        <div class="field-row"><div class="field"><label for="c-distance">편도 거리</label><div class="input-wrap has-suffix"><input type="number" id="c-distance" name="distance" inputmode="decimal" value="10" step="0.5" min="0"><span class="suffix">km</span></div></div><div class="field"><label for="c-trip">왕복 여부</label><select id="c-trip" name="trip"><option value="round" selected>왕복</option><option value="oneway">편도</option></select></div></div>
+        <div class="field-row"><div class="field"><label for="c-efficiency">차량 연비</label><div class="input-wrap has-suffix"><input type="number" id="c-efficiency" name="efficiency" inputmode="decimal" value="13" step="0.1" min="0.1"><span class="suffix">km/L</span></div></div><div class="field"><label for="c-fuelPrice">유가</label><div class="input-wrap has-suffix"><input type="number" id="c-fuelPrice" name="fuelPrice" inputmode="decimal" value="1650" step="10" min="0"><span class="suffix">원/L</span></div></div></div>
+        <div class="field"><label for="c-times">월 운행 횟수</label><div class="input-wrap has-suffix"><input type="number" id="c-times" name="times" inputmode="decimal" value="20" step="1" min="1" max="100"><span class="suffix">회</span></div><span class="help">출퇴근이면 한 달 근무일수(예: 20회)</span></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-lg">계산하기</button>
+          <button type="reset" class="btn btn-lg btn-ghost">초기화</button>
+        </div>
+        <p class="tool-note" style="margin-top:8px">값을 바꾸면 결과가 바로 다시 계산됩니다. 정확한 금액은 기관·상황에 따라 달라질 수 있습니다.</p>
+      </form>
+      <div class="calc-result" aria-live="polite">
+        <div class="result-top"><div class="result-label">결과</div><div class="result-main">불러오는 중…</div></div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad="calc-inline" hidden></div>
+
+    <section class="section-tight prose">
+      
+<h2>유류비 계산식</h2>
+<ul>
+<li><b>1회 주행거리</b> = 편도 거리 × 2(왕복) 또는 편도 거리</li>
+<li><b>필요 연료</b> = 1회 주행거리 ÷ 연비 · <b>1회 유류비</b> = 필요 연료 × 유가</li>
+<li><b>1km당 유류비</b> = 유가 ÷ 연비 · <b>월 유류비</b> = 1회 유류비 × 월 운행 횟수</li>
+</ul>
+<div class="callout"><span aria-hidden="true">💡</span><div><b>전기차라면:</b> ‘연비’에 km/kWh를, ‘유가’에 kWh당 충전요금(원)을 넣으면 같은 방식으로 계산됩니다.</div></div>
+<p>실제 연비는 계절·운전습관·정체·적재량에 따라 달라집니다. 특히 겨울철에는 10~20%까지 떨어질 수 있으니 여유 있게 잡으세요.</p>
+
+    </section>
+
+    <section class="section-tight">
+      <div class="section-head"><h2>자주 묻는 질문</h2></div>
+      <div class="faq">
+<details><summary>유류비는 어떻게 계산하나요?</summary><div class="a">주행거리 ÷ 연비 × 유가입니다. 예를 들어 왕복 20km, 연비 13km/L, 유가 1,650원이면 1회 약 2,538원입니다.</div></details>
+<details><summary>실제 연비와 차이가 나는 이유는 무엇인가요?</summary><div class="a">차량 표시 연비는 표준 시험 조건의 값이라 정체·급가속·에어컨·겨울철에는 실제 연비가 낮아집니다. 10~20% 정도 보수적으로 잡는 것이 좋습니다.</div></details>
+<details><summary>전기차 유류비도 계산할 수 있나요?</summary><div class="a">네. 연비 자리에 km/kWh를, 유가 자리에 kWh당 충전요금을 넣으면 동일하게 계산됩니다.</div></details>
+<details><summary>배달할 때 건당 유류비는 얼마나 되나요?</summary><div class="a">총 주행거리를 배달 건수로 나누면 됩니다. 배달 순수익 계산기에 유류비를 함께 넣으면 시간당 순수익까지 볼 수 있습니다.</div></details>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad="calc-bottom" hidden></div>
+
+    <section class="section-tight">
+      <div class="section-head"><h2>함께 쓰면 좋은 계산기</h2></div>
+      <div class="related-grid">
+<a class="calc-card" href="../delivery-net/" data-cat="tax" data-name="배달 수수료·순수익 계산기 수수료·3.3%·유류비 떼고 시간당 순수익 배달 수수료 계산기, 배달 순수익, 배달 시간당 수익, 배민커넥트 3.3%, 배달앱 수수료, 배달 유류비"><span class="cat">세금·신고</span><span class="name">배달 수수료·순수익</span><span class="desc">수수료·3.3%·유류비 떼고 시간당 순수익</span><span class="go">계산하기 →</span></a>
+<a class="calc-card" href="../freelance-33/" data-cat="tax" data-name="3.3% 프리랜서 실수령·실질 시급 계산기 원천징수 후 실수령·시간당 수익 3.3% 계산기, 프리랜서 실수령액, 프리랜서 시급, 원천징수 3.3, 실질 시급 계산, 사업소득 3.3%"><span class="cat">세금·신고</span><span class="name">3.3% 프리랜서 실질 시급</span><span class="desc">원천징수 후 실수령·시간당 수익</span><span class="go">계산하기 →</span></a>
+<a class="calc-card" href="../unit/" data-cat="life" data-name="평수·단위 변환기 평↔㎡, 돈↔g, 인치↔cm, ℃↔℉ 평수 계산기, 평 ㎡ 변환, 제곱미터 평, 84㎡ 평수, 단위 변환기, 돈 g 변환, 인치 cm, 화씨 섭씨"><span class="cat">생활</span><span class="name">평수·단위 변환기</span><span class="desc">평↔㎡, 돈↔g, 인치↔cm, ℃↔℉</span><span class="go">계산하기 →</span></a>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="pro-card" style="background:linear-gradient(135deg,#EEF3FF,#E6EEFF);border-color:#C9D8FF">
+        <div>
+          <h3>다른 무료 도구도 바로 써 보세요</h3>
+          <p style="color:var(--ink-2)">정산서·거래내역을 엑셀로 바꾸는 <b>엑셀 변환기</b>, 중고 물품의 시세와 판매글을 만드는 <b>판매글 생성기</b>도 무료입니다.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-outline" href="../../excel/">정산서→엑셀</a>
+          <a class="btn" href="../../used/">중고 판매글</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../../">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.2h6.1L10.4 22 19.5 10.4h-6.2L13 2Z" fill="#fff"/></svg></span>
+          바로툴
+        </a>
+        <p class="tag">설치 없이 브라우저에서 바로 쓰는 무료 도구 모음. 모든 변환·계산은 내 기기 안에서 처리됩니다.</p>
+      </div>
+      <div>
+        <h4>도구</h4>
+        <a href="../../excel/">정산서→엑셀 변환기</a><br>
+        <a href="../../used/">중고 시세·판매글</a><br>
+        <a href="../../calc/">계산기 전체</a>
+      </div>
+      <div>
+        <h4>인기 계산기</h4>
+        <a href="../../calc/salary/">연봉 실수령액</a><br>
+        <a href="../../calc/severance/">퇴직금</a><br>
+        <a href="../../calc/unemployment/">실업급여</a><br>
+        <a href="../../calc/vat/">부가세</a>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <a href="../../about/">바로툴 소개</a><br>
+        <a href="../../privacy/">개인정보처리방침</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© <span data-year>2026</span> 바로툴 · BaroTool</span>
+      <span>파일은 서버로 전송되지 않습니다</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/config.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/calc-engine.js"></script>
+</body>
+</html>

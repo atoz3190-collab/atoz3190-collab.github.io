@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>평수·단위 변환기 — 평↔㎡, 돈↔g, 인치↔cm, ℃↔℉ | 바로툴</title>
+<meta name="description" content="평을 ㎡로, ㎡를 평으로 바로 바꾸는 면적 변환기. 길이(cm·inch·ft·m), 무게(g·kg·돈·근·lb), 온도(℃↔℉)까지 한 번에 변환합니다.">
+<meta name="keywords" content="평수 계산기, 평 ㎡ 변환, 제곱미터 평, 84㎡ 평수, 단위 변환기, 돈 g 변환, 인치 cm, 화씨 섭씨">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://atoz3190-collab.github.io/barotool-kr/calc/unit/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="바로툴">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="평수·단위 변환기 | 바로툴">
+<meta property="og:description" content="평을 ㎡로, ㎡를 평으로 바로 바꾸는 면적 변환기. 길이(cm·inch·ft·m), 무게(g·kg·돈·근·lb), 온도(℃↔℉)까지 한 번에 변환합니다.">
+<meta property="og:url" content="https://atoz3190-collab.github.io/barotool-kr/calc/unit/">
+<meta property="og:image" content="https://atoz3190-collab.github.io/barotool-kr/assets/og/calc-unit.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="평수·단위 변환기 | 바로툴">
+<meta name="twitter:description" content="평을 ㎡로, ㎡를 평으로 바로 바꾸는 면적 변환기. 길이(cm·inch·ft·m), 무게(g·kg·돈·근·lb), 온도(℃↔℉)까지 한 번에 변환합니다.">
+<meta name="twitter:image" content="https://atoz3190-collab.github.io/barotool-kr/assets/og/calc-unit.png">
+<meta name="theme-color" content="#2B5BFF">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../assets/site.webmanifest">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "평수·단위 변환기",
+      "url": "https://atoz3190-collab.github.io/barotool-kr/calc/unit/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "평을 ㎡로, ㎡를 평으로 바로 바꾸는 면적 변환기. 길이(cm·inch·ft·m), 무게(g·kg·돈·근·lb), 온도(℃↔℉)까지 한 번에 변환합니다.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "바로툴",
+        "url": "https://atoz3190-collab.github.io/barotool-kr/"
+      },
+      "dateModified": "2026-12-19"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "바로툴",
+          "item": "https://atoz3190-collab.github.io/barotool-kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "계산기",
+          "item": "https://atoz3190-collab.github.io/barotool-kr/calc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "평수·단위 변환기",
+          "item": "https://atoz3190-collab.github.io/barotool-kr/calc/unit/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "1평은 몇 ㎡인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1평은 정확히 3.305785㎡(400/121㎡)입니다. 반대로 1㎡는 약 0.3025평입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "84㎡는 몇 평인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "84㎡ ÷ 3.305785 ≈ 25.41평입니다. 아파트 ‘34평형’은 보통 공급면적 기준이고 전용면적은 그보다 작습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "1돈은 몇 g인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1돈은 3.75g입니다. 1냥은 10돈(37.5g), 시장에서 쓰는 1근은 600g입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "화씨 100℉는 섭씨 몇 도인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "(100 − 32) × 5/9 ≈ 37.78℃입니다. 체온 36.5℃는 97.7℉입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="../../" aria-label="바로툴 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.2h6.1L10.4 22 19.5 10.4h-6.2L13 2Z" fill="#fff"/></svg></span>
+      바로툴 <small>무료 도구</small>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../../excel/" data-nav="excel">정산서→엑셀</a>
+      <a href="../../used/" data-nav="used">중고 판매글</a>
+      <a href="../../calc/" data-nav="calc">계산기</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="위치">
+      <ol>
+        <li><a href="../../">바로툴</a></li>
+        <li><a href="../../calc/">계산기</a></li>
+        <li aria-current="page">평수·단위 변환기</li>
+      </ol>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">생활 계산기</span>
+      <h1>평수·단위 변환기</h1>
+      <p class="lead">평 ↔ ㎡, 인치 ↔ cm, 돈 ↔ g, ℃ ↔ ℉까지 — 일상에서 자주 쓰는 단위를 한 번에 바꿉니다.</p>
+      <div class="meta"><span class="badge badge-ok">무료</span><span class="badge badge-line">면적·길이·무게·온도</span><span class="badge badge-line">즉시 변환</span></div>
+    </div>
+
+    <section class="calc-layout" data-calc="unit" data-unit="1" aria-label="평수·단위 변환기">
+      <form class="calc-panel" novalidate autocomplete="off">
+        <div class="field"><label for="c-cat">종류</label><select id="c-cat" name="cat"><option value="area" selected>면적 (평·㎡·ft²)</option><option value="length">길이 (mm·cm·m·inch·ft)</option><option value="weight">무게 (g·kg·돈·근·lb)</option><option value="temp">온도 (℃·℉)</option></select></div>
+        <div class="field"><label for="c-value">값</label><input type="number" id="c-value" name="value" inputmode="decimal" value="25" step="any"></div>
+        <div class="field-row"><div class="field"><label for="c-fromUnit">변환 전 단위</label><select id="c-fromUnit" name="fromUnit"><option value="pyeong" selected>평</option><option value="m2">제곱미터(㎡)</option><option value="ft2">제곱피트(ft²)</option><option value="pyeong_b">평방자(坪)</option></select></div><div class="field"><label for="c-toUnit">변환 후 단위</label><select id="c-toUnit" name="toUnit"><option value="pyeong">평</option><option value="m2" selected>제곱미터(㎡)</option><option value="ft2">제곱피트(ft²)</option><option value="pyeong_b">평방자(坪)</option></select></div></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-lg">계산하기</button>
+          <button type="reset" class="btn btn-lg btn-ghost">초기화</button>
+        </div>
+        <p class="tool-note" style="margin-top:8px">값을 바꾸면 결과가 바로 다시 계산됩니다. 정확한 금액은 기관·상황에 따라 달라질 수 있습니다.</p>
+      </form>
+      <div class="calc-result" aria-live="polite">
+        <div class="result-top"><div class="result-label">결과</div><div class="result-main">불러오는 중…</div></div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad="calc-inline" hidden></div>
+
+    <section class="section-tight prose">
+      
+<h2>자주 쓰는 단위 기준</h2>
+<div class="table-scroll">
+<table class="data" style="min-width:480px">
+<thead><tr><th>구분</th><th>기준</th></tr></thead>
+<tbody>
+<tr><td>면적</td><td>1평 = 3.305785㎡ (정확히 400/121㎡) · 1㎡ = 0.3025평 · 1평방피트(ft²) = 0.09290304㎡</td></tr>
+<tr><td>길이</td><td>1인치 = 2.54cm · 1피트 = 30.48cm · 1야드 = 91.44cm · 1자 = 30.303cm</td></tr>
+<tr><td>무게</td><td>1돈 = 3.75g · 1냥 = 37.5g · 1근 = 600g · 1파운드 = 453.59237g · 1온스 = 28.3495g</td></tr>
+<tr><td>온도</td><td>℉ = ℃ × 9/5 + 32</td></tr>
+</tbody>
+</table>
+</div>
+<h3>평수 빠른 변환</h3>
+<ul>
+<li>84㎡ ≈ 25.4평 (국민주택 기본형)</li>
+<li>59㎡ ≈ 17.8평 · 102㎡ ≈ 30.9평 · 25평 ≈ 82.6㎡ · 30평 ≈ 99.2㎡</li>
+</ul>
+<div class="callout"><span aria-hidden="true">💡</span><div><b>부동산에서 ‘평’은 면적 단위</b>이며, 아파트는 전용면적·공급면적·계약면적을 구분해 확인하세요. 무게의 ‘근’은 전통 시장 기준 600g(고기 등)이고, 금의 ‘돈’은 3.75g입니다.</div></div>
+
+    </section>
+
+    <section class="section-tight">
+      <div class="section-head"><h2>자주 묻는 질문</h2></div>
+      <div class="faq">
+<details><summary>1평은 몇 ㎡인가요?</summary><div class="a">1평은 정확히 3.305785㎡(400/121㎡)입니다. 반대로 1㎡는 약 0.3025평입니다.</div></details>
+<details><summary>84㎡는 몇 평인가요?</summary><div class="a">84㎡ ÷ 3.305785 ≈ 25.41평입니다. 아파트 ‘34평형’은 보통 공급면적 기준이고 전용면적은 그보다 작습니다.</div></details>
+<details><summary>1돈은 몇 g인가요?</summary><div class="a">1돈은 3.75g입니다. 1냥은 10돈(37.5g), 시장에서 쓰는 1근은 600g입니다.</div></details>
+<details><summary>화씨 100℉는 섭씨 몇 도인가요?</summary><div class="a">(100 − 32) × 5/9 ≈ 37.78℃입니다. 체온 36.5℃는 97.7℉입니다.</div></details>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad="calc-bottom" hidden></div>
+
+    <section class="section-tight">
+      <div class="section-head"><h2>함께 쓰면 좋은 계산기</h2></div>
+      <div class="related-grid">
+<a class="calc-card" href="../acquisition/" data-cat="estate" data-name="주택 취득세 계산기 1~3%·지방교육세·농특세·다주택 중과 취득세 계산기, 2026 취득세율, 주택 취득세, 6억 9억 취득세, 지방교육세, 농어촌특별세, 다주택 취득세"><span class="cat">부동산·금융</span><span class="name">취득세</span><span class="desc">1~3%·지방교육세·농특세·다주택 중과</span><span class="go">계산하기 →</span></a>
+<a class="calc-card" href="../brokerage/" data-cat="estate" data-name="부동산 중개수수료 계산기 매매·전세·월세 법정 상한요율 중개수수료 계산기, 부동산 수수료, 매매 중개수수료, 전세 중개수수료, 월세 중개수수료, 법정 상한요율"><span class="cat">부동산·금융</span><span class="name">부동산 중개수수료</span><span class="desc">매매·전세·월세 법정 상한요율</span><span class="go">계산하기 →</span></a>
+<a class="calc-card" href="../fuel/" data-cat="life" data-name="유류비 계산기 (출퇴근·배달 연료비) 거리·연비·유가로 월 유류비 유류비 계산기, 출퇴근 기름값, 연비 계산, 배달 유류비, 1km당 유류비, 월 기름값"><span class="cat">생활</span><span class="name">유류비</span><span class="desc">거리·연비·유가로 월 유류비</span><span class="go">계산하기 →</span></a>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="pro-card" style="background:linear-gradient(135deg,#EEF3FF,#E6EEFF);border-color:#C9D8FF">
+        <div>
+          <h3>다른 무료 도구도 바로 써 보세요</h3>
+          <p style="color:var(--ink-2)">정산서·거래내역을 엑셀로 바꾸는 <b>엑셀 변환기</b>, 중고 물품의 시세와 판매글을 만드는 <b>판매글 생성기</b>도 무료입니다.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-outline" href="../../excel/">정산서→엑셀</a>
+          <a class="btn" href="../../used/">중고 판매글</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../../">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.2h6.1L10.4 22 19.5 10.4h-6.2L13 2Z" fill="#fff"/></svg></span>
+          바로툴
+        </a>
+        <p class="tag">설치 없이 브라우저에서 바로 쓰는 무료 도구 모음. 모든 변환·계산은 내 기기 안에서 처리됩니다.</p>
+      </div>
+      <div>
+        <h4>도구</h4>
+        <a href="../../excel/">정산서→엑셀 변환기</a><br>
+        <a href="../../used/">중고 시세·판매글</a><br>
+        <a href="../../calc/">계산기 전체</a>
+      </div>
+      <div>
+        <h4>인기 계산기</h4>
+        <a href="../../calc/salary/">연봉 실수령액</a><br>
+        <a href="../../calc/severance/">퇴직금</a><br>
+        <a href="../../calc/unemployment/">실업급여</a><br>
+        <a href="../../calc/vat/">부가세</a>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <a href="../../about/">바로툴 소개</a><br>
+        <a href="../../privacy/">개인정보처리방침</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© <span data-year>2026</span> 바로툴 · BaroTool</span>
+      <span>파일은 서버로 전송되지 않습니다</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/config.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/calc-engine.js"></script>
+</body>
+</html>

@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>연차수당 계산기 2026 — 미사용 연차 1일 통상임금으로 계산 | 바로툴</title>
+<meta name="description" content="월급과 미사용 연차일수를 넣으면 1일 통상임금과 연차수당(세전)을 계산합니다. 월 환산 209시간 기준, 퇴직 시 미사용 연차 정산 참고.">
+<meta name="keywords" content="연차수당 계산기, 미사용 연차수당, 연차수당 계산, 통상임금 계산, 퇴직 연차수당">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://atoz3190-collab.github.io/barotool-kr/calc/annual-leave/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="바로툴">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="연차수당 계산기 | 바로툴">
+<meta property="og:description" content="월급과 미사용 연차일수를 넣으면 1일 통상임금과 연차수당(세전)을 계산합니다. 월 환산 209시간 기준, 퇴직 시 미사용 연차 정산 참고.">
+<meta property="og:url" content="https://atoz3190-collab.github.io/barotool-kr/calc/annual-leave/">
+<meta property="og:image" content="https://atoz3190-collab.github.io/barotool-kr/assets/og/calc-annual-leave.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="연차수당 계산기 | 바로툴">
+<meta name="twitter:description" content="월급과 미사용 연차일수를 넣으면 1일 통상임금과 연차수당(세전)을 계산합니다. 월 환산 209시간 기준, 퇴직 시 미사용 연차 정산 참고.">
+<meta name="twitter:image" content="https://atoz3190-collab.github.io/barotool-kr/assets/og/calc-annual-leave.png">
+<meta name="theme-color" content="#2B5BFF">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="manifest" href="../../assets/site.webmanifest">
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "연차수당 계산기",
+      "url": "https://atoz3190-collab.github.io/barotool-kr/calc/annual-leave/",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Any (웹 브라우저)",
+      "inLanguage": "ko-KR",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "KRW"
+      },
+      "description": "월급과 미사용 연차일수를 넣으면 1일 통상임금과 연차수당(세전)을 계산합니다. 월 환산 209시간 기준, 퇴직 시 미사용 연차 정산 참고.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "바로툴",
+        "url": "https://atoz3190-collab.github.io/barotool-kr/"
+      },
+      "dateModified": "2026-12-19"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "바로툴",
+          "item": "https://atoz3190-collab.github.io/barotool-kr/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "계산기",
+          "item": "https://atoz3190-collab.github.io/barotool-kr/calc/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "연차수당 계산기",
+          "item": "https://atoz3190-collab.github.io/barotool-kr/calc/annual-leave/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "연차수당 계산 공식은 무엇인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "연차수당 = 1일 통상임금 × 미사용 연차일수입니다. 월급제·주 40시간 근무면 1일 통상임금 = 월 급여 ÷ 209시간 × 8시간입니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "월급 300만 원이면 연차수당은 얼마인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "1일 통상임금이 약 114,832원이고, 미사용 연차 5일이면 약 57만 4천 원(세전)입니다. 계산기에 미사용 일수를 넣어 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "퇴직하면 미사용 연차수당을 받을 수 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "네. 근로기준법상 연차유급휴가를 사용하지 못하고 퇴직하면 미사용 연차수당을 퇴직금과 별도로 지급해야 합니다(5인 이상 사업장)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "5인 미만 사업장도 연차수당이 있나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "5인 미만 사업장은 근로기준법상 연차유급휴가 조항이 적용되지 않아 연차수당 지급 의무가 일반적으로 없습니다. 다만 근로계약·취업규칙에 정한 경우에는 따릅니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container inner">
+    <a class="brand" href="../../" aria-label="바로툴 홈">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.2h6.1L10.4 22 19.5 10.4h-6.2L13 2Z" fill="#fff"/></svg></span>
+      바로툴 <small>무료 도구</small>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="../../excel/" data-nav="excel">정산서→엑셀</a>
+      <a href="../../used/" data-nav="used">중고 판매글</a>
+      <a href="../../calc/" data-nav="calc">계산기</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <nav class="breadcrumb" aria-label="위치">
+      <ol>
+        <li><a href="../../">바로툴</a></li>
+        <li><a href="../../calc/">계산기</a></li>
+        <li aria-current="page">연차수당</li>
+      </ol>
+    </nav>
+
+    <div class="page-head">
+      <span class="eyebrow">급여·노동 계산기</span>
+      <h1>연차수당 계산기</h1>
+      <p class="lead">월 급여와 남은 연차일수를 넣으면 <b>1일 통상임금 × 미사용 일수</b>로 연차수당을 계산합니다.</p>
+      <div class="meta"><span class="badge badge-ok">무료</span><span class="badge badge-line">월 환산 209시간 기준</span><span class="badge badge-line">퇴직 정산 참고</span></div>
+    </div>
+
+    <section class="calc-layout" data-calc="annual-leave" aria-label="연차수당 계산기">
+      <form class="calc-panel" novalidate autocomplete="off">
+        <div class="field"><label for="c-monthly">월 급여 (통상임금 기준, 세전)</label><div class="input-wrap has-suffix"><input type="number" id="c-monthly" name="monthly" inputmode="decimal" value="3000000" step="100000" min="0"><span class="suffix">원</span></div></div>
+        <div class="field-row"><div class="field"><label for="c-unused">미사용 연차일수</label><div class="input-wrap has-suffix"><input type="number" id="c-unused" name="unused" inputmode="decimal" value="5" step="0.5" min="0" max="60"><span class="suffix">일</span></div></div><div class="field"><label for="c-dailyHours">1일 소정근로시간</label><select id="c-dailyHours" name="dailyHours"><option value="8" selected>8시간</option><option value="7">7시간</option><option value="6">6시간</option><option value="5">5시간</option><option value="4">4시간</option></select></div></div>
+        <div class="form-actions">
+          <button type="submit" class="btn btn-lg">계산하기</button>
+          <button type="reset" class="btn btn-lg btn-ghost">초기화</button>
+        </div>
+        <p class="tool-note" style="margin-top:8px">값을 바꾸면 결과가 바로 다시 계산됩니다. 정확한 금액은 기관·상황에 따라 달라질 수 있습니다.</p>
+      </form>
+      <div class="calc-result" aria-live="polite">
+        <div class="result-top"><div class="result-label">결과</div><div class="result-main">불러오는 중…</div></div>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad="calc-inline" hidden></div>
+
+    <section class="section-tight prose">
+      
+<h2>연차수당 계산 방법</h2>
+<ul>
+<li><b>1일 통상임금</b> = 월 통상임금 ÷ 209시간 × 1일 소정근로시간(8시간)</li>
+<li><b>연차수당</b> = 1일 통상임금 × 미사용 연차일수</li>
+<li>월급제·주 40시간 근무 기준의 월 환산 시간은 209시간(주 40시간 + 주휴 8시간)입니다.</li>
+</ul>
+<div class="callout"><span aria-hidden="true">💡</span><div><b>참고:</b> 연차수당은 근로자가 연차를 사용하지 못한 데 대한 보상입니다. 퇴직할 때 남은 연차수당은 퇴직금과 별도로 지급해야 하며, 회사는 연차 사용을 서면으로 촉진해 소멸시킬 수 있으므로 연차 사용 촉진 절차가 있었다면 지급 의무가 달라질 수 있습니다.</div></div>
+<h3>주의할 점</h3>
+<ul>
+<li>통상임금에 어떤 수당이 포함되는지는 회사 규정과 판례에 따라 다릅니다.</li>
+<li>5인 미만 사업장은 근로기준법상 연차유급휴가 규정 적용이 다릅니다.</li>
+<li>세전 금액이며, 소득세·4대보험료가 공제됩니다.</li>
+</ul>
+
+    </section>
+
+    <section class="section-tight">
+      <div class="section-head"><h2>자주 묻는 질문</h2></div>
+      <div class="faq">
+<details><summary>연차수당 계산 공식은 무엇인가요?</summary><div class="a">연차수당 = 1일 통상임금 × 미사용 연차일수입니다. 월급제·주 40시간 근무면 1일 통상임금 = 월 급여 ÷ 209시간 × 8시간입니다.</div></details>
+<details><summary>월급 300만 원이면 연차수당은 얼마인가요?</summary><div class="a">1일 통상임금이 약 114,832원이고, 미사용 연차 5일이면 약 57만 4천 원(세전)입니다. 계산기에 미사용 일수를 넣어 확인하세요.</div></details>
+<details><summary>퇴직하면 미사용 연차수당을 받을 수 있나요?</summary><div class="a">네. 근로기준법상 연차유급휴가를 사용하지 못하고 퇴직하면 미사용 연차수당을 퇴직금과 별도로 지급해야 합니다(5인 이상 사업장).</div></details>
+<details><summary>5인 미만 사업장도 연차수당이 있나요?</summary><div class="a">5인 미만 사업장은 근로기준법상 연차유급휴가 조항이 적용되지 않아 연차수당 지급 의무가 일반적으로 없습니다. 다만 근로계약·취업규칙에 정한 경우에는 따릅니다.</div></details>
+      </div>
+    </section>
+
+    <div class="ad-slot" data-ad="calc-bottom" hidden></div>
+
+    <section class="section-tight">
+      <div class="section-head"><h2>함께 쓰면 좋은 계산기</h2></div>
+      <div class="related-grid">
+<a class="calc-card" href="../weekly-allowance/" data-cat="pay" data-name="주휴수당 계산기 주 15시간 이상 주휴수당·월 환산 주휴수당 계산기, 주휴수당 계산, 알바 주휴수당, 주휴시간, 2026 주휴수당"><span class="cat">급여·노동</span><span class="name">주휴수당</span><span class="desc">주 15시간 이상 주휴수당·월 환산</span><span class="go">계산하기 →</span></a>
+<a class="calc-card" href="../hourly/" data-cat="pay" data-name="시급 → 월급·연봉 계산기 (주휴수당 포함) 주휴수당 포함 월급·연봉 환산 시급 월급 계산기, 시급 연봉 환산, 주휴수당 포함 월급, 2026 최저임금 10320, 알바 월급 계산"><span class="cat">급여·노동</span><span class="name">시급→월급·연봉</span><span class="desc">주휴수당 포함 월급·연봉 환산</span><span class="go">계산하기 →</span></a>
+<a class="calc-card" href="../severance/" data-cat="pay" data-name="퇴직금 계산기 3개월 평균임금으로 퇴직금 계산 퇴직금 계산기, 퇴직금 계산, 1일 평균임금, 퇴직금 공식, 3개월 평균임금"><span class="cat">급여·노동</span><span class="name">퇴직금</span><span class="desc">3개월 평균임금으로 퇴직금 계산</span><span class="go">계산하기 →</span></a>
+      </div>
+    </section>
+
+    <section class="section-tight">
+      <div class="pro-card" style="background:linear-gradient(135deg,#EEF3FF,#E6EEFF);border-color:#C9D8FF">
+        <div>
+          <h3>다른 무료 도구도 바로 써 보세요</h3>
+          <p style="color:var(--ink-2)">정산서·거래내역을 엑셀로 바꾸는 <b>엑셀 변환기</b>, 중고 물품의 시세와 판매글을 만드는 <b>판매글 생성기</b>도 무료입니다.</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn btn-outline" href="../../excel/">정산서→엑셀</a>
+          <a class="btn" href="../../used/">중고 판매글</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="brand" href="../../">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.2h6.1L10.4 22 19.5 10.4h-6.2L13 2Z" fill="#fff"/></svg></span>
+          바로툴
+        </a>
+        <p class="tag">설치 없이 브라우저에서 바로 쓰는 무료 도구 모음. 모든 변환·계산은 내 기기 안에서 처리됩니다.</p>
+      </div>
+      <div>
+        <h4>도구</h4>
+        <a href="../../excel/">정산서→엑셀 변환기</a><br>
+        <a href="../../used/">중고 시세·판매글</a><br>
+        <a href="../../calc/">계산기 전체</a>
+      </div>
+      <div>
+        <h4>인기 계산기</h4>
+        <a href="../../calc/salary/">연봉 실수령액</a><br>
+        <a href="../../calc/severance/">퇴직금</a><br>
+        <a href="../../calc/unemployment/">실업급여</a><br>
+        <a href="../../calc/vat/">부가세</a>
+      </div>
+      <div>
+        <h4>안내</h4>
+        <a href="../../about/">바로툴 소개</a><br>
+        <a href="../../privacy/">개인정보처리방침</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© <span data-year>2026</span> 바로툴 · BaroTool</span>
+      <span>파일은 서버로 전송되지 않습니다</span>
+    </div>
+  </div>
+</footer>
+<script src="../../assets/config.js"></script>
+<script src="../../assets/common.js"></script>
+<script src="../../assets/calc-engine.js"></script>
+</body>
+</html>
