@@ -4,7 +4,7 @@ import os, json, html
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = "https://atoz3190-collab.github.io/barotool-kr"
-TODAY = "2026-12-19"
+TODAY = "2026-12-21"
 
 CATS = {
     "pay": "급여·노동",
@@ -74,7 +74,7 @@ CALCS = []
 CALCS.append({
     "slug": "salary", "cat": "pay", "short": "2026 연봉 실수령액", "card_desc": "4대보험·소득세 떼고 월 실수령액",
     "h1": "2026 연봉 실수령액 계산기",
-    "title": "2026 연봉 실수령액 계산기 — 월 실수령액·4대보험·소득세 (간이) | 바로툴",
+    "title": "2026 연봉 실수령액 계산기 — 월 실수령액·4대보험·소득세 (간이) | 바로툴 BaroTool",
     "desc": "2026년 4대보험 요율(국민연금 4.75%, 건강보험 7.19%, 고용보험 0.9%)과 소득세를 반영해 연봉별 월 실수령액을 계산합니다. 비과세·부양가족 수 입력, 공제 내역 표시.",
     "keywords": "연봉 실수령액 계산기, 2026 연봉 실수령액, 월급 실수령액, 4대보험 계산, 연봉 3000 실수령액, 소득세 계산",
     "lead": "연봉과 비과세·부양가족 수만 넣으면 2026년 기준 <b>4대보험료와 소득세</b>를 떼고 매달 손에 들어오는 <b>월 실수령액</b>을 계산합니다.",
@@ -128,7 +128,7 @@ CALCS.append({
 CALCS.append({
     "slug": "hourly", "cat": "pay", "short": "시급→월급·연봉", "card_desc": "주휴수당 포함 월급·연봉 환산",
     "h1": "시급 → 월급·연봉 계산기 (주휴수당 포함)",
-    "title": "시급→월급·연봉 계산기 2026 — 주휴수당 포함 월급 환산 | 바로툴",
+    "title": "시급→월급·연봉 계산기 2026 — 주휴수당 포함 월급 환산 | 바로툴 BaroTool",
     "desc": "시급과 주 근무시간을 넣으면 주휴수당을 포함한 월급·연봉과 월 환산 시간(209시간 등)을 계산합니다. 2026년 최저임금 10,320원 충족 여부도 바로 확인.",
     "keywords": "시급 월급 계산기, 시급 연봉 환산, 주휴수당 포함 월급, 2026 최저임금 10320, 알바 월급 계산",
     "lead": "알바 시급과 주 근무시간을 입력하면 <b>주휴수당을 포함한 월급·연봉</b>으로 환산하고, 2026년 최저임금(10,320원) 이상인지도 알려 드립니다.",
@@ -171,7 +171,7 @@ CALCS.append({
 CALCS.append({
     "slug": "weekly-allowance", "cat": "pay", "short": "주휴수당", "card_desc": "주 15시간 이상 주휴수당·월 환산",
     "h1": "주휴수당 계산기",
-    "title": "주휴수당 계산기 2026 — 주 15시간 이상 주휴수당·월 환산 | 바로툴",
+    "title": "주휴수당 계산기 2026 — 주 15시간 이상 주휴수당·월 환산 | 바로툴 BaroTool",
     "desc": "시급과 주 근무시간으로 주휴수당(주·월)을 계산합니다. 주 15시간 미만 제외, 주휴시간 계산식, 2026년 최저임금 10,320원 기준 포함.",
     "keywords": "주휴수당 계산기, 주휴수당 계산, 알바 주휴수당, 주휴시간, 2026 주휴수당",
     "lead": "시급과 주 근무시간을 넣으면 이번 주 <b>주휴수당</b>과 한 달 환산 금액을 계산합니다. 주 15시간 미만이면 대상이 아닙니다.",
@@ -214,7 +214,7 @@ CALCS.append({
 CALCS.append({
     "slug": "severance", "cat": "pay", "short": "퇴직금", "card_desc": "3개월 평균임금으로 퇴직금 계산",
     "h1": "퇴직금 계산기",
-    "title": "퇴직금 계산기 2026 — 1일 평균임금·재직일수로 바로 계산 | 바로툴",
+    "title": "퇴직금 계산기 2026 — 1일 평균임금·재직일수로 바로 계산 | 바로툴 BaroTool",
     "desc": "입사일·퇴사일과 최근 3개월 급여로 2026년 기준 퇴직금을 계산합니다. 1일 평균임금, 근속연수, 재직일수, 지급 대상 여부(1년 이상·주 15시간 이상) 확인.",
     "keywords": "퇴직금 계산기, 퇴직금 계산, 1일 평균임금, 퇴직금 공식, 3개월 평균임금",
     "lead": "입사일·퇴사일과 최근 3개월 급여 총액을 넣으면 <b>1일 평균임금 × 30일 × 근속연수</b>로 퇴직금을 계산합니다.",
@@ -257,7 +257,7 @@ CALCS.append({
 CALCS.append({
     "slug": "unemployment", "cat": "pay", "short": "실업급여", "card_desc": "2026 상한 68,100원·하한 66,048원",
     "h1": "실업급여(구직급여) 계산기",
-    "title": "실업급여 계산기 2026 — 구직급여 1일 상한 68,100·하한 66,048 | 바로툴",
+    "title": "실업급여 계산기 2026 — 구직급여 1일 상한 68,100·하한 66,048 | 바로툴 BaroTool",
     "desc": "2026년 실업급여(구직급여)를 계산합니다. 퇴직 전 월급·나이·고용보험 가입기간으로 1일 구직급여(상한 68,100원·하한 66,048원)와 소정급여일수(120~270일), 총 수급액 확인.",
     "keywords": "실업급여 계산기, 2026 실업급여, 구직급여 계산, 실업급여 68100, 소정급여일수, 실업급여 얼마",
     "lead": "퇴직 전 월급과 나이, 고용보험 가입기간을 넣으면 2026년 기준 <b>1일 구직급여</b>와 <b>받는 기간(120~270일)</b>, 총 예상 수급액을 계산합니다.",
@@ -304,7 +304,7 @@ CALCS.append({
 CALCS.append({
     "slug": "annual-leave", "cat": "pay", "short": "연차수당", "card_desc": "미사용 연차 1일 통상임금으로 계산",
     "h1": "연차수당 계산기",
-    "title": "연차수당 계산기 2026 — 미사용 연차 1일 통상임금으로 계산 | 바로툴",
+    "title": "연차수당 계산기 2026 — 미사용 연차 1일 통상임금으로 계산 | 바로툴 BaroTool",
     "desc": "월급과 미사용 연차일수를 넣으면 1일 통상임금과 연차수당(세전)을 계산합니다. 월 환산 209시간 기준, 퇴직 시 미사용 연차 정산 참고.",
     "keywords": "연차수당 계산기, 미사용 연차수당, 연차수당 계산, 통상임금 계산, 퇴직 연차수당",
     "lead": "월 급여와 남은 연차일수를 넣으면 <b>1일 통상임금 × 미사용 일수</b>로 연차수당을 계산합니다.",
@@ -342,7 +342,7 @@ CALCS.append({
 CALCS.append({
     "slug": "freelance-33", "cat": "tax", "short": "3.3% 프리랜서 실질 시급", "card_desc": "원천징수 후 실수령·시간당 수익",
     "h1": "3.3% 프리랜서 실수령·실질 시급 계산기",
-    "title": "3.3% 프리랜서 실수령·실질 시급 계산기 2026 | 바로툴",
+    "title": "3.3% 프리랜서 실수령·실질 시급 계산기 2026 | 바로툴 BaroTool",
     "desc": "프리랜서·배달 플랫폼 소득의 3.3% 원천징수 후 실수령액과 비용을 반영한 실질 시급을 계산합니다. 소득세 3%·지방소득세 0.3%, 5월 종합소득세 안내.",
     "keywords": "3.3% 계산기, 프리랜서 실수령액, 프리랜서 시급, 원천징수 3.3, 실질 시급 계산, 사업소득 3.3%",
     "lead": "세전 계약금과 투입 시간, 비용을 넣으면 <b>3.3% 원천징수 후 입금액</b>과 <b>실질 시급</b>을 계산합니다.",
@@ -376,7 +376,7 @@ CALCS.append({
 CALCS.append({
     "slug": "delivery-net", "cat": "tax", "short": "배달 수수료·순수익", "card_desc": "수수료·3.3%·유류비 떼고 시간당 순수익",
     "h1": "배달 수수료·순수익 계산기",
-    "title": "배달 수수료·순수익 계산기 2026 — 3.3%·유류비 빼고 시간당 순수익 | 바로툴",
+    "title": "배달 수수료·순수익 계산기 2026 — 3.3%·유류비 빼고 시간당 순수익 | 바로툴 BaroTool",
     "desc": "배달 정산 수입, 플랫폼 수수료율, 원천징수 3.3%, 유류비·기타 비용을 넣으면 실제 순수익과 시간당·건당 순수익을 계산합니다.",
     "keywords": "배달 수수료 계산기, 배달 순수익, 배달 시간당 수익, 배민커넥트 3.3%, 배달앱 수수료, 배달 유류비",
     "lead": "정산 수입과 수수료율, 원천징수 3.3%, 유류비·기타 비용을 넣으면 <b>내가 실제로 버는 돈</b>과 <b>시간당·건당 순수익</b>을 계산합니다.",
@@ -413,7 +413,7 @@ CALCS.append({
 CALCS.append({
     "slug": "vat", "cat": "tax", "short": "부가세", "card_desc": "공급가액·부가세·합계금액 환산",
     "h1": "부가세 계산기",
-    "title": "부가세 계산기 2026 — 공급가액·부가세·합계금액 10% 환산 | 바로툴",
+    "title": "부가세 계산기 2026 — 공급가액·부가세·합계금액 10% 환산 | 바로툴 BaroTool",
     "desc": "부가세 10%를 공급가액 또는 합계금액(부가세 포함)으로 환산합니다. 부가세 신고·납부 일정(1기 7/25, 2기 다음 해 1/25)과 간이과세자 안내 포함.",
     "keywords": "부가세 계산기, 부가세 10%, 공급가액 계산, 부가세 포함 금액, 부가세 신고 일정, 간이과세자",
     "lead": "금액을 넣으면 <b>공급가액 · 부가세(10%) · 합계금액</b>을 서로 환산하고, 부가세 신고·납부 일정을 함께 보여 드립니다.",
@@ -456,7 +456,7 @@ CALCS.append({
 CALCS.append({
     "slug": "income-tax", "cat": "tax", "short": "종합소득세 간이", "card_desc": "6~45% 세율·지방세·기납부 차감",
     "h1": "종합소득세 간이 계산기",
-    "title": "종합소득세 간이 계산기 2026 — 6~45% 세율·지방세 포함 | 바로툴",
+    "title": "종합소득세 간이 계산기 2026 — 6~45% 세율·지방세 포함 | 바로툴 BaroTool",
     "desc": "연 수입·필요경비·소득공제를 넣으면 2026년 귀속 종합소득세(6~45% 누진세율, 지방소득세 10%)와 기납부 세액 차감 후 추가 납부·환급액을 간이 계산합니다.",
     "keywords": "종합소득세 계산기, 종합소득세 세율, 종합소득세 간이계산, 5월 종합소득세, 사업소득 세금, 프리랜서 종합소득세",
     "lead": "연 매출과 필요경비를 넣으면 2026년 종합소득세 세율(6~45%)로 <b>총 납부세액</b>과 3.3% 원천징수와 비교한 <b>추가 납부·환급액</b>을 계산합니다.",
@@ -502,7 +502,7 @@ CALCS.append({
 CALCS.append({
     "slug": "loan", "cat": "estate", "short": "대출 이자", "card_desc": "원리금균등·원금균등·만기일시",
     "h1": "대출 이자 계산기",
-    "title": "대출 이자 계산기 — 원리금균등·원금균등·만기일시 (2026) | 바로툴",
+    "title": "대출 이자 계산기 — 원리금균등·원금균등·만기일시 (2026) | 바로툴 BaroTool",
     "desc": "대출 원금·연 이자율·기간으로 원리금균등·원금균등·만기일시 상환의 월 상환액과 총 이자를 계산합니다. 연간 상환 스케줄 표 포함.",
     "keywords": "대출 이자 계산기, 원리금균등 계산, 원금균등 계산, 만기일시, 대출 상환 계산, 총 이자",
     "lead": "대출 원금과 이자율, 기간을 넣으면 <b>월 상환액과 총 이자</b>를 계산합니다. 원리금균등·원금균등·만기일시 방식을 비교해 보세요.",
@@ -540,7 +540,7 @@ CALCS.append({
 CALCS.append({
     "slug": "brokerage", "cat": "estate", "short": "부동산 중개수수료", "card_desc": "매매·전세·월세 법정 상한요율",
     "h1": "부동산 중개수수료 계산기",
-    "title": "부동산 중개수수료 계산기 2026 — 매매·전세·월세 법정 상한요율 | 바로툴",
+    "title": "부동산 중개수수료 계산기 2026 — 매매·전세·월세 법정 상한요율 | 바로툴 BaroTool",
     "desc": "매매·전세·월세 거래금액으로 주택 중개수수료 법정 상한요율(0.3~0.7%)과 한도액, 부가세 포함 금액을 계산합니다. 2026년 현행 요율표 포함.",
     "keywords": "중개수수료 계산기, 부동산 수수료, 매매 중개수수료, 전세 중개수수료, 월세 중개수수료, 법정 상한요율",
     "lead": "매매·전세·월세 거래금액을 넣으면 <b>법정 상한 중개보수</b>와 부가세 포함 금액을 계산합니다.",
@@ -588,7 +588,7 @@ CALCS.append({
 CALCS.append({
     "slug": "capital-gains", "cat": "estate", "short": "양도소득세 간이", "card_desc": "1세대 1주택 비과세·장특공제·기본세율",
     "h1": "양도소득세 간이 계산기",
-    "title": "양도소득세 간이 계산기 2026 — 1세대 1주택 비과세·장기보유특별공제 | 바로툴",
+    "title": "양도소득세 간이 계산기 2026 — 1세대 1주택 비과세·장기보유특별공제 | 바로툴 BaroTool",
     "desc": "양도가액·취득가액·보유기간으로 2026년 양도소득세를 간이 계산합니다. 1세대 1주택 비과세(12억 이하), 12억 초과분 안분과세, 장기보유특별공제, 단기세율, 지방소득세 포함.",
     "keywords": "양도소득세 계산기, 양도세 간이계산, 1세대 1주택 비과세, 12억 양도세, 장기보유특별공제, 양도세 단기세율",
     "lead": "양도가·취득가·보유기간을 넣으면 <b>1세대 1주택 비과세</b>, <b>장기보유특별공제</b>, 기본세율을 반영해 양도소득세를 간이 계산합니다.",
@@ -637,7 +637,7 @@ CALCS.append({
 CALCS.append({
     "slug": "acquisition", "cat": "estate", "short": "취득세", "card_desc": "1~3%·지방교육세·농특세·다주택 중과",
     "h1": "주택 취득세 계산기",
-    "title": "취득세 계산기 2026 — 주택 매매 1~3%·지방교육세·농특세 | 바로툴",
+    "title": "취득세 계산기 2026 — 주택 매매 1~3%·지방교육세·농특세 | 바로툴 BaroTool",
     "desc": "주택 매매 취득가액으로 2026년 취득세율(6억 이하 1%, 6~9억 1~3%, 9억 초과 3%)과 지방교육세·농어촌특별세, 다주택 중과(8%·12%)를 계산합니다.",
     "keywords": "취득세 계산기, 2026 취득세율, 주택 취득세, 6억 9억 취득세, 지방교육세, 농어촌특별세, 다주택 취득세",
     "lead": "주택 매매가와 주택 수·전용면적을 넣으면 <b>취득세 + 지방교육세 + 농어촌특별세</b>를 계산합니다.",
@@ -677,7 +677,7 @@ CALCS.append({
 CALCS.append({
     "slug": "fuel", "cat": "life", "short": "유류비", "card_desc": "거리·연비·유가로 월 유류비",
     "h1": "유류비 계산기 (출퇴근·배달 연료비)",
-    "title": "유류비·출퇴근 연료비 계산기 2026 — 거리·연비·유가로 월 유류비 | 바로툴",
+    "title": "유류비·출퇴근 연료비 계산기 2026 — 거리·연비·유가로 월 유류비 | 바로툴 BaroTool",
     "desc": "편도 거리, 연비, 유가, 월 운행 횟수로 출퇴근·배달 유류비를 계산합니다. 1회 유류비, 1km당 비용, 월·연 예상 유류비 확인.",
     "keywords": "유류비 계산기, 출퇴근 기름값, 연비 계산, 배달 유류비, 1km당 유류비, 월 기름값",
     "lead": "거리·연비·유가를 넣으면 <b>1회 유류비</b>와 <b>월 예상 유류비</b>, 1km당 비용을 계산합니다.",
@@ -710,7 +710,7 @@ CALCS.append({
 CALCS.append({
     "slug": "unit", "cat": "life", "short": "평수·단위 변환기", "card_desc": "평↔㎡, 돈↔g, 인치↔cm, ℃↔℉",
     "h1": "평수·단위 변환기",
-    "title": "평수·단위 변환기 — 평↔㎡, 돈↔g, 인치↔cm, ℃↔℉ | 바로툴",
+    "title": "평수·단위 변환기 — 평↔㎡, 돈↔g, 인치↔cm, ℃↔℉ | 바로툴 BaroTool",
     "desc": "평을 ㎡로, ㎡를 평으로 바로 바꾸는 면적 변환기. 길이(cm·inch·ft·m), 무게(g·kg·돈·근·lb), 온도(℃↔℉)까지 한 번에 변환합니다.",
     "keywords": "평수 계산기, 평 ㎡ 변환, 제곱미터 평, 84㎡ 평수, 단위 변환기, 돈 g 변환, 인치 cm, 화씨 섭씨",
     "lead": "평 ↔ ㎡, 인치 ↔ cm, 돈 ↔ g, ℃ ↔ ℉까지 — 일상에서 자주 쓰는 단위를 한 번에 바꿉니다.",
@@ -877,14 +877,14 @@ def build_calc_page(c):
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="바로툴">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="{esc(c["h1"])} | 바로툴">
+<meta property="og:title" content="{esc(c["h1"])} | 바로툴 BaroTool">
 <meta property="og:description" content="{esc(c["desc"])}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/assets/og/calc-{c["slug"]}.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="{esc(c["h1"])} | 바로툴">
+<meta name="twitter:title" content="{esc(c["h1"])} | 바로툴 BaroTool">
 <meta name="twitter:description" content="{esc(c["desc"])}">
 <meta name="twitter:image" content="{SITE}/assets/og/calc-{c["slug"]}.png">
 <meta name="theme-color" content="#2B5BFF">
@@ -981,12 +981,12 @@ def build_calc_page(c):
 def build_hub():
     root = "../"
     url = SITE + "/calc/"
-    title = "무료 계산기 16종 — 연봉 실수령액·퇴직금·실업급여·부가세·중개수수료 | 바로툴"
-    desc = "2026년 기준 무료 계산기 16종을 한 곳에. 연봉 실수령액, 퇴직금, 실업급여, 주휴수당, 3.3% 프리랜서 시급, 부가세, 종합소득세, 대출 이자, 중개수수료, 양도세, 취득세, 평수 변환까지 무료로 계산하세요."
+    title = "세금·급여 계산기 16종 무료 — 연봉 실수령액·퇴직금·실업급여·부가세 | 바로툴 BaroTool"
+    desc = "무료 세금·급여 계산기 16종을 한 곳에. 2026년 기준 연봉 실수령액, 퇴직금, 실업급여, 주휴수당, 3.3% 프리랜서 시급, 부가세, 종합소득세, 대출 이자, 중개수수료, 양도세, 취득세, 평수 변환까지 설치 없이 무료로 계산하세요."
     ld = {
         "@context": "https://schema.org",
         "@graph": [
-            {"@type": "CollectionPage", "name": "무료 계산기 16종", "url": url, "inLanguage": "ko-KR", "description": desc},
+            {"@type": "CollectionPage", "name": "무료 세금·급여 계산기 16종", "url": url, "inLanguage": "ko-KR", "description": desc},
             {
                 "@type": "ItemList",
                 "name": "바로툴 무료 계산기 16종",
@@ -1017,20 +1017,20 @@ def build_hub():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
-<meta name="keywords" content="무료 계산기, 연봉 실수령액 계산기, 퇴직금 계산기, 실업급여 계산기, 주휴수당 계산기, 부가세 계산기, 종합소득세 계산기, 대출이자 계산기, 중개수수료 계산기, 양도세 계산기, 취득세 계산기, 평수 변환">
+<meta name="keywords" content="바로툴, BaroTool, 세금 계산기, 급여 계산기, 무료 계산기 16종, 연봉 실수령액 계산기, 퇴직금 계산기, 실업급여 계산기, 주휴수당 계산기, 부가세 계산기, 종합소득세 계산기, 대출이자 계산기, 중개수수료 계산기, 양도세 계산기, 취득세 계산기, 평수 변환">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="바로툴">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="무료 계산기 16종 | 바로툴">
+<meta property="og:title" content="세금·급여 계산기 16종 무료 | 바로툴 BaroTool">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{SITE}/assets/og/calc.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="무료 계산기 16종 | 바로툴">
+<meta name="twitter:title" content="세금·급여 계산기 16종 무료 | 바로툴 BaroTool">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="twitter:image" content="{SITE}/assets/og/calc.png">
 <meta name="theme-color" content="#2B5BFF">
