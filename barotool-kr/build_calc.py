@@ -793,6 +793,7 @@ FOOTER = '''<footer class="site-footer">
       <div>
         <h4>안내</h4>
         <a href="{root}about/">바로툴 소개</a><br>
+        <a href="{root}tools/">소상공인 도구</a><br>
         <a href="{root}privacy/">개인정보처리방침</a>
       </div>
     </div>
@@ -1159,7 +1160,7 @@ def build_sitemap():
     ]
     for c in CALCS:
         urls.append(("/calc/%s/" % c["slug"], "0.8", "monthly"))
-    urls += [("/about/", "0.3", "monthly"), ("/privacy/", "0.3", "yearly")]
+    urls += [("/tools/", "0.7", "monthly"), ("/about/", "0.3", "monthly"), ("/privacy/", "0.3", "yearly")]
     items = "\n".join(
         "  <url>\n    <loc>%s%s</loc>\n    <lastmod>%s</lastmod>\n    <changefreq>%s</changefreq>\n    <priority>%s</priority>\n  </url>" % (SITE, p, TODAY, f, pr)
         for p, pr, f in urls
