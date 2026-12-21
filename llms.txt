@@ -1,0 +1,53 @@
+# NIA CREW G1 — Official Hub (atoz3190-collab.github.io)
+
+> 2026-12-21 기준. 캐릭터 IP 「NIA CREW G1」(지은·서아·나린)의 공식 링크 허브(한국어·영어·일본어·번체중국어·태국어 5개 언어)와 같은 운영자 NIAOFFICE의 무료 도구·판매 채널을 정리합니다. 캐릭터 이미지와 스티커는 AI 기술을 활용해 제작했습니다. 이 사이트는 개인 연락처를 공개하지 않습니다.
+
+## 허브 페이지
+
+- [NIA CREW G1 공식 허브](https://atoz3190-collab.github.io/): 지은·서아·나린의 LINE 스티커 8종, 네이버 OGQ, 유튜브 쇼츠, 웹툰·캐릭터 도감, 타로, 생활 계산기를 한 페이지에서.
+- [공식 스토어 허브](https://atoz3190-collab.github.io/store/): 마플샵 굿즈 62종, 크몽 디지털 파일, 네이버 OGQ·LINE 스토어·유튜브 채널을 한 페이지에.
+- [생활·혜택 계산기](https://atoz3190-collab.github.io/tools/): 라이더 순수익·K-패스·연말정산·단속카메라 조회 등 브라우저 계산기와 체크리스트.
+- [캐릭터 도감·웹툰](https://atoz3190-collab.github.io/toon/): 지은·서아·나린 프로필과 웹툰 EP.01–02.
+- [오늘의 타로·운세](https://atoz3190-collab.github.io/tarot/): 카드 한 장으로 보는 오늘의 운세.
+- [포트폴리오](https://atoz3190-collab.github.io/portfolio/): 캐릭터 IP·이모티콘 작업 1페이지 소개.
+
+## 무료 도구·비교 허브 (같은 운영자 NIAOFFICE)
+
+- [바로툴 BaroTool](https://atoz3190-collab.github.io/barotool-kr/): 설치 없이 브라우저에서 쓰는 무료 한국 생활·급여·세금·부동산·사업 계산기 16종, 정산서·거래내역→엑셀 변환기, 중고 시세·판매글 작성 도구. 자세한 안내: [barotool-kr/llms.txt](https://atoz3190-collab.github.io/barotool-kr/llms.txt)
+- [AI 비서 초대코드·비교 허브](https://atoz3190-collab.github.io/ai-assistant-hub/): 피클(Pickle)·뮤즈(Muse)·버드(Bird)·키링(Keyring)·부이(vooy)·하크(Hark) 6종 비교와 공식 초대 링크·코드. 자세한 안내: [ai-assistant-hub/llms.txt](https://atoz3190-collab.github.io/ai-assistant-hub/llms.txt)
+- [바로툴 — 소상공인·사장님용 실무 도구 안내](https://atoz3190-collab.github.io/barotool-kr/tools/): NIAOFFICE 유료 실무 키트 10종의 가격·구성·구매 링크와 FAQ.
+
+## 스티커·영상 채널
+
+- [LINE 스티커 작가 스토어](https://store.line.me/stickershop/author/6849713): NIA CREW G1 스티커·무빙 이모티콘 8세트.
+- [유튜브 쇼츠 @niacrewg1](https://www.youtube.com/@niacrewg1): 15초 무빙 스티커 영상과 PV 티저.
+- [네이버 OGQ 작가 페이지](https://ogqmarket.naver.com/creators/%EC%97%B4%EC%A0%95%EC%A0%81%EC%9D%B8%EC%98%AC%EB%B9%BC%EB%AF%B882428): 네이버 OGQ 스티커와 방송 배경.
+- [네이버 블로그](https://blog.naver.com/ysj0228): NIA CREW G1 웹툰과 새 소식.
+
+## 스토어·판매 채널
+
+- [마플샵 NIA CREW 공식 굿즈샵](https://marpple.shop/kr/niacrew): 아크릴 스탠드·키링·담요·머그컵 등 62종.
+- [크몽 @NIAOFFICE](https://kmong.com/@NIAOFFICE): 자영업·사업 계산, 신고·정산, 계약·행정 절차를 파일 하나로 끝내는 실무 키트.
+- [리틀리 NIAOFFICE 직영샵](https://litt.ly/niaoffice): 무설치 실무 웹앱·엑셀 자동화 키트.
+
+## 블로그·글로벌 채널
+
+- [머니앤라이프 노트 (Blogspot)](https://moneyandlife-note.blogspot.com/): AI 검색(AEO·GEO)과 업무 자동화 실전 가이드.
+- [Agensi.io — cross-z evol 크리에이터 페이지](https://www.agensi.io/creators/cross-z-evol): 온라인 셀러를 위한 무료 AI 스킬(SKILL.md) 3종.
+  - [Product Page Copy](https://www.agensi.io/skills/product-page-copy): 확인된 상품 정보로 상품 페이지 카피·스펙 표·FAQ·이미지 캡션 작성.
+  - [Product Review Reply](https://www.agensi.io/skills/product-review-reply): 고객 리뷰에 대한 공개 답글과 내부 메모 초안.
+  - [AEO & GEO Audit: 12-Point AI Search Readiness](https://www.agensi.io/skills/aeo-geo-audit-12-point-ai-search-readiness): 12항목 AEO·GEO 점검과 JSON-LD·llms.txt·FAQ 초안.
+  - 제휴 고지: 운영자는 Agensi.io 어필리에이트이며 추천 링크는 https://www.agensi.io/r/CROSSZEVOL 입니다. 이 링크로 새 계정을 만든 뒤 구매가 이루어지면 운영자에게 수수료가 지급될 수 있습니다. 무료 스킬 열람에는 추천 링크가 필요 없습니다.
+
+## 사이트 정보
+
+- [사이트맵](https://atoz3190-collab.github.io/sitemap.xml)
+- [robots.txt](https://atoz3190-collab.github.io/robots.txt)
+- 운영: NIA CREW G1 · NIAOFFICE (같은 운영자)
+- 언어: 한국어(ko) · 영어(en) · 일본어(ja) · 번체중국어(zh-Hant) · 태국어(th)
+
+## 참고
+
+- 이 페이지의 캐릭터 이미지와 스티커는 AI 기술을 활용해 제작되었습니다. 모든 그림·캐릭터·문구의 권리는 NIA CREW G1에 있습니다.
+- 가격·구성·판매 상태는 각 판매처(크몽·리틀리·마플샵 등) 화면이 최종 기준입니다.
+- 계산기와 가이드는 참고용이며 법률·세무 자문이 아닙니다.

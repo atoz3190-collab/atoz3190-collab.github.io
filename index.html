@@ -354,8 +354,12 @@
   .goods-strip figcaption em{display:block;font-style:normal;font-size:.63rem;color:var(--muted);margin-top:1px}
   .tag.soon{color:#231a00;background:#ffd166}
   .tag.open{color:#04120c;background:#3ddbc0}
+  .tag.ai{color:#0a0b12;background:#8fb0ff}
+  .tag.shop{color:#0a0b12;background:#ff9ac6}
   .thumb.icon.shop{background:linear-gradient(145deg,rgba(255,111,174,.26),rgba(255,111,174,.05));color:#ff9ac6;border-color:rgba(255,154,198,.26)}
   .thumb.icon.stock{background:linear-gradient(145deg,rgba(169,123,255,.26),rgba(169,123,255,.05));color:#c3a6ff;border-color:rgba(195,166,255,.26)}
+  .thumb.icon.ai{background:linear-gradient(145deg,rgba(61,219,192,.24),rgba(61,219,192,.05));color:#3ddbc0;border-color:rgba(61,219,192,.26)}
+  .thumb.icon.ai.v{background:linear-gradient(145deg,rgba(91,140,255,.26),rgba(91,140,255,.05));color:#8fb0ff;border-color:rgba(143,176,255,.28)}
   .card.is-soon{cursor:default}
   .card.is-soon:hover{transform:none;box-shadow:none}
   .card.is-soon .go{opacity:.55}
@@ -736,7 +740,7 @@
       <div class="sec-head reveal">
         <p class="eyebrow" data-i18n="goods.eyebrow">Goods &amp; Global</p>
         <h2 data-i18n="goods.h2">굿즈와 글로벌 채널</h2>
-        <p class="note" data-i18n="goods.note">LINE 스티커 밖으로 — 실물 굿즈와 세계로 가는 스톡 일러스트.</p>
+        <p class="note" data-i18n="goods.note">LINE 스티커 밖으로 — 실물 굿즈, 글로벌 스톡, 그리고 세계로 가는 AI 스킬.</p>
       </div>
 
       <div class="store reveal" style="margin:0 0 18px">
@@ -802,6 +806,16 @@
           </div>
           <span class="go" aria-hidden="true">⏳</span>
         </div>
+
+        <a class="card status reveal" href="https://www.agensi.io/creators/cross-z-evol" target="_blank" rel="noopener">
+          <span class="thumb icon ai v" aria-hidden="true">✦</span>
+          <div class="card-body">
+            <span class="tag ai" data-i18n="goods.agensiTag">무료</span>
+            <h3 data-i18n="goods.agensi.title">Agensi.io · cross-z evol</h3>
+            <p data-i18n="goods.agensi.desc">온라인 셀러를 위한 무료 AI 스킬(SKILL.md) 3종 — 상품 페이지 카피, 리뷰 답글, AEO·GEO 점검.</p>
+          </div>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
       </div>
 
       <figure class="stock-fig reveal">
@@ -817,7 +831,7 @@
       <div class="sec-head reveal">
         <p class="eyebrow" data-i18n="more.eyebrow">More from NIA CREW</p>
         <h2 data-i18n="more.h2">더 만나보기</h2>
-        <p class="note" data-i18n="more.note">영상, 웹툰·도감, 그리고 생활 계산기까지.</p>
+        <p class="note" data-i18n="more.note">영상, 웹툰·도감, 생활 계산기, 실무 도구와 AI 비서 비교까지.</p>
       </div>
 
       <div class="cards">
@@ -892,6 +906,56 @@
           <span class="go" aria-hidden="true">→</span>
         </a>
 
+        <a class="card reveal" href="barotool-kr/">
+          <span class="thumb icon tool" aria-hidden="true">🧮</span>
+          <div class="card-body">
+            <span class="tag open">BAROTOOL</span>
+            <h3 data-i18n="m8.title">바로툴 · 무료 계산기 16종</h3>
+            <p data-i18n="m8.desc">급여·세금·부동산·사업 계산기 16종, 정산서→엑셀 변환기, 중고 시세까지 브라우저에서 무료로.</p>
+          </div>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+
+        <a class="card reveal" href="ai-assistant-hub/">
+          <span class="thumb icon ai" aria-hidden="true">🤖</span>
+          <div class="card-body">
+            <span class="tag new">NEW</span>
+            <h3 data-i18n="m9.title">AI 비서 비교 · 초대코드</h3>
+            <p data-i18n="m9.desc">피클·뮤즈·버드·키링·부이·하크 6종을 한눈에 비교하고 공식 초대 링크·코드를 확인하세요.</p>
+          </div>
+          <span class="go" aria-hidden="true">→</span>
+        </a>
+
+        <a class="card reveal" href="https://litt.ly/niaoffice" target="_blank" rel="noopener">
+          <span class="thumb icon shop" aria-hidden="true">🛒</span>
+          <div class="card-body">
+            <span class="tag shop">SHOP</span>
+            <h3 data-i18n="m10.title">NIAOFFICE 직영샵 · 리틀리</h3>
+            <p data-i18n="m10.desc">소상공인·직장인 실무 웹앱과 엑셀 자동화 키트 — 리틀리에서 바로 구매합니다.</p>
+          </div>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="card reveal" href="https://moneyandlife-note.blogspot.com/" target="_blank" rel="noopener">
+          <span class="thumb icon blog" aria-hidden="true">✎</span>
+          <div class="card-body">
+            <span class="tag open">BLOG</span>
+            <h3 data-i18n="m11.title">머니앤라이프 노트</h3>
+            <p data-i18n="m11.desc">AI 검색(AEO·GEO)과 업무 자동화 실전 가이드를 정리한 블로그스팟.</p>
+          </div>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+
+        <a class="card reveal" href="https://kmong.com/@NIAOFFICE" target="_blank" rel="noopener">
+          <span class="thumb icon stock" aria-hidden="true">💼</span>
+          <div class="card-body">
+            <span class="tag ai">KMONG</span>
+            <h3 data-i18n="m12.title">크몽 · NIAOFFICE</h3>
+            <p data-i18n="m12.desc">자영업·사업 계산, 신고·정산, 계약·행정 절차를 파일 하나로 끝내는 실무 키트.</p>
+          </div>
+          <span class="go" aria-hidden="true">↗</span>
+        </a>
+
       </div>
 
       <a class="video reveal" href="https://youtu.be/AH_vfP31Luw" target="_blank" rel="noopener">
@@ -915,6 +979,8 @@
     </div>
     <div class="foot-right">
       <a class="foot-link" href="store/" data-i18n="foot.store">공식 스토어</a>
+      <a class="foot-link" href="barotool-kr/" data-i18n="foot.barotool">바로툴</a>
+      <a class="foot-link" href="ai-assistant-hub/" data-i18n="foot.aihub">AI 비서</a>
       <a class="foot-link" href="#goods" data-i18n="foot.goods">굿즈</a>
       <a class="foot-link" href="tarot/" data-i18n="foot.tarot">타로·운세</a>
       <a class="foot-link" href="portfolio/" data-i18n="foot.portfolio">포트폴리오</a>
@@ -965,7 +1031,7 @@
       'store.cta': '스토어 열기',
       'more.eyebrow': 'More from NIA CREW',
       'more.h2': '더 만나보기',
-      'more.note': '영상, 웹툰·도감, 생활 계산기, 그리고 오늘의 타로까지.',
+      'more.note': '영상, 웹툰·도감, 생활 계산기, 실무 도구와 AI 비서 비교까지.',
       'm1.title': '@niacrewg1 쇼츠',
       'm1.desc': '15초 무빙 스티커 영상. 소리 없이 봐도 캐릭터가 먼저 보입니다.',
       'm2.title': 'NIA CREW G1 · 웹툰',
@@ -980,9 +1046,19 @@
       'm6.desc': '수익·환급·체크리스트를 브라우저에서 바로. 설치 없이 쓰는 웹 도구.',
       'm7.title': '오늘의 타로·운세',
       'm7.desc': '지은·나린·서아가 건네는 오늘의 카드 한 장. 뽑고 나서 바로 보는 오늘의 운세.',
+      'm8.title': '바로툴 · 무료 계산기 16종',
+      'm8.desc': '급여·세금·부동산·사업 계산기 16종, 정산서→엑셀 변환기, 중고 시세까지 브라우저에서 무료로.',
+      'm9.title': 'AI 비서 비교 · 초대코드',
+      'm9.desc': '피클·뮤즈·버드·키링·부이·하크 6종을 한눈에 비교하고 공식 초대 링크·코드를 확인하세요.',
+      'm10.title': 'NIAOFFICE 직영샵 · 리틀리',
+      'm10.desc': '소상공인·직장인 실무 웹앱과 엑셀 자동화 키트 — 리틀리에서 바로 구매합니다.',
+      'm11.title': '머니앤라이프 노트',
+      'm11.desc': 'AI 검색(AEO·GEO)과 업무 자동화 실전 가이드를 정리한 블로그스팟.',
+      'm12.title': '크몽 · NIAOFFICE',
+      'm12.desc': '자영업·사업 계산, 신고·정산, 계약·행정 절차를 파일 하나로 끝내는 실무 키트.',
       'goods.eyebrow': 'Goods & Global',
       'goods.h2': '굿즈와 글로벌 채널',
-      'goods.note': 'LINE 스티커 밖으로 — 실물 굿즈와 세계로 가는 스톡 일러스트.',
+      'goods.note': 'LINE 스티커 밖으로 — 실물 굿즈, 글로벌 스톡, 그리고 세계로 가는 AI 스킬.',
       'goods.g1': '아크릴 스탠드', 'goods.g1s': '실사 3자매',
       'goods.g2': '폰케이스', 'goods.g2s': '나린 원포인트',
       'goods.g3': '폰케이스', 'goods.g3s': '3자매 SD 패턴',
@@ -996,11 +1072,16 @@
       'goods.stock.title': 'Adobe Stock · NIA CREW',
       'goods.stock.desc': '비즈니스 우먼 캐릭터 20컷, 글로벌 스톡 심사 중. 승인되면 링크가 열립니다.',
       'goods.stock.cap': 'Adobe Stock 심사 제출본 20컷 — 비즈니스 우먼 캐릭터 일러스트',
+      'goods.agensiTag': '무료',
+      'goods.agensi.title': 'Agensi.io · cross-z evol',
+      'goods.agensi.desc': '온라인 셀러를 위한 무료 AI 스킬(SKILL.md) 3종 — 상품 페이지 카피, 리뷰 답글, AEO·GEO 점검.',
       'goods.alt.g1': '아크릴 스탠드 — 지은·서아·나린', 'goods.alt.g2': '나린 원포인트 폰케이스',
       'goods.alt.g3': '3자매 SD 패턴 폰케이스', 'goods.alt.g4': '지은 아크릴 키링',
       'goods.alt.g5': '서아 아크릴 키링', 'goods.alt.g6': '나린 아크릴 키링',
       'goods.alt.stock': 'Adobe Stock 제출용 비즈니스 우먼 캐릭터 일러스트 20컷 시트',
       'foot.goods': '굿즈',
+      'foot.barotool': '바로툴',
+      'foot.aihub': 'AI 비서',
       'motion.lead': '정지 커버가 아니라 실제로 움직이는 스티커입니다. 세트를 누르면 LINE 스토어로 이동합니다.',
       'motion.narin': '코믹 무빙 24', 'motion.jieun': '아케이드 액션 24', 'motion.seoa': '한복 무빙 24',
       'motion.alt.narin': '나린 무빙 스티커 미리보기', 'motion.alt.jieun': '지은 무빙 스티커 미리보기', 'motion.alt.seoa': '서아 무빙 스티커 미리보기',
@@ -1070,7 +1151,7 @@
       'store.cta': 'Open store',
       'more.eyebrow': 'More from NIA CREW',
       'more.h2': 'More to explore',
-      'more.note': "Shorts, the webtoon and character book, everyday calculators — and today's tarot.",
+      'more.note': "Shorts, the webtoon and character book, everyday calculators, work tools and the AI assistant comparison.",
       'm1.title': '@niacrewg1 Shorts',
       'm1.desc': '15-second motion sticker clips — the characters read even on mute.',
       'm2.title': 'NIA CREW G1 · Webtoon',
@@ -1085,9 +1166,19 @@
       'm6.desc': 'Income, refunds and checklists right in the browser — no install needed.',
       'm7.title': "Today's tarot",
       'm7.desc': 'One card from Jieun, Narin and Seoa — draw it and read your reading for today.',
+      'm8.title': 'BaroTool · 16 free calculators',
+      'm8.desc': '16 payroll, tax, real-estate and business calculators, a statement-to-Excel converter and a used-goods price helper — free in the browser.',
+      'm9.title': 'AI assistant comparison & invite codes',
+      'm9.desc': 'Compare six AI assistants — Pickle, Muse, Bird, Keyring, vooy and Hark — and find the official invite links and codes.',
+      'm10.title': 'NIAOFFICE direct shop · Littly',
+      'm10.desc': 'Practical web apps and Excel automation kits for small businesses and office workers — buy directly on Littly.',
+      'm11.title': 'Money & Life Note',
+      'm11.desc': 'A Blogspot of hands-on guides on AI search (AEO/GEO) and workflow automation.',
+      'm12.title': 'Kmong · NIAOFFICE',
+      'm12.desc': 'Practical kits that finish a small-business calculation, filing, settlement or contract task in one file.',
       'goods.eyebrow': 'Goods & Global',
       'goods.h2': 'Goods & global channels',
-      'goods.note': 'Beyond LINE stickers — real-world goods, and stock illustrations made for the whole world.',
+      'goods.note': 'Beyond LINE stickers — real-world goods, global stock illustrations, and AI skills for the world.',
       'goods.g1': 'Acrylic stand', 'goods.g1s': 'Photo-style trio',
       'goods.g2': 'Phone case', 'goods.g2s': 'Narin one-point',
       'goods.g3': 'Phone case', 'goods.g3s': 'SD pattern',
@@ -1101,11 +1192,16 @@
       'goods.stock.title': 'Adobe Stock · NIA CREW',
       'goods.stock.desc': 'Twenty illustrations in global stock review. The link opens on approval.',
       'goods.stock.cap': 'The 20-cut sheet submitted to Adobe Stock — businesswoman character illustrations',
+      'goods.agensiTag': 'Free',
+      'goods.agensi.title': 'Agensi.io · cross-z evol',
+      'goods.agensi.desc': 'Three free SKILL.md skills for online sellers — product page copy, review replies and an AEO/GEO audit.',
       'goods.alt.g1': 'Acrylic stand — Jieun, Seoa and Narin', 'goods.alt.g2': 'Narin one-point phone case',
       'goods.alt.g3': 'SD pattern phone case with the three sisters', 'goods.alt.g4': 'Jieun acrylic keyring',
       'goods.alt.g5': 'Seoa acrylic keyring', 'goods.alt.g6': 'Narin acrylic keyring',
       'goods.alt.stock': 'Sheet of 20 businesswoman character illustrations submitted to Adobe Stock',
       'foot.goods': 'Goods',
+      'foot.barotool': 'BaroTool',
+      'foot.aihub': 'AI assistants',
       'motion.lead': 'Not a still cover — these stickers actually move. Tap a set to open the LINE Store.',
       'motion.narin': 'Comic Motion 24', 'motion.jieun': 'Arcade Action 24', 'motion.seoa': 'Hanbok Motion 24',
       'motion.alt.narin': 'Narin moving sticker preview', 'motion.alt.jieun': 'Jieun moving sticker preview', 'motion.alt.seoa': 'Seoa moving sticker preview',
@@ -1175,7 +1271,7 @@
       'store.cta': 'ストアを開く',
       'more.eyebrow': 'More from NIA CREW',
       'more.h2': 'もっと見る',
-      'more.note': 'ショート動画、ウェブトゥーン・図鑑、生活計算ツール、そして今日のタロットまで。',
+      'more.note': 'ショート動画、ウェブトゥーン・図鑑、生活計算ツール、実務ツール、AIアシスタント比較まで。',
       'm1.title': '@niacrewg1 ショート',
       'm1.desc': '15秒のモーションスタンプ動画。無音でもキャラが伝わります。',
       'm2.title': 'NIA CREW G1 · ウェブトゥーン',
@@ -1190,9 +1286,19 @@
       'm6.desc': '収入・還付・チェックリストをブラウザで。インストール不要のWebツール。',
       'm7.title': '今日のタロット',
       'm7.desc': 'ジウン・ナリン・ソアが差し出す今日の一枚。引いたその場で読めるタロット占い。',
+      'm8.title': 'バロツール · 無料計算機16種',
+      'm8.desc': '給与・税金・不動産・事業の計算機16種、明細→Excel変換、中古相場までブラウザで無料。',
+      'm9.title': 'AIアシスタント比較・招待コード',
+      'm9.desc': 'ピクル・ミューズ・バード・キーリング・ブイ・ハークの6種を一目で比較し、公式の招待リンク・コードを確認。',
+      'm10.title': 'NIAOFFICE 直営ショップ · littly',
+      'm10.desc': '小規模事業者・勤労者向けの実務WebアプリとExcel自動化キット — littlyで直接購入。',
+      'm11.title': 'マネー＆ライフノート',
+      'm11.desc': 'AI検索(AEO・GEO)と業務自動化の実践ガイドをまとめたBlogspot。',
+      'm12.title': 'Kmong · NIAOFFICE',
+      'm12.desc': '自営業・事業の計算、申告・精算、契約・行政手続きを1つのファイルで終える実務キット。',
       'goods.eyebrow': 'Goods & Global',
       'goods.h2': 'グッズとグローバルチャンネル',
-      'goods.note': 'LINEスタンプの外へ — 実物グッズと、世界へ届けるストックイラスト。',
+      'goods.note': 'LINEスタンプの外へ — 実物グッズ、世界へ届けるストックイラスト、そして世界へ向けたAIスキル。',
       'goods.g1': 'アクリルスタンド', 'goods.g1s': '実写・三姉妹',
       'goods.g2': 'スマホケース', 'goods.g2s': 'ナリン ワンポイント',
       'goods.g3': 'スマホケース', 'goods.g3s': '三姉妹SDパターン',
@@ -1206,11 +1312,16 @@
       'goods.stock.title': 'Adobe Stock · NIA CREW',
       'goods.stock.desc': 'ビジネスウーマンキャラクター20点、ストック審査中。承認後にリンク公開。',
       'goods.stock.cap': 'Adobe Stock 審査提出分20点 — ビジネスウーマンキャラクターイラスト',
+      'goods.agensiTag': '無料',
+      'goods.agensi.title': 'Agensi.io · cross-z evol',
+      'goods.agensi.desc': 'オンラインショップ向けの無料AIスキル(SKILL.md)3種 — 商品ページコピー、レビュー返信、AEO・GEO点検。',
       'goods.alt.g1': 'アクリルスタンド — ジウン・ソア・ナリン', 'goods.alt.g2': 'ナリン ワンポイント スマホケース',
       'goods.alt.g3': '三姉妹SDパターンのスマホケース', 'goods.alt.g4': 'ジウンのアクリルキーホルダー',
       'goods.alt.g5': 'ソアのアクリルキーホルダー', 'goods.alt.g6': 'ナリンのアクリルキーホルダー',
       'goods.alt.stock': 'Adobe Stock 提出用ビジネスウーマンキャラクターイラスト20点シート',
       'foot.goods': 'グッズ',
+      'foot.barotool': 'バロツール',
+      'foot.aihub': 'AIアシスタント',
       'motion.lead': '静止画ではなく、実際に動くスタンプです。セットを押すとLINEストアが開きます。',
       'motion.narin': 'コミックモーション24', 'motion.jieun': 'アーケードアクション24', 'motion.seoa': '韓服ムービング24',
       'motion.alt.narin': 'ナリンの動くスタンプ', 'motion.alt.jieun': 'ジウンの動くスタンプ', 'motion.alt.seoa': 'ソアの動くスタンプ',
@@ -1280,7 +1391,7 @@
       'store.cta': '開啟商店',
       'more.eyebrow': '更多 NIA CREW',
       'more.h2': '更多內容',
-      'more.note': '影片、網漫與角色圖鑑、生活計算工具，還有今日塔羅。',
+      'more.note': '影片、網漫與角色圖鑑、生活計算工具、實務工具與 AI 助理比較。',
       'm1.title': '@niacrewg1 短影音',
       'm1.desc': '15 秒動態貼圖影片，靜音觀看也能感受角色魅力。',
       'm2.title': 'NIA CREW G1 · 網漫',
@@ -1295,9 +1406,19 @@
       'm6.desc': '收入、退稅與檢查清單直接在瀏覽器計算，免安裝。',
       'm7.title': '今日塔羅',
       'm7.desc': '從智恩、娜琳、瑞亞手中抽一張牌，馬上看看今天的運勢。',
+      'm8.title': 'BaroTool · 16 種免費計算工具',
+      'm8.desc': '薪資、稅金、不動產、事業計算工具 16 種，結算單轉 Excel、二手行情，全部在瀏覽器免費使用。',
+      'm9.title': 'AI 助理比較・邀請碼',
+      'm9.desc': '一次比較 Pickle、Muse、Bird、Keyring、vooy、Hark 六款 AI 助理，並查看官方邀請連結與代碼。',
+      'm10.title': 'NIAOFFICE 直營店 · littly',
+      'm10.desc': '中小商家與上班族的實務網頁應用與 Excel 自動化套件 — 在 littly 直接購買。',
+      'm11.title': 'Money & Life Note',
+      'm11.desc': '整理 AI 搜尋(AEO·GEO)與工作自動化實戰指南的 Blogspot 部落格。',
+      'm12.title': 'Kmong · NIAOFFICE',
+      'm12.desc': '把自營商務計算、申報結算、合約與行政流程用一份檔案完成的實務套件。',
       'goods.eyebrow': 'Goods & Global',
       'goods.h2': '周邊與全球頻道',
-      'goods.note': '不只 LINE 貼圖 — 實體周邊，以及面向全世界的圖庫插畫。',
+      'goods.note': '不只 LINE 貼圖 — 實體周邊、面向全世界的圖庫插畫，以及邁向世界的 AI 技能。',
       'goods.g1': '壓克力立牌', 'goods.g1s': '實拍三姊妹',
       'goods.g2': '手機殼', 'goods.g2s': '娜琳單點',
       'goods.g3': '手機殼', 'goods.g3s': '三姊妹 SD 圖案',
@@ -1311,11 +1432,16 @@
       'goods.stock.title': 'Adobe Stock · NIA CREW',
       'goods.stock.desc': '20 張商務女性角色插畫，全球圖庫審核中。通過後開放連結。',
       'goods.stock.cap': '提交 Adobe Stock 審核的 20 張 — 商務女性角色插畫',
+      'goods.agensiTag': '免費',
+      'goods.agensi.title': 'Agensi.io · cross-z evol',
+      'goods.agensi.desc': '為網路賣家打造的免費 AI 技能(SKILL.md) 3 種 — 商品頁文案、評價回覆、AEO·GEO 檢查。',
       'goods.alt.g1': '壓克力立牌 — 智恩、瑞亞、娜琳', 'goods.alt.g2': '娜琳單點手機殼',
       'goods.alt.g3': '三姊妹 SD 圖案手機殼', 'goods.alt.g4': '智恩壓克力鑰匙圈',
       'goods.alt.g5': '瑞亞壓克力鑰匙圈', 'goods.alt.g6': '娜琳壓克力鑰匙圈',
       'goods.alt.stock': '提交 Adobe Stock 的商務女性角色插畫 20 張',
       'foot.goods': '周邊',
+      'foot.barotool': 'BaroTool',
+      'foot.aihub': 'AI 助理',
       'motion.lead': '不是靜態封面，而是真的會動的貼圖。點選組合即可開啟 LINE 商店。',
       'motion.narin': '漫畫動態24', 'motion.jieun': '街機動作24', 'motion.seoa': '韓服動態24',
       'motion.alt.narin': '娜琳動態貼圖預覽', 'motion.alt.jieun': '智恩動態貼圖預覽', 'motion.alt.seoa': '瑞亞動態貼圖預覽',
@@ -1385,7 +1511,7 @@
       'store.cta': 'เปิดร้านค้า',
       'more.eyebrow': 'เพิ่มเติมจาก NIA CREW',
       'more.h2': 'สำรวจเพิ่มเติม',
-      'more.note': 'วิดีโอ เว็บตูน สมุดตัวละคร เครื่องคำนวณชีวิตประจำวัน และไพ่ทาโรต์ประจำวัน',
+      'more.note': 'วิดีโอ เว็บตูน สมุดตัวละคร เครื่องคำนวณชีวิตประจำวัน เครื่องมือทำงาน และการเปรียบเทียบผู้ช่วย AI',
       'm1.title': '@niacrewg1 Shorts',
       'm1.desc': 'คลิปสติกเกอร์เคลื่อนไหว 15 วินาที ดูแบบปิดเสียงก็เห็นคาแรกเตอร์',
       'm2.title': 'NIA CREW G1 · เว็บตูน',
@@ -1400,9 +1526,19 @@
       'm6.desc': 'คำนวณรายได้ ภาษีคืน และเช็กลิสต์ได้ในเบราว์เซอร์ ไม่ต้องติดตั้ง',
       'm7.title': 'ไพ่ทาโรต์ประจำวัน',
       'm7.desc': 'จั่วไพ่หนึ่งใบจากจีอึน นาริน และซออา แล้วอ่านคำทำนายของวันนี้ได้ทันที',
+      'm8.title': 'BaroTool · เครื่องคำนวณฟรี 16 ชนิด',
+      'm8.desc': 'เครื่องคำนวณเงินเดือน ภาษี อสังหาฯ ธุรกิจ 16 ชนิด ตัวแปลงใบสรุปเป็น Excel และตรวจราคามือสอง ใช้ฟรีในเบราว์เซอร์',
+      'm9.title': 'เปรียบเทียบผู้ช่วย AI · รหัสเชิญ',
+      'm9.desc': 'เปรียบเทียบผู้ช่วย AI 6 แบบ Pickle Muse Bird Keyring vooy Hark พร้อมลิงก์และรหัสเชิญทางการ',
+      'm10.title': 'ร้านตรง NIAOFFICE · littly',
+      'm10.desc': 'เว็บแอปงานจริงและชุดอัตโนมัติ Excel สำหรับธุรกิจเล็กและคนทำงาน — ซื้อตรงที่ littly',
+      'm11.title': 'Money & Life Note',
+      'm11.desc': 'บล็อก Blogspot รวมคู่มือจริงเรื่อง AI Search (AEO·GEO) และระบบงานอัตโนมัติ',
+      'm12.title': 'Kmong · NIAOFFICE',
+      'm12.desc': 'ชุดงานจริงที่จบเรื่องคำนวณธุรกิจ ยื่นภาษี สรุปยอด สัญญา และขั้นตอนราชการในไฟล์เดียว',
       'goods.eyebrow': 'Goods & Global',
       'goods.h2': 'สินค้าและช่องทางทั่วโลก',
-      'goods.note': 'เกินกว่าสติกเกอร์ LINE — สินค้าจริง และภาพประกอบสต็อกที่ส่งไปทั่วโลก',
+      'goods.note': 'เกินกว่าสติกเกอร์ LINE — สินค้าจริง ภาพประกอบสต็อกระดับโลก และทักษะ AI ที่ส่งออกไปทั่วโลก',
       'goods.g1': 'อะคริลิกสแตนด์', 'goods.g1s': 'สามพี่น้อง',
       'goods.g2': 'เคสโทรศัพท์', 'goods.g2s': 'นาริน วันพอยต์',
       'goods.g3': 'เคสโทรศัพท์', 'goods.g3s': 'ลาย SD สามพี่น้อง',
@@ -1416,11 +1552,16 @@
       'goods.stock.title': 'Adobe Stock · NIA CREW',
       'goods.stock.desc': 'ภาพสาวออฟฟิศ 20 ภาพ อยู่ระหว่างตรวจกับสต็อกโลก เปิดลิงก์เมื่อผ่านอนุมัติ',
       'goods.stock.cap': 'ชุด 20 ภาพที่ส่งตรวจกับ Adobe Stock — ภาพประกอบตัวละครสาวออฟฟิศ',
+      'goods.agensiTag': 'ฟรี',
+      'goods.agensi.title': 'Agensi.io · cross-z evol',
+      'goods.agensi.desc': 'ทักษะ AI (SKILL.md) ฟรี 3 แบบสำหรับผู้ขายออนไลน์ — ข้อความหน้าสินค้า ตอบรีวิว และตรวจ AEO/GEO',
       'goods.alt.g1': 'อะคริลิกสแตนด์ — จีอึน ซออา นาริน', 'goods.alt.g2': 'เคสโทรศัพท์นาริน วันพอยต์',
       'goods.alt.g3': 'เคสโทรศัพท์ลาย SD สามพี่น้อง', 'goods.alt.g4': 'พวงกุญแจอะคริลิกจีอึน',
       'goods.alt.g5': 'พวงกุญแจอะคริลิกซออา', 'goods.alt.g6': 'พวงกุญแจอะคริลิกนาริน',
       'goods.alt.stock': 'ชุดภาพประกอบตัวละครสาวออฟฟิศ 20 ภาพที่ส่งให้ Adobe Stock',
       'foot.goods': 'สินค้า',
+      'foot.barotool': 'BaroTool',
+      'foot.aihub': 'ผู้ช่วย AI',
       'motion.lead': 'ไม่ใช่ภาพนิ่ง แต่เป็นสติกเกอร์ที่ขยับได้จริง แตะชุดเพื่อเปิด LINE Store',
       'motion.narin': 'คอมิกมูฟชั่น24', 'motion.jieun': 'อาร์เคดแอ็กชัน24', 'motion.seoa': 'ฮันบกมูฟชั่น24',
       'motion.alt.narin': 'ตัวอย่างสติกเกอร์นาริน', 'motion.alt.jieun': 'ตัวอย่างสติกเกอร์จีอึน', 'motion.alt.seoa': 'ตัวอย่างสติกเกอร์ซออา',

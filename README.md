@@ -24,17 +24,23 @@ Live site: **https://atoz3190-collab.github.io/**
 | Naver OGQ — Seoa | https://naver.me/xoGkiQtY |
 | Marpple Shop — official goods (62 items on sale, 2026-12-08) | https://marpple.shop/kr/niacrew |
 | **Official store hub — goods · stickers · Kmong files** | **https://atoz3190-collab.github.io/store/** |
-| Kmong — NIA OFFICE (first file in review) | https://kmong.com/@NIAOFFICE |
+| Kmong — NIA OFFICE (digital kits for small businesses) | https://kmong.com/@NIAOFFICE |
+| Littly — NIA OFFICE direct shop | https://litt.ly/niaoffice |
+| Money & Life Note (Blogspot) — AEO/GEO & automation guides | https://moneyandlife-note.blogspot.com/ |
+| Agensi.io — cross-z evol (free SKILL.md skills) | https://www.agensi.io/creators/cross-z-evol |
 | Adobe Stock — NIA CREW (in review, link opens on approval) | https://stock.adobe.com/kr/contributor/213789627 |
 
 ## Structure
 
 ```
 index.html            # the hub page (single file, no build step)
+llms.txt              # AI 검색용 사이트 안내 (허브·도구·판매·글로벌 채널)
 store/index.html      # 공식 스토어 허브 (마플샵 62종 · 크몽 · OGQ/LINE · 유튜브, 단일 파일)
 img/store/*.webp      # 스토어 상품 이미지 (560px, 10종)
-sitemap.xml           # 5 URLs (hub + tools/toon/tarot/portfolio)
+sitemap.xml           # 38 URLs (허브 + 스토어·데모·도구 + 바로툴 + AI 비서 허브)
 robots.txt            # allow all + Yeti/Daumoa + sitemap
+barotool-kr/          # 바로툴 — 무료 생활·급여·세금·부동산 계산기 16종, 정산서→엑셀 변환기, 중고 시세·판매글 (자체 sitemap·llms.txt)
+ai-assistant-hub/     # AI 비서 초대코드·비교 허브 — 피클·뮤즈·버드·키링·부이·하크 6종 (자체 sitemap·llms.txt)
 tools/index.html      # 생활·혜택·단속알리미 (계산기·체크리스트, 단일 파일)
 toon/index.html       # 캐릭터 도감 + 웹툰 뷰어 (EP.01 · EP.02)
 tarot/index.html      # 오늘의 타로·운세 (3장 뽑기 + 12장 도감, 단일 파일)
@@ -63,6 +69,8 @@ No framework, no build, no external requests.
 | `/toon/` | 캐릭터 도감(프로필·시그니처 컬러·세계관/비하인드 슬롯)과 웹툰 EP.01 《회식 투표의 함정》, EP.02 《겨울밤의 붕어빵 작전!》 탭 뷰어 |
 | `/portfolio/` | 구직 제출용 1페이지 포트폴리오. 인쇄·PDF 저장용 `@media print` 포함 |
 | `/tarot/` | NIA CREW 오늘의 타로·운세. 3장 중 한 장을 뽑아 오늘의 풀이를 보고, 뽑은 카드는 12장 도감에 쌓인다. 순수 HTML/CSS/JS, 상태는 localStorage. |
+| `/barotool-kr/` | 바로툴 BaroTool — 무료 한국 생활·급여·세금·부동산·사업 계산기 16종, 정산서·거래내역→엑셀 변환기, 중고 시세·판매글 작성 도구. 자체 sitemap.xml·llms.txt·robots.txt 포함. |
+| `/ai-assistant-hub/` | AI 비서 초대코드·비교 허브 — 피클·뮤즈·버드·키링·부이·하크 6종 비교와 공식 초대 링크·코드. 자체 sitemap.xml·llms.txt·robots.txt 포함. |
 
 ## Languages
 
@@ -77,7 +85,8 @@ localized titles registered on LINE STORE for each language.
 ## Sections (index.html)
 
 `#top` hero · `.motion` moving stickers · `#short` PV teaser + 72-relay shorts · `#new` LINE releases ·
-`#goods` goods & global channels (Marpple Shop · Adobe Stock · store hub) · `#more` other channels.
+`#goods` goods & global channels (Marpple Shop · Adobe Stock · store hub · Agensi.io) · `#more` other channels
+(tarot · YouTube · Naver blog · OGQ · toon · tools · BaroTool · AI assistant hub · Littly · Blogspot · Kmong).
 
 > `#goods` (2026-12-08): Marpple Shop is **open — 62 items on sale**, so its card carries an
 > **On sale** badge and links to `/store/`. The Adobe Stock contributor page returns 404 until the
