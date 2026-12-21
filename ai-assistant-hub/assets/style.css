@@ -236,7 +236,7 @@ code{font-family:var(--mono);font-size:.94em;background:rgba(125,211,252,.12);bo
   .wrap{padding:0 24px}
   .hero{padding:60px 0 10px}
   .section{padding:56px 0}
-  .pickle-card,.muse-card{grid-template-columns:1fr 1.05fr;gap:26px;padding:30px;align-items:center}
+  .pickle-card,.muse-card{grid-template-columns:1fr 1.05fr;gap:26px;padding:30px;align-items:start}
   .invite-box{padding:22px}
   .table-hint{display:none}
   .topnav a{font-size:13.5px;padding:8px 12px}
