@@ -243,6 +243,8 @@ code{font-family:var(--mono);font-size:.94em;background:rgba(125,211,252,.12);bo
 @media (max-width:520px){
   .brand-text{display:none}
   .topbar-inner{gap:8px}
+  .topnav{gap:1px}
+  .topnav a{font-size:12.5px;padding:6px 7px}
   .btn{font-size:15px;padding:12px 14px}
   .code-row{flex-direction:column}
   .code-row .btn{min-height:46px}
