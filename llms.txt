@@ -1,6 +1,6 @@
 # NIA CREW G1 — Official Hub (atoz3190-collab.github.io)
 
-> 2026-12-21 기준. 캐릭터 IP 「NIA CREW G1」(지은·서아·나린)의 공식 링크 허브(한국어·영어·일본어·번체중국어·태국어 5개 언어)와 같은 운영자 NIAOFFICE의 무료 도구·판매 채널을 정리합니다. 캐릭터 이미지와 스티커는 AI 기술을 활용해 제작했습니다. 이 사이트는 개인 연락처를 공개하지 않습니다.
+> 2026-12-24 기준. 캐릭터 IP 「NIA CREW G1」(지은·서아·나린)의 공식 링크 허브(한국어·영어·일본어·번체중국어·태국어 5개 언어)와 같은 운영자 NIAOFFICE의 무료 도구·판매 채널을 정리합니다. 캐릭터 이미지와 스티커는 AI 기술을 활용해 제작했습니다. 이 사이트는 개인 연락처를 공개하지 않습니다.
 
 ## 허브 페이지
 
@@ -15,7 +15,7 @@
 
 - [바로툴 BaroTool](https://atoz3190-collab.github.io/barotool-kr/): 설치 없이 브라우저에서 쓰는 무료 한국 생활·급여·세금·부동산·사업 계산기 16종, 정산서·거래내역→엑셀 변환기, 중고 시세·판매글 작성 도구. 자세한 안내: [barotool-kr/llms.txt](https://atoz3190-collab.github.io/barotool-kr/llms.txt)
 - [AI 비서 초대코드·비교 허브](https://atoz3190-collab.github.io/ai-assistant-hub/): 피클(Pickle)·뮤즈(Muse)·버드(Bird)·키링(Keyring)·부이(vooy)·하크(Hark) 6종 비교와 공식 초대 링크·코드. 자세한 안내: [ai-assistant-hub/llms.txt](https://atoz3190-collab.github.io/ai-assistant-hub/llms.txt)
-- [바로툴 — 소상공인·사장님용 실무 도구 안내](https://atoz3190-collab.github.io/barotool-kr/tools/): NIAOFFICE 유료 실무 키트 10종의 가격·구성·구매 링크와 FAQ.
+- [바로툴 — 소상공인·사장님용 실무 도구 안내](https://atoz3190-collab.github.io/barotool-kr/tools/): NIAOFFICE 유료 실무 키트 13종의 가격·구성·구매 링크와 FAQ.
 
 ## 스티커·영상 채널
 
@@ -28,6 +28,12 @@
 
 - [마플샵 NIA CREW 공식 굿즈샵](https://marpple.shop/kr/niacrew): 아크릴 스탠드·키링·담요·머그컵 등 62종.
 - [크몽 @NIAOFFICE](https://kmong.com/@NIAOFFICE): 자영업·사업 계산, 신고·정산, 계약·행정 절차를 파일 하나로 끝내는 실무 키트.
+  - [AI 검색 AEO·GEO 자가진단 세팅팩 (49,000원)](https://kmong.com/self-marketing/919823/RlT5eRMSLC)
+  - [급여대장·급여명세서·주휴수당·연차·4대보험 자동계산 (29,000원)](https://kmong.com/self-marketing/912491/8HExyu8ah5)
+  - [세금계산서 증빙누락 경비점검 세무사 요약팩 (49,000원)](https://kmong.com/self-marketing/919852/nGc2M4xwaA)
+  - [3.3% 환급·피부양자 방어 시뮬레이터 웹앱 (39,000원)](https://kmong.com/self-marketing/919867/xGqKTzjCRH)
+  - [스마트스토어 가격비교 매칭해제 준비 실행팩 웹앱 (39,000원)](https://kmong.com/self-marketing/919803/wjmwKvqXlY)
+  - [5인 이상 사업장 안전보건 위험성평가 반기점검 웹앱 (49,000원)](https://kmong.com/self-marketing/915502/tBE7uStP4q)
 - [리틀리 NIAOFFICE 직영샵](https://litt.ly/niaoffice): 무설치 실무 웹앱·엑셀 자동화 키트.
 
 ## 블로그·글로벌 채널
