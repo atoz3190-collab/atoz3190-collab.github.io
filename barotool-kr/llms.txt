@@ -36,7 +36,7 @@
 
 > 크몽(@NIAOFFICE)에서 지금 판매 중인 상품입니다. 아래 셀프마케팅 링크로 접속해 그 페이지에서 바로 구매하면 판매수수료 10%로 정산됩니다. 가격·구성은 크몽 상품 페이지가 최종 기준입니다.
 
-- [AI 검색 AEO·GEO 자가진단 세팅팩 웹앱 — 49,000원](https://kmong.com/self-marketing/919823/RlT5eRMSLC): 항목별 자체 점검 충족률과 우선순위, schema.org JSON-LD, 브랜드 프로필·FAQ·llms.txt 초안을 만드는 무설치 웹앱. 크몽 #919823.
+- [AI 검색 AEO·GEO 자가진단 세팅팩 웹앱 — 29,000원](https://kmong.com/self-marketing/919823/RlT5eRMSLC): 항목별 자체 점검 충족률과 우선순위, schema.org JSON-LD, 브랜드 프로필·FAQ·llms.txt 초안을 만드는 무설치 웹앱. 크몽 #919823.
 - [급여대장·급여명세서·주휴수당·연차·4대보험 자동계산 — 29,000원](https://kmong.com/self-marketing/912491/8HExyu8ah5): 급여대장·급여명세서·주휴수당·연차·퇴직금·4대보험을 한 파일에서 계산하는 엑셀 11시트, 무설치 계산기 6탭, 노무서식 13종, 실무 가이드 PDF. 크몽 #912491.
 - [세금계산서 증빙누락 경비점검 세무사 요약팩 — 49,000원](https://kmong.com/self-marketing/919852/nGc2M4xwaA): 세무사에게 넘기기 전에 빠진 증빙과 경비 위험을 점검하는 요약팩. 크몽 #919852.
 - [3.3% 환급·피부양자 방어 시뮬레이터 웹앱 — 39,000원](https://kmong.com/self-marketing/919867/xGqKTzjCRH): 3.3% 원천징수 환급액과 건강보험료 피부양자 자격을 함께 확인하는 무설치 웹앱. 크몽 #919867.
@@ -47,7 +47,7 @@
 > 아래 목록의 크몽 상품번호 #960159·#949003·#960067·#960020·#960204는 크몽 심사 중이어서 크몽 링크 대신 리틀리 링크만 안내합니다.
 
 - [AI 검색 실행 키트 v1.0 (AEO·GEO 실행배포편)](https://litt.ly/niaoffice/sale/etYxxgo): 59,000원 1회 결제. robots.txt(AI 봇 19종)·llms.txt 빌더·JSON-LD 6종·인용 페이지 템플릿 4종·FAQ 160문항 뱅크·대행 대 셀프 ROI 계산기. 무설치 HTML 7탭 + 템플릿 + 가이드 PDF. 크몽 상품번호 #960159(크몽 심사 중).
-- [AI검색 AEO·GEO 자가진단 세팅팩](https://litt.ly/niaoffice/sale/3ocPH9m): 49,000원. 항목별 자체 점검 충족률·개선 우선순위, schema.org JSON-LD, 브랜드 프로필·FAQ·llms.txt 초안. 무설치 웹앱. 크몽 #919823(판매중 · 위 크몽 셀프마케팅 링크).
+- [AI검색 AEO·GEO 자가진단 세팅팩](https://litt.ly/niaoffice/sale/3ocPH9m): 29,000원. 항목별 자체 점검 충족률·개선 우선순위, schema.org JSON-LD, 브랜드 프로필·FAQ·llms.txt 초안. 무설치 웹앱. 크몽 #919823(판매중 · 위 크몽 셀프마케팅 링크).
 - [AI 검색 인용 기록 리라이트 키트 (AEO·GEO 2탄, 12개월 웹앱)](https://litt.ly/niaoffice/sale/rHNEc1n): 79,000원. 고객 질문 30개로 ChatGPT·네이버 AI 브리핑·Perplexity·Gemini의 언급·인용 변화를 매월 기록하고 인용되기 좋은 문단으로 소개글·상세를 다시 씀. 크몽 #949003(크몽 심사 중).
 - [정산 검산노트 v1.0](https://litt.ly/niaoffice/sale/kzJgmmY): 10,000원 1개월 이용권(무료 체험 3회). 가맹점주 월 정산서를 계약 조건으로 다시 계산해 차이·실효 배분율·실질 시급·손익분기 매출·본사 문의 문구를 만들어 주는 웹앱. 크몽 #960067(크몽 심사 중).
 - [문의 레이더 v1.0](https://litt.ly/niaoffice/sale/5JsBhWm): 39,000원. 공인중개사 사무소 매물 문의를 Google Form → 시트 → 자동 태그·우선순위 → 응답 초안 → 담당자 알림으로 처리하는 자동화 키트. 크몽 #960020(크몽 심사 중).
