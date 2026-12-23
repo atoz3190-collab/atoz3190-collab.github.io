@@ -1,15 +1,64 @@
-# NIA CREW G1 — https://atoz3190-collab.github.io/
-# 캐릭터 IP·이모티콘 작가의 공식 링크 허브입니다. 모든 페이지는 공개 열람용입니다.
+# robots.txt — AI 검색 실행 키트 v1.0
+# 기준일 2026-12-21 · 각사 크롤러 문서를 최신으로 확인하세요
 
-User-agent: *
+User-agent: GPTBot
 Allow: /
 
-# 네이버 서치어드바이저 로봇 (Yeti)
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: meta-externalagent
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
 User-agent: Yeti
 Allow: /
 
-# 다음/카카오 검색로봇
-User-agent: Daumoa
+User-agent: meta-webindexer
+Allow: /
+
+User-agent: Amzn-SearchBot
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: *
 Allow: /
 
 Sitemap: https://atoz3190-collab.github.io/sitemap.xml
